@@ -148,8 +148,51 @@
         animation: eyebrowGlow 3.6s ease-in-out infinite;
       }
       @keyframes eyebrowGlow {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.58; }
+        0%, 100% { opacity: 1; letter-spacing: 2.6px; }
+        50% { opacity: 0.6; letter-spacing: 3.2px; }
+      }
+      .title-float {
+        animation: titleFloat 4.2s ease-in-out infinite;
+      }
+      @keyframes titleFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4.5px); }
+      }
+      .subtitle-float {
+        animation: subFloat 5.4s ease-in-out 0.6s infinite;
+      }
+      @keyframes subFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-2.5px); }
+      }
+      .char-float-1 { animation: charWave 2.8s ease-in-out infinite; }
+      .char-float-2 { animation: charWave 2.8s ease-in-out 0.25s infinite; }
+      .char-float-3 { animation: charWave 2.8s ease-in-out 0.5s infinite; }
+      @keyframes charWave {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-3.5px); }
+      }
+      .glitch-cyan {
+        fill: #22d3ee;
+        opacity: 0;
+        animation: glitchC 6s infinite;
+      }
+      .glitch-rose {
+        fill: #f43f5e;
+        opacity: 0;
+        animation: glitchR 6s infinite;
+      }
+      @keyframes glitchC {
+        0%, 13%, 19%, 100% { opacity: 0; transform: translate(0, 0); }
+        14% { opacity: 0.72; transform: translate(-2.5px, -1px); }
+        16% { opacity: 0.55; transform: translate(2px, 1px); }
+        18% { opacity: 0; transform: translate(0, 0); }
+      }
+      @keyframes glitchR {
+        0%, 13%, 19%, 100% { opacity: 0; transform: translate(0, 0); }
+        14% { opacity: 0.75; transform: translate(2.5px, 1px); }
+        16% { opacity: 0.6; transform: translate(-2px, -1px); }
+        18% { opacity: 0; transform: translate(0, 0); }
       }
       .title {
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif;
@@ -160,7 +203,7 @@
       }
       .title-cursor {
         fill: #fb7185;
-        animation: cursorBlink 1.1s step-end infinite;
+        animation: cursorBlink 0.9s step-end infinite;
       }
       @keyframes cursorBlink {
         0%, 50% { opacity: 1; }
@@ -468,16 +511,54 @@
     <text x="876" y="112" class="star-sub">SHAULA · λ</text>
     <text x="806" y="236" class="star-sub">SCORPIUS GALAXY · ♏</text>
 
-    <!-- Left: Animated Typography -->
+    <!-- Left: Animated Typography (Floating, Shu->Sh->S->Sh->Shu, Glitch, Typewriter) -->
     <g transform="translate(52, 74)">
       <text x="0" y="0" class="eyebrow">α SCORPII · 心宿二 · SCORPIUS</text>
-      <text x="0" y="50" class="title">Hi, I'm Shu</text>
-      <rect x="206" y="20" width="3" height="32" rx="1.5" class="title-cursor"/>
-      <text x="0" y="88" class="subtitle">Security Researcher &amp; Full-Stack AI Builder · 深入内核，洞察边界</text>
-      <g clip-path="url(#quote-type-clip)">
-        <text x="0" y="122" class="quote">// Building eBPF Cloud-Native Security, AI Pentest Skills &amp; Multimodal Agents</text>
+
+      <!-- Floating Main Title with Shu -> Sh -> S -> Sh -> Shu & Cyber Glitch -->
+      <g class="title-float">
+        <text x="0" y="50" class="title">Hi, I'm</text>
+
+        <!-- Cyber RGB Glitch Ghost Layers for Shu -->
+        <text x="128" y="50" class="title glitch-cyan">Shu</text>
+        <text x="128" y="50" class="title glitch-rose">Shu</text>
+
+        <!-- Per-Character Wave-Floating S / h / u with Stepwise Delete & Retype -->
+        <g class="char-float-1">
+          <text x="128" y="50" class="title">S</text>
+        </g>
+        <g class="char-float-2">
+          <text x="152" y="50" class="title">h
+            <animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.36;0.48;0.64;0.76" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
+          </text>
+        </g>
+        <g class="char-float-3">
+          <text x="174" y="50" class="title">u
+            <animate attributeName="opacity" values="1;0;0;0;1" keyTimes="0;0.36;0.48;0.64;0.76" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
+          </text>
+        </g>
+
+        <!-- Tracking Blinking Terminal Cursor -->
+        <rect x="200" y="20" width="3.2" height="32" rx="1.6" class="title-cursor">
+          <animate attributeName="x" values="200;178;156;178;200" keyTimes="0;0.36;0.48;0.64;0.76" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
+        </rect>
+
+        <!-- Dynamic Neon Underline synced to Shu -> Sh -> S -> Sh -> Shu -->
+        <rect x="128" y="58" width="68" height="2" rx="1" fill="#fb7185" opacity="0.75">
+          <animate attributeName="width" values="68;46;24;46;68" keyTimes="0;0.36;0.48;0.64;0.76" dur="6s" repeatCount="indefinite"/>
+        </rect>
       </g>
-      <rect x="0" y="112" width="6" height="12" rx="1" fill="#fb7185" opacity="0.85">
+
+      <!-- Gently Floating Shimmer Subtitle -->
+      <g class="subtitle-float">
+        <text x="0" y="90" class="subtitle">Security Researcher &amp; Full-Stack AI Builder · 深入内核，洞察边界</text>
+      </g>
+
+      <!-- Typewriter Quote Line with Synced Cursor -->
+      <g clip-path="url(#quote-type-clip)">
+        <text x="0" y="124" class="quote">// Building eBPF Cloud-Native Security, AI Pentest Skills &amp; Multimodal Agents</text>
+      </g>
+      <rect x="0" y="114" width="6" height="12" rx="1" fill="#fb7185" opacity="0.85">
         <animate attributeName="x" values="0;512;512;0" keyTimes="0;0.38;0.88;1" dur="8s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0.9;0.15;0.9" dur="0.9s" repeatCount="indefinite"/>
       </rect>
