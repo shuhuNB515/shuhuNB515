@@ -177,7 +177,7 @@
         50% { opacity: 0.55; }
       }
 
-      /* Antares Diffraction Flare Spin & Pulse */
+      /* Antares Diffraction Flare Spin and Pulse */
       .flare-spin {
         animation: flareAnim 10s linear infinite;
         transform-origin: 744px 98px;
