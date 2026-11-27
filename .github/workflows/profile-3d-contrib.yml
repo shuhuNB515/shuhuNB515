@@ -1,0 +1,33 @@
+name: Generate 3D Isometric Contribution Graph
+
+on:
+  schedule:
+    # Runs once a day
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/profile-3d-contrib.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate GitHub Profile 3D Contrib
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: shuhuNB515
+
+      - name: Commit and Push 3D Contrib SVGs
+        run: |
+          git config --local user.name "shuhuNB515-Telemetry-Bot"
+          git config --local user.email "action@github.com"
+          git add profile-3d-contrib/
+          git diff --cached --quiet || (git commit -m "chore(3d-contrib): update 3D isometric contribution graph [skip ci]" && git push)

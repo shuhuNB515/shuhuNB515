@@ -1,15 +1,20 @@
+import email.utils
 import json
 import os
 import re
 import urllib.request
+import xml.etree.ElementTree as ET
 
 USERNAME = "shuhuNB515"
+BLOG_RSS_URL = "https://shu560.cn/rss.xml"
 README_PATH = "README.md"
-MAX_ITEMS = 5
+TERMINAL_SVG_PATH = "assets/neofetch-terminal.svg"
+MAX_ACTIVITY = 5
+MAX_POSTS = 5
 
 
-def fetch_events():
-    url = f"https://api.github.com/users/{USERNAME}/events/public?per_page=30"
+def github_get(path):
+    url = f"https://api.github.com/{path}"
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": f"{USERNAME}-profile-updater",
@@ -55,35 +60,108 @@ def format_event(event):
     return None
 
 
-def main():
-    events = fetch_events()
+def fetch_blog_posts():
+    req = urllib.request.Request(
+        BLOG_RSS_URL,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; GitHubProfileSync/1.0)"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        xml_data = resp.read()
+
+    root = ET.fromstring(xml_data)
     lines = []
-    seen = set()
+    for item in root.findall(".//item")[:MAX_POSTS]:
+        title = (item.findtext("title") or "").strip()
+        link = (item.findtext("link") or "").strip()
+        pub_raw = (item.findtext("pubDate") or "").strip()
+        date_str = ""
+        if pub_raw:
+            try:
+                dt = email.utils.parsedate_to_datetime(pub_raw)
+                date_str = dt.strftime("%Y.%m.%d")
+            except Exception:
+                date_str = pub_raw[:10]
+        if title and link:
+            if date_str:
+                lines.append(f"- `{date_str}` — **[{title}]({link})**")
+            else:
+                lines.append(f"- **[{title}]({link})**")
+    return lines
 
-    for ev in events:
-        line = format_event(ev)
-        if line and line not in seen:
-            seen.add(line)
-            lines.append(line)
-        if len(lines) >= MAX_ITEMS:
-            break
 
+def replace_section(content, section_name, lines):
     if not lines:
-        return
-
-    with open(README_PATH, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    replacement = "<!-- START_SECTION:activity -->\n" + "\n".join(lines) + "\n<!-- END_SECTION:activity -->"
-    updated = re.sub(
-        r"<!-- START_SECTION:activity -->.*?<!-- END_SECTION:activity -->",
+        return content
+    marker_start = f"<!-- START_SECTION:{section_name} -->"
+    marker_end = f"<!-- END_SECTION:{section_name} -->"
+    replacement = f"{marker_start}\n" + "\n".join(lines) + f"\n{marker_end}"
+    return re.sub(
+        rf"{re.escape(marker_start)}.*?{re.escape(marker_end)}",
         replacement,
         content,
         flags=re.DOTALL,
     )
 
+
+def update_terminal_svg():
+    if not os.path.exists(TERMINAL_SVG_PATH):
+        return
+    try:
+        repos = github_get(f"users/{USERNAME}/repos?per_page=100")
+        repo_count = len(repos)
+        star_count = sum(r.get("stargazers_count", 0) for r in repos)
+    except Exception:
+        return
+
+    with open(TERMINAL_SVG_PATH, "r", encoding="utf-8") as f:
+        svg = f.read()
+
+    svg = re.sub(
+        r"<!-- REPOS_START -->.*?<!-- REPOS_END -->",
+        f"<!-- REPOS_START -->{repo_count} Public Repositories<!-- REPOS_END -->",
+        svg,
+        flags=re.DOTALL,
+    )
+    svg = re.sub(
+        r"<!-- STARS_START -->.*?<!-- STARS_END -->",
+        f"<!-- STARS_START -->{star_count} Stars Earned<!-- STARS_END -->",
+        svg,
+        flags=re.DOTALL,
+    )
+
+    with open(TERMINAL_SVG_PATH, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
+def main():
+    with open(README_PATH, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    try:
+        events = github_get(f"users/{USERNAME}/events/public?per_page=30")
+        act_lines = []
+        seen = set()
+        for ev in events:
+            line = format_event(ev)
+            if line and line not in seen:
+                seen.add(line)
+                act_lines.append(line)
+            if len(act_lines) >= MAX_ACTIVITY:
+                break
+        content = replace_section(content, "activity", act_lines)
+    except Exception:
+        pass
+
+    try:
+        blog_lines = fetch_blog_posts()
+        content = replace_section(content, "blog", blog_lines)
+    except Exception:
+        pass
+
     with open(README_PATH, "w", encoding="utf-8") as f:
-        f.write(updated)
+        f.write(content)
+
+    update_terminal_svg()
 
 
 if __name__ == "__main__":

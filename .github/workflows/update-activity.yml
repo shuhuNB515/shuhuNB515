@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Fetch and Sync GitHub Events API
+      - name: Fetch and Sync GitHub Events, Blog RSS and Terminal Stats
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -35,4 +35,4 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "shuhuNB515-Telemetry-Bot"
-          git diff --quiet README.md || (git add README.md && git commit -m "chore(telemetry): sync real-time GitHub activity pulse [skip ci]" && git push)
+          git diff --quiet README.md assets/neofetch-terminal.svg || (git add README.md assets/neofetch-terminal.svg && git commit -m "chore(telemetry): sync activity, blog RSS and terminal stats [skip ci]" && git push)
