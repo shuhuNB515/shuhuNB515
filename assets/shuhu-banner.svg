@@ -1,35 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 248" width="100%" height="100%">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="55%" stop-color="#07070a"/>
       <stop offset="100%" stop-color="#050507"/>
     </linearGradient>
 
-    <radialGradient id="ambient" cx="80%" cy="52%" r="48%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.14"/>
-      <stop offset="45%" stop-color="#065f46" stop-opacity="0.05"/>
+    <radialGradient id="nebula-main" cx="76%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.16"/>
+      <stop offset="42%" stop-color="#881337" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
     </radialGradient>
 
-    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="25%" stop-color="#a7f3d0" stop-opacity="0.88"/>
-      <stop offset="55%" stop-color="#10b981" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    <radialGradient id="nebula-accent" cx="88%" cy="76%" r="32%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
     </radialGradient>
 
-    <linearGradient id="mesh-line" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#52525b" stop-opacity="0.25"/>
-      <stop offset="55%" stop-color="#10b981" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0.9"/>
+    <radialGradient id="antares-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#fecdd3" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#f43f5e" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#9f1239" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="shaula-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#fda4af" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="constellation-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#fb7185" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#fda4af" stop-opacity="0.82"/>
+    </linearGradient>
+
+    <linearGradient id="constellation-flow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fda4af" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="meteor-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#fecdd3" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95"/>
     </linearGradient>
 
     <style>
       .eyebrow {
         font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
         font-size: 10.5px;
-        letter-spacing: 2.5px;
-        fill: #34d399;
+        letter-spacing: 2.6px;
+        fill: #fb7185;
         font-weight: 600;
       }
       .title {
@@ -50,89 +74,193 @@
         font-size: 11px;
         fill: #52525b;
       }
-      .node-label {
+      .star-label {
         font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
         font-size: 9px;
-        letter-spacing: 1.5px;
-        fill: #6ee7b7;
+        letter-spacing: 1.6px;
+        fill: #fda4af;
       }
-      .node-sub {
+      .star-sub {
         font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
-        font-size: 8.5px;
-        letter-spacing: 1px;
-        fill: #52525b;
+        font-size: 8px;
+        letter-spacing: 1.2px;
+        fill: #71717a;
       }
-      .pulse {
-        animation: pulseGlow 4s ease-in-out infinite;
+
+      /* Gentle constellation cosmic float */
+      .scorpius-group {
+        animation: cosmicFloat 8s ease-in-out infinite;
+        transform-origin: 790px 128px;
       }
-      .pulse-ring {
-        animation: ringBreath 4s ease-in-out infinite;
+      @keyframes cosmicFloat {
+        0%, 100% { transform: translate(0px, 0px); }
+        50% { transform: translate(0px, -4px); }
       }
-      @keyframes pulseGlow {
+
+      /* Antares heartbeat glow */
+      .antares-pulse {
+        animation: antaresBeat 3.6s ease-in-out infinite;
+      }
+      @keyframes antaresBeat {
+        0%, 100% { opacity: 0.95; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(0.88); }
+      }
+
+      /* Rotating celestial orbit around Antares */
+      .orbit-spin {
+        animation: spinSlow 24s linear infinite;
+        transform-origin: 742px 92px;
+      }
+      .orbit-spin-rev {
+        animation: spinRev 36s linear infinite;
+        transform-origin: 742px 92px;
+      }
+      @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinRev {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+
+      /* Starlight energy flowing along Scorpius spine */
+      .spine-pulse {
+        stroke-dasharray: 46 340;
+        stroke-dashoffset: 386;
+        animation: flowStarlight 5.5s ease-in-out infinite;
+      }
+      @keyframes flowStarlight {
+        0% { stroke-dashoffset: 386; opacity: 0; }
+        12% { opacity: 0.9; }
+        82% { opacity: 0.85; }
+        100% { stroke-dashoffset: -46; opacity: 0; }
+      }
+
+      /* Organic staggered star twinkling */
+      .twinkle-1 { animation: twinkle 3.2s ease-in-out infinite; }
+      .twinkle-2 { animation: twinkle 4.4s ease-in-out 1.1s infinite; }
+      .twinkle-3 { animation: twinkle 3.8s ease-in-out 2.2s infinite; }
+      @keyframes twinkle {
         0%, 100% { opacity: 0.95; }
-        50% { opacity: 0.45; }
+        50% { opacity: 0.35; }
       }
-      @keyframes ringBreath {
-        0%, 100% { stroke-opacity: 0.32; }
-        50% { stroke-opacity: 0.1; }
+
+      /* Background micro-stars */
+      .bg-star-a { animation: bgTwinkle 5s ease-in-out infinite; }
+      .bg-star-b { animation: bgTwinkle 6.5s ease-in-out 2s infinite; }
+      @keyframes bgTwinkle {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 0.12; }
+      }
+
+      /* Subtle periodic shooting star */
+      .meteor {
+        opacity: 0;
+        animation: shoot 7.5s ease-in infinite;
+      }
+      @keyframes shoot {
+        0%, 72% { transform: translate(0, 0); opacity: 0; }
+        76% { opacity: 0.9; }
+        88% { transform: translate(-110px, 52px); opacity: 0; }
+        100% { transform: translate(-110px, 52px); opacity: 0; }
       }
     </style>
   </defs>
 
   <!-- Minimalist Dark Canvas -->
-  <rect width="1000" height="240" rx="12" fill="url(#bg)"/>
-  <rect width="1000" height="240" rx="12" fill="url(#ambient)"/>
-  <rect x="0.5" y="0.5" width="999" height="239" rx="11.5" fill="none" stroke="#18181b" stroke-width="1"/>
+  <rect width="1000" height="248" rx="12" fill="url(#bg)"/>
+  <rect width="1000" height="248" rx="12" fill="url(#nebula-main)"/>
+  <rect width="1000" height="248" rx="12" fill="url(#nebula-accent)"/>
+  <rect x="0.5" y="0.5" width="999" height="247" rx="11.5" fill="none" stroke="#18181b" stroke-width="1"/>
+
+  <!-- Subtle Deep-Space Starfield -->
+  <g fill="#e4e4e7">
+    <circle cx="585" cy="44" r="0.9" class="bg-star-a"/>
+    <circle cx="628" cy="198" r="1.1" class="bg-star-b"/>
+    <circle cx="662" cy="36" r="0.8" class="bg-star-b"/>
+    <circle cx="712" cy="186" r="0.9" class="bg-star-a"/>
+    <circle cx="818" cy="42" r="1.0" class="bg-star-a"/>
+    <circle cx="894" cy="54" r="0.9" class="bg-star-b"/>
+    <circle cx="942" cy="108" r="1.1" class="bg-star-a"/>
+    <circle cx="932" cy="196" r="0.8" class="bg-star-b"/>
+    <circle cx="552" cy="134" r="0.8" class="bg-star-b"/>
+  </g>
+
+  <!-- Subtle Shooting Star -->
+  <line x1="935" y1="34" x2="885" y2="58" stroke="url(#meteor-grad)" stroke-width="1.2" stroke-linecap="round" class="meteor"/>
 
   <!-- Left: Clean Typography -->
-  <g transform="translate(52, 68)">
-    <text x="0" y="0" class="eyebrow">0x00 · KERNEL · SECURITY · AI</text>
+  <g transform="translate(52, 70)">
+    <text x="0" y="0" class="eyebrow">α SCORPII · 心宿二 · SCORPIUS</text>
     <text x="0" y="48" class="title">Hi, I'm Shu</text>
     <text x="0" y="84" class="subtitle">Security Researcher &amp; Full-Stack AI Builder · 深入内核，洞察边界</text>
     <text x="0" y="116" class="quote">// Building eBPF Cloud-Native Security, AI Pentest Skills &amp; Multimodal Agents</text>
   </g>
 
-  <!-- Right: Minimalist Kernel Shield / Radar Telemetry Mesh -->
-  <g transform="translate(10, 0)">
-    <!-- Subtle Concentric Rings -->
-    <circle cx="818" cy="122" r="78" fill="none" stroke="#27272a" stroke-width="1" stroke-dasharray="2 5"/>
-    <circle cx="818" cy="122" r="52" fill="none" stroke="#10b981" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 4"/>
-    <circle cx="818" cy="122" r="26" fill="none" stroke="#34d399" stroke-width="1" class="pulse-ring"/>
+  <!-- Right: Animated Scorpius Constellation (天蝎座) -->
+  <g class="scorpius-group">
+    <!-- Rotating Celestial Orbit Rings around Antares (742, 92) -->
+    <circle cx="742" cy="92" r="28" fill="none" stroke="#fb7185" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 5" class="orbit-spin"/>
+    <circle cx="742" cy="92" r="44" fill="none" stroke="#f43f5e" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="4 8" class="orbit-spin-rev"/>
 
-    <!-- Crosshair Axis -->
-    <line x1="726" y1="122" x2="910" y2="122" stroke="#18181b" stroke-width="1"/>
-    <line x1="818" y1="32" x2="818" y2="212" stroke="#18181b" stroke-width="1"/>
-
-    <!-- Telemetry Mesh Lines -->
-    <g stroke="url(#mesh-line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="692" y1="74" x2="758" y2="94"/>
-      <line x1="758" y1="94" x2="818" y2="122"/>
-      <line x1="704" y1="162" x2="764" y2="148"/>
-      <line x1="764" y1="148" x2="818" y2="122"/>
-      <line x1="818" y1="122" x2="876" y2="82"/>
-      <line x1="818" y1="122" x2="890" y2="158"/>
-      <line x1="758" y1="94" x2="764" y2="148" stroke-opacity="0.3" stroke-dasharray="2 3"/>
-      <line x1="876" y1="82" x2="890" y2="158" stroke-opacity="0.3" stroke-dasharray="2 3"/>
+    <!-- Base Constellation Lines -->
+    <g fill="none" stroke="url(#constellation-base)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Claws / Head (β Graffias -> δ Dschubba -> π Sco) -->
+      <path d="M 656 48 L 664 78 L 676 112"/>
+      <!-- Bridge from Head (δ Dschubba -> σ Sco -> α Antares) -->
+      <path d="M 664 78 L 714 84 L 742 92"/>
+      <!-- Subtle geometric claw links -->
+      <line x1="656" y1="48" x2="714" y2="84" stroke-opacity="0.22" stroke-dasharray="2 3"/>
+      <!-- Spine & Iconic Curved Tail (α Antares -> τ -> ε -> μ -> ζ -> η -> θ Sargas -> ι -> κ -> λ Shaula -> υ Lesath) -->
+      <path d="M 742 92 L 762 110 L 778 144 L 788 176 L 814 198 L 848 196 L 878 176 L 892 146 L 882 124 L 866 118"/>
     </g>
 
-    <!-- Satellite Nodes -->
-    <g fill="#d4d4d8">
-      <circle cx="692" cy="74" r="2.2" fill-opacity="0.7"/>
-      <circle cx="704" cy="162" r="2.2" fill-opacity="0.65"/>
-      <circle cx="758" cy="94" r="2.6" fill="#a7f3d0"/>
-      <circle cx="764" cy="148" r="2.4" fill="#a7f3d0"/>
-      <circle cx="876" cy="82" r="2.6" fill="#6ee7b7"/>
-      <circle cx="890" cy="158" r="2.6" fill="#6ee7b7"/>
+    <!-- Animated Starlight Flow along the Main Scorpius Spine -->
+    <path
+      d="M 664 78 L 714 84 L 742 92 L 762 110 L 778 144 L 788 176 L 814 198 L 848 196 L 878 176 L 892 146 L 882 124 L 866 118"
+      fill="none"
+      stroke="url(#constellation-flow)"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="spine-pulse"
+    />
+
+    <!-- Scorpius Stars -->
+    <g>
+      <!-- Head / Claws -->
+      <circle cx="656" cy="48" r="2.6" fill="#fafafa" class="twinkle-1"/>
+      <circle cx="664" cy="78" r="3.0" fill="#fecdd3" class="twinkle-2"/>
+      <circle cx="676" cy="112" r="2.2" fill="#e4e4e7" class="twinkle-3"/>
+      <circle cx="714" cy="84" r="2.1" fill="#e4e4e7" class="twinkle-1"/>
+
+      <!-- Antares (α Scorpii · 心宿二) - Red Supergiant Heart -->
+      <g style="transform-origin: 742px 92px;" class="antares-pulse">
+        <circle cx="742" cy="92" r="24" fill="url(#antares-glow)"/>
+      </g>
+      <circle cx="742" cy="92" r="4.2" fill="#ffffff"/>
+      <circle cx="742" cy="92" r="2.2" fill="#ffe4e6"/>
+
+      <!-- Body & Curved Tail -->
+      <circle cx="762" cy="110" r="2.2" fill="#fda4af" class="twinkle-2"/>
+      <circle cx="778" cy="144" r="2.7" fill="#fecdd3" class="twinkle-3"/>
+      <circle cx="788" cy="176" r="2.1" fill="#e4e4e7" class="twinkle-1"/>
+      <circle cx="814" cy="198" r="2.4" fill="#fda4af" class="twinkle-2"/>
+      <circle cx="848" cy="196" r="2.3" fill="#e4e4e7" class="twinkle-3"/>
+      <circle cx="878" cy="176" r="2.8" fill="#fecdd3" class="twinkle-1"/>
+      <circle cx="892" cy="146" r="2.2" fill="#fda4af" class="twinkle-2"/>
+      <circle cx="882" cy="124" r="2.2" fill="#e4e4e7" class="twinkle-3"/>
+
+      <!-- Shaula (λ Sco) & Lesath (υ Sco) Twin Stinger -->
+      <circle cx="866" cy="118" r="11" fill="url(#shaula-glow)" class="twinkle-2"/>
+      <circle cx="866" cy="118" r="3.0" fill="#ffffff"/>
+      <circle cx="857" cy="123" r="1.9" fill="#fecdd3" class="twinkle-1"/>
     </g>
 
-    <!-- Core Glowing Node -->
-    <circle cx="818" cy="122" r="22" fill="url(#core-glow)" class="pulse"/>
-    <circle cx="818" cy="122" r="4" fill="#ffffff"/>
-
-    <!-- Minimal Technical Labels -->
-    <text x="676" y="62" class="node-sub">eBPF</text>
-    <text x="688" y="178" class="node-sub">SRC</text>
-    <text x="884" y="76" class="node-sub">AGENT</text>
-    <text x="794" y="216" class="node-label">SHUHUNB515</text>
+    <!-- Minimal Celestial Labels -->
+    <text x="758" y="76" class="star-label">ANTARES · α</text>
+    <text x="868" y="106" class="star-sub">SHAULA · λ</text>
+    <text x="802" y="222" class="star-sub">SCORPIUS · ♏</text>
   </g>
 </svg>

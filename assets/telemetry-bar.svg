@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 38" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bar-bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="50%" stop-color="#0c0a0d"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <style>
+      .tag {
+        font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 10px;
+        letter-spacing: 1.4px;
+        fill: #a1a1aa;
+      }
+      .accent {
+        fill: #fda4af;
+        font-weight: 600;
+      }
+      .dot {
+        animation: blink 2.8s ease-in-out infinite;
+      }
+      .dot-delay {
+        animation: blink 2.8s ease-in-out 1.4s infinite;
+      }
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.25; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1000" height="38" rx="8" fill="url(#bar-bg)" stroke="#18181b" stroke-width="1"/>
+
+  <g transform="translate(24, 23)">
+    <circle cx="0" cy="-3.5" r="3" fill="#f43f5e" class="dot"/>
+    <text x="12" y="0" class="tag"><tspan class="accent">STATUS</tspan> · EXPLORING eBPF &amp; AUTONOMOUS SECURITY AGENTS</text>
+  </g>
+
+  <g transform="translate(650, 23)">
+    <circle cx="0" cy="-3.5" r="2.5" fill="#fb7185" class="dot-delay"/>
+    <text x="12" y="0" class="tag">SCORPIUS ♏ · <tspan class="accent">α SCO 16h 29m / −26° 25′</tspan></text>
+  </g>
+</svg>

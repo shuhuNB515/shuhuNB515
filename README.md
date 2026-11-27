@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://github.com/shuhuNB515">
-  <img src="./assets/shuhu-banner.svg" alt="Shu — Security Researcher & Full-Stack AI Builder" width="100%" />
+  <img src="./assets/shuhu-banner.svg" alt="Shu — Security Researcher & Full-Stack AI Builder (Scorpius)" width="100%" />
 </a>
 
 <br/>
@@ -18,9 +18,11 @@
 <p align="center">
   <a href="https://github.com/shuhuNB515?tab=followers"><img src="https://img.shields.io/github/followers/shuhuNB515?style=flat-square&label=Followers&labelColor=09090b&color=18181b" alt="Followers"/></a>&nbsp;
   <a href="https://github.com/shuhuNB515?tab=repositories"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FshuhuNB515&query=%24.public_repos&label=Repos&style=flat-square&labelColor=09090b&color=18181b" alt="Repositories"/></a>&nbsp;
-  <a href="https://github.com/shuhuNB515/Sentio-AI"><img src="https://img.shields.io/github/stars/shuhuNB515/Sentio-AI?style=flat-square&label=Sentio--AI%20%E2%98%85&labelColor=09090b&color=065f46" alt="Sentio-AI stars"/></a>&nbsp;
-  <a href="https://github.com/shuhuNB515/KubeVigil"><img src="https://img.shields.io/github/stars/shuhuNB515/KubeVigil?style=flat-square&label=KubeVigil%20%E2%98%85&labelColor=09090b&color=065f46" alt="KubeVigil stars"/></a>
+  <a href="https://github.com/shuhuNB515/Sentio-AI"><img src="https://img.shields.io/github/stars/shuhuNB515/Sentio-AI?style=flat-square&label=Sentio--AI%20%E2%98%85&labelColor=09090b&color=9f1239" alt="Sentio-AI stars"/></a>&nbsp;
+  <a href="https://github.com/shuhuNB515/KubeVigil"><img src="https://img.shields.io/github/stars/shuhuNB515/KubeVigil?style=flat-square&label=KubeVigil%20%E2%98%85&labelColor=09090b&color=9f1239" alt="KubeVigil stars"/></a>
 </p>
+
+<img src="./assets/telemetry-bar.svg" alt="Telemetry Status Bar" width="100%" />
 
 </div>
 
@@ -63,30 +65,56 @@
 
 ---
 
-### 03 · GitHub Stats & Activity
+### 03 · GitHub Telemetry & Activity
 
 <table>
   <tr>
-    <td width="48%" valign="middle" align="center">
+    <td width="54%" valign="middle" align="center">
       <a href="https://github.com/shuhuNB515">
-        <img src="https://github-readme-stats.vercel.app/api?username=shuhuNB515&show_icons=true&hide_border=true&bg_color=09090b&title_color=34d399&icon_color=34d399&text_color=d4d4d8&ring_color=34d399&include_all_commits=true&count_private=true" alt="Shu's GitHub Stats" width="100%" />
+        <img src="https://github-readme-stats.vercel.app/api?username=shuhuNB515&show_icons=true&hide_border=true&bg_color=09090b&title_color=fb7185&icon_color=fb7185&text_color=d4d4d8&ring_color=f43f5e&include_all_commits=true&count_private=true" alt="Shu's GitHub Stats" width="100%" />
       </a>
     </td>
-    <td width="52%" valign="top">
+    <td width="46%" valign="middle" align="center">
+      <a href="https://github.com/shuhuNB515">
+        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=shuhuNB515&layout=compact&hide_border=true&bg_color=09090b&title_color=fb7185&text_color=d4d4d8&langs_count=6" alt="Top Languages" width="100%" />
+      </a>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="55%" valign="top">
 
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.11.27` · `ISSUE OPENED` — **[Seeed-Projects/reBot-DevArm#116](https://github.com/Seeed-Projects/reBot-DevArm/issues/116)**
-- `2026.11.27` · `ISSUE OPENED` — **[Seeed-Projects/reBot-DevArm#115](https://github.com/Seeed-Projects/reBot-DevArm/issues/115)**
-- `2026.11.27` · `PR OPENED` — **[Seeed-Projects/reBot-DevArm#114](https://github.com/Seeed-Projects/reBot-DevArm/pull/114)**
-- `2026.11.27` · `STAR` — **[AlkaidSTART/network-demo](https://github.com/AlkaidSTART/network-demo)**
-- `2026.11.27` · `STAR` — **[AlkaidSTART/redbook](https://github.com/AlkaidSTART/redbook)**
+- `2026.11.27` · `PUSH` — **[shuhuNB515/hunter-skill](https://github.com/shuhuNB515/hunter-skill)** (`main`)
+- `2026.11.27` · `PUSH` — **[shuhuNB515/pentest-best](https://github.com/shuhuNB515/pentest-best)** (`main`)
+- `2026.11.26` · `PUSH` — **[shuhuNB515/Sentio-AI](https://github.com/shuhuNB515/Sentio-AI)** (`main`)
+- `2026.11.26` · `PUSH` — **[shuhuNB515/Vocalendar](https://github.com/shuhuNB515/Vocalendar)** (`main`)
+- `2026.11.26` · `PUSH` — **[shuhuNB515/KubeVigil](https://github.com/shuhuNB515/KubeVigil)** (`main`)
 <!-- END_SECTION:activity -->
+
+</td>
+    <td width="45%" valign="top">
+
+**Now & Philosophy**
+
+- `01` — 深耕 **eBPF 内核态可观测性与云原生运行时防御**。
+- `02` — 探索 **AI Agent × 自动化安全研究工作流**。
+- `03` — 打造低延迟、极简审美的 **多模态交互产品**。
+- `04` — 保持好奇心，从内核到底层协议，再到上层智能。
 
 </td>
   </tr>
 </table>
+
+<div align="center">
+  <a href="https://github.com/shuhuNB515">
+    <img src="https://github-readme-activity-graph.vercel.app/graph?username=shuhuNB515&bg_color=09090b&color=a1a1aa&line=fb7185&point=fda4af&area=true&area_color=9f1239&hide_border=true&custom_title=Contribution%20Pulse" alt="Contribution Pulse Graph" width="100%" />
+  </a>
+</div>
 
 <div align="center">
   <picture>
@@ -100,6 +128,6 @@
 
 <div align="center">
   <sub>
-    <code>0x00 · SHU</code> &nbsp;—&nbsp; <i>Explore the kernel, build the intelligent edge.</i>
+    <code>α SCORPII · ANTARES · ♏</code> &nbsp;—&nbsp; <i>Explore the kernel, build the intelligent edge.</i>
   </sub>
 </div>

@@ -22,8 +22,8 @@ jobs:
         with:
           github_user_name: shuhuNB515
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#059669&color_dots=#f4f4f5,#a7f3d0,#34d399,#10b981,#065f46
-            dist/github-contribution-grid-snake-dark.svg?color_snake=#34d399&color_dots=#09090b,#022c22,#065f46,#10b981,#6ee7b7
+            dist/github-contribution-grid-snake.svg?color_snake=#e11d48&color_dots=#f4f4f5,#fecdd3,#fb7185,#e11d48,#9f1239
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#fb7185&color_dots=#09090b,#4c0519,#9f1239,#e11d48,#fda4af
 
       - name: Deploy Snake SVG to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
