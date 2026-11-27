@@ -89,11 +89,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.11.27` · `PUSH` — **[shuhuNB515/hunter-skill](https://github.com/shuhuNB515/hunter-skill)** (`main`)
-- `2026.11.27` · `PUSH` — **[shuhuNB515/pentest-best](https://github.com/shuhuNB515/pentest-best)** (`main`)
-- `2026.11.26` · `PUSH` — **[shuhuNB515/Sentio-AI](https://github.com/shuhuNB515/Sentio-AI)** (`main`)
-- `2026.11.26` · `PUSH` — **[shuhuNB515/Vocalendar](https://github.com/shuhuNB515/Vocalendar)** (`main`)
-- `2026.11.26` · `PUSH` — **[shuhuNB515/KubeVigil](https://github.com/shuhuNB515/KubeVigil)** (`main`)
+- `2026.11.27` · `ISSUE OPENED` — **[Seeed-Projects/reBot-DevArm#116](https://github.com/Seeed-Projects/reBot-DevArm/issues/116)**
+- `2026.11.27` · `ISSUE OPENED` — **[Seeed-Projects/reBot-DevArm#115](https://github.com/Seeed-Projects/reBot-DevArm/issues/115)**
+- `2026.11.27` · `PR OPENED` — **[Seeed-Projects/reBot-DevArm#114](https://github.com/Seeed-Projects/reBot-DevArm/pull/114)**
+- `2026.11.27` · `STAR` — **[AlkaidSTART/network-demo](https://github.com/AlkaidSTART/network-demo)**
+- `2026.11.27` · `STAR` — **[AlkaidSTART/redbook](https://github.com/AlkaidSTART/redbook)**
 <!-- END_SECTION:activity -->
 
 </td>
