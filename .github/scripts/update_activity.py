@@ -9,6 +9,7 @@ USERNAME = "shuhuNB515"
 BLOG_RSS_URL = "https://shu560.cn/rss.xml"
 README_PATH = "README.md"
 TERMINAL_SVG_PATH = "assets/neofetch-terminal.svg"
+PULSE_SVG_PATH = "assets/contribution-pulse.svg"
 MAX_ACTIVITY = 5
 MAX_POSTS = 5
 
@@ -24,6 +25,25 @@ def github_get(path):
         headers["Authorization"] = f"Bearer {token}"
 
     req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def github_graphql(query):
+    token = os.environ.get("GITHUB_TOKEN")
+    if not token:
+        return None
+    body = json.dumps({"query": query}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=body,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": f"{USERNAME}-profile-updater",
+        },
+    )
     with urllib.request.urlopen(req, timeout=15) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
@@ -133,6 +153,246 @@ def update_terminal_svg():
         f.write(svg)
 
 
+def generate_contribution_pulse_svg():
+    query = """
+    {
+      user(login: "%s") {
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+              }
+            }
+          }
+        }
+      }
+    }
+    """ % USERNAME
+    try:
+        res = github_graphql(query)
+        if not res or "data" not in res:
+            return
+        cal = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+        total = cal["totalContributions"]
+        days = [d for w in cal["weeks"] for d in w["contributionDays"]][-30:]
+    except Exception:
+        return
+
+    if not days:
+        return
+
+    counts = [d["contributionCount"] for d in days]
+    max_val = max(counts) if max(counts) > 0 else 1
+    today_val = counts[-1]
+    peak_idx = counts.index(max(counts))
+    peak_val = counts[peak_idx]
+    peak_date = days[peak_idx]["date"][5:].replace("-", ".")
+
+    # Chart bounding box
+    left, right = 54.0, 964.0
+    top, bottom = 74.0, 206.0
+    chart_w = right - left
+    chart_h = bottom - top
+    n = len(days)
+
+    pts = []
+    for i, d in enumerate(days):
+        x = left + (chart_w * i / (n - 1)) if n > 1 else left
+        ratio = d["contributionCount"] / max_val
+        y = bottom - (ratio * chart_h * 0.92)
+        pts.append((round(x, 1), round(y, 1), d["contributionCount"], d["date"]))
+
+    # Smooth Catmull-Rom / cubic Bezier path
+    path_parts = [f"M {pts[0][0]} {pts[0][1]}"]
+    for i in range(len(pts) - 1):
+        x0, y0 = pts[i][0], pts[i][1]
+        x1, y1 = pts[i + 1][0], pts[i + 1][1]
+        cx = round((x0 + x1) / 2.0, 1)
+        path_parts.append(f"C {cx} {y0}, {cx} {y1}, {x1} {y1}")
+    line_path = " ".join(path_parts)
+    area_path = f"{line_path} L {pts[-1][0]} {bottom} L {pts[0][0]} {bottom} Z"
+
+    # Y-axis grid lines (4 levels)
+    grid_lines = []
+    for frac in (0.0, 0.33, 0.66, 1.0):
+        gy = round(bottom - frac * chart_h * 0.92, 1)
+        gval = int(round(max_val * frac))
+        grid_lines.append(
+            f'<line x1="{left}" y1="{gy}" x2="{right}" y2="{gy}" stroke="#18181b" stroke-width="1" stroke-dasharray="3 4"/>'
+            f'<text x="{left - 10}" y="{gy + 3}" text-anchor="end" class="axis">{gval}</text>'
+        )
+
+    # X-axis date labels (every 5 days + last day)
+    x_labels = []
+    for i, (x, _y, _c, dt) in enumerate(pts):
+        if i % 5 == 0 or i == n - 1:
+            lbl = dt[5:].replace("-", ".")
+            x_labels.append(f'<text x="{x}" y="{bottom + 20}" text-anchor="middle" class="axis">{lbl}</text>')
+
+    # Active data nodes + value labels for non-zero days
+    nodes_svg = []
+    for idx, (x, y, c, _dt) in enumerate(pts):
+        if c > 0:
+            is_peak = idx == peak_idx
+            r = 4.2 if is_peak else 3.0
+            cls = "node-peak" if is_peak else "node-active"
+            nodes_svg.append(f'<circle cx="{x}" cy="{y}" r="{r + 5}" fill="#f43f5e" fill-opacity="0.22" class="{cls}"/>')
+            nodes_svg.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffffff" stroke="#fb7185" stroke-width="1.6"/>')
+            label_y = max(top - 6, y - 10)
+            nodes_svg.append(f'<text x="{x}" y="{label_y}" text-anchor="middle" class="val-lbl">{c}</text>')
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 248" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pulse-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <linearGradient id="area-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.38"/>
+      <stop offset="70%" stop-color="#9f1239" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="45%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#fda4af"/>
+    </linearGradient>
+    <linearGradient id="energy-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fda4af" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="comet-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#fda4af" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scan-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </linearGradient>
+    <path id="pulse-curve-path" d="{line_path}"/>
+    <clipPath id="pulse-clip">
+      <rect width="1000" height="248" rx="12"/>
+    </clipPath>
+    <style>
+      .hdr {{
+        font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        fill: #fb7185;
+        font-weight: 600;
+      }}
+      .stat {{
+        font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 10.5px;
+        fill: #a1a1aa;
+      }}
+      .stat-num {{
+        fill: #fafafa;
+        font-weight: 700;
+      }}
+      .stat-hi {{
+        fill: #fda4af;
+        font-weight: 700;
+      }}
+      .axis {{
+        font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 9.5px;
+        fill: #52525b;
+      }}
+      .val-lbl {{
+        font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 9.5px;
+        fill: #fecdd3;
+        font-weight: 600;
+      }}
+      .energy-wave {{
+        stroke-dasharray: 90 1200;
+        stroke-dashoffset: 1290;
+        animation: pulseFlow 4.5s ease-in-out infinite;
+      }}
+      @keyframes pulseFlow {{
+        0% {{ stroke-dashoffset: 1290; opacity: 0; }}
+        10% {{ opacity: 1; }}
+        88% {{ opacity: 0.95; }}
+        100% {{ stroke-dashoffset: -90; opacity: 0; }}
+      }}
+      .node-peak {{
+        animation: peakBreath 2.2s ease-in-out infinite;
+      }}
+      .node-active {{
+        animation: peakBreath 3.4s ease-in-out 0.7s infinite;
+      }}
+      @keyframes peakBreath {{
+        0%, 100% {{ opacity: 0.95; }}
+        50% {{ opacity: 0.2; }}
+      }}
+      .live-dot {{
+        animation: liveBlink 1.8s ease-in-out infinite;
+      }}
+      @keyframes liveBlink {{
+        0%, 100% {{ opacity: 1; }}
+        50% {{ opacity: 0.25; }}
+      }}
+      .scanner {{
+        animation: scanX 7s ease-in-out infinite;
+      }}
+      @keyframes scanX {{
+        0% {{ transform: translateX(-160px); }}
+        100% {{ transform: translateX(1020px); }}
+      }}
+    </style>
+  </defs>
+
+  <g clip-path="url(#pulse-clip)">
+    <rect width="1000" height="248" rx="12" fill="url(#pulse-bg)"/>
+    <rect x="0" y="54" width="140" height="156" fill="url(#scan-grad)" class="scanner"/>
+
+    <!-- Header -->
+    <circle cx="28" cy="29" r="3.5" fill="#f43f5e" class="live-dot"/>
+    <text x="40" y="33" class="hdr">CONTRIBUTION PULSE · LAST 30 DAYS</text>
+    <text x="964" y="33" text-anchor="end" class="stat">
+      YEARLY <tspan class="stat-num">{total}</tspan>  ·  TODAY <tspan class="stat-hi">+{today_val}</tspan>  ·  PEAK <tspan class="stat-hi">{peak_val}</tspan> ({peak_date})
+    </text>
+    <line x1="24" y1="48" x2="976" y2="48" stroke="#18181b" stroke-width="1"/>
+
+    <!-- Grid & Axes -->
+    {"".join(grid_lines)}
+    {"".join(x_labels)}
+
+    <!-- Area Fill & Main Curve -->
+    <path d="{area_path}" fill="url(#area-grad)"/>
+    <path d="{line_path}" fill="none" stroke="url(#line-grad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="{line_path}" fill="none" stroke="url(#energy-grad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="energy-wave"/>
+
+    <!-- Traveling Comet Orb along Real Contribution Curve -->
+    <circle r="8" fill="url(#comet-glow)">
+      <animateMotion dur="4.5s" repeatCount="indefinite">
+        <mpath href="#pulse-curve-path"/>
+      </animateMotion>
+    </circle>
+    <circle r="2.6" fill="#ffffff">
+      <animateMotion dur="4.5s" repeatCount="indefinite">
+        <mpath href="#pulse-curve-path"/>
+      </animateMotion>
+    </circle>
+
+    <!-- Active Day Nodes & Counts -->
+    {"".join(nodes_svg)}
+  </g>
+  <rect x="0.5" y="0.5" width="999" height="247" rx="11.5" fill="none" stroke="#27272a" stroke-width="1"/>
+</svg>
+"""
+    os.makedirs(os.path.dirname(PULSE_SVG_PATH), exist_ok=True)
+    with open(PULSE_SVG_PATH, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
 def main():
     with open(README_PATH, "r", encoding="utf-8") as f:
         content = f.read()
@@ -162,6 +422,7 @@ def main():
         f.write(content)
 
     update_terminal_svg()
+    generate_contribution_pulse_svg()
 
 
 if __name__ == "__main__":

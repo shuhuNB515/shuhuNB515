@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 248" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pulse-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <linearGradient id="area-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.38"/>
+      <stop offset="70%" stop-color="#9f1239" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="45%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#fda4af"/>
+    </linearGradient>
+    <linearGradient id="energy-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fda4af" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="comet-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#fda4af" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scan-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </linearGradient>
+    <path id="pulse-curve-path" d="M 54.0 206.0 C 69.7 206.0, 69.7 206.0, 85.4 206.0 C 101.1 206.0, 101.1 206.0, 116.8 206.0 C 132.4 206.0, 132.4 200.7, 148.1 200.7 C 163.8 200.7, 163.8 206.0, 179.5 206.0 C 195.2 206.0, 195.2 206.0, 210.9 206.0 C 226.6 206.0, 226.6 206.0, 242.3 206.0 C 258.0 206.0, 258.0 206.0, 273.7 206.0 C 289.4 206.0, 289.4 199.6, 305.0 199.6 C 320.7 199.6, 320.7 206.0, 336.4 206.0 C 352.1 206.0, 352.1 206.0, 367.8 206.0 C 383.5 206.0, 383.5 201.7, 399.2 201.7 C 414.9 201.7, 414.9 192.2, 430.6 192.2 C 446.2 192.2, 446.2 199.6, 461.9 199.6 C 477.6 199.6, 477.6 206.0, 493.3 206.0 C 509.0 206.0, 509.0 206.0, 524.7 206.0 C 540.4 206.0, 540.4 206.0, 556.1 206.0 C 571.8 206.0, 571.8 206.0, 587.4 206.0 C 603.1 206.0, 603.1 206.0, 618.8 206.0 C 634.5 206.0, 634.5 206.0, 650.2 206.0 C 665.9 206.0, 665.9 206.0, 681.6 206.0 C 697.3 206.0, 697.3 206.0, 713.0 206.0 C 728.6 206.0, 728.6 206.0, 744.3 206.0 C 760.0 206.0, 760.0 206.0, 775.7 206.0 C 791.4 206.0, 791.4 206.0, 807.1 206.0 C 822.8 206.0, 822.8 206.0, 838.5 206.0 C 854.2 206.0, 854.2 206.0, 869.9 206.0 C 885.5 206.0, 885.5 206.0, 901.2 206.0 C 916.9 206.0, 916.9 183.6, 932.6 183.6 C 948.3 183.6, 948.3 84.6, 964.0 84.6"/>
+    <clipPath id="pulse-clip">
+      <rect width="1000" height="248" rx="12"/>
+    </clipPath>
+    <style>
+      .hdr {
+        font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        fill: #fb7185;
+        font-weight: 600;
+      }
+      .stat {
+        font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 10.5px;
+        fill: #a1a1aa;
+      }
+      .stat-num {
+        fill: #fafafa;
+        font-weight: 700;
+      }
+      .stat-hi {
+        fill: #fda4af;
+        font-weight: 700;
+      }
+      .axis {
+        font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 9.5px;
+        fill: #52525b;
+      }
+      .val-lbl {
+        font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 9.5px;
+        fill: #fecdd3;
+        font-weight: 600;
+      }
+      .energy-wave {
+        stroke-dasharray: 90 1200;
+        stroke-dashoffset: 1290;
+        animation: pulseFlow 4.5s ease-in-out infinite;
+      }
+      @keyframes pulseFlow {
+        0% { stroke-dashoffset: 1290; opacity: 0; }
+        10% { opacity: 1; }
+        88% { opacity: 0.95; }
+        100% { stroke-dashoffset: -90; opacity: 0; }
+      }
+      .node-peak {
+        animation: peakBreath 2.2s ease-in-out infinite;
+      }
+      .node-active {
+        animation: peakBreath 3.4s ease-in-out 0.7s infinite;
+      }
+      @keyframes peakBreath {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.2; }
+      }
+      .live-dot {
+        animation: liveBlink 1.8s ease-in-out infinite;
+      }
+      @keyframes liveBlink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.25; }
+      }
+      .scanner {
+        animation: scanX 7s ease-in-out infinite;
+      }
+      @keyframes scanX {
+        0% { transform: translateX(-160px); }
+        100% { transform: translateX(1020px); }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#pulse-clip)">
+    <rect width="1000" height="248" rx="12" fill="url(#pulse-bg)"/>
+    <rect x="0" y="54" width="140" height="156" fill="url(#scan-grad)" class="scanner"/>
+
+    <!-- Header -->
+    <circle cx="28" cy="29" r="3.5" fill="#f43f5e" class="live-dot"/>
+    <text x="40" y="33" class="hdr">CONTRIBUTION PULSE · LAST 30 DAYS</text>
+    <text x="964" y="33" text-anchor="end" class="stat">
+      YEARLY <tspan class="stat-num">343</tspan>  ·  TODAY <tspan class="stat-hi">+114</tspan>  ·  PEAK <tspan class="stat-hi">114</tspan> (11.27)
+    </text>
+    <line x1="24" y1="48" x2="976" y2="48" stroke="#18181b" stroke-width="1"/>
+
+    <!-- Grid & Axes -->
+    <line x1="54.0" y1="206.0" x2="964.0" y2="206.0" stroke="#18181b" stroke-width="1" stroke-dasharray="3 4"/><text x="44.0" y="209.0" text-anchor="end" class="axis">0</text><line x1="54.0" y1="165.9" x2="964.0" y2="165.9" stroke="#18181b" stroke-width="1" stroke-dasharray="3 4"/><text x="44.0" y="168.9" text-anchor="end" class="axis">38</text><line x1="54.0" y1="125.8" x2="964.0" y2="125.8" stroke="#18181b" stroke-width="1" stroke-dasharray="3 4"/><text x="44.0" y="128.8" text-anchor="end" class="axis">75</text><line x1="54.0" y1="84.6" x2="964.0" y2="84.6" stroke="#18181b" stroke-width="1" stroke-dasharray="3 4"/><text x="44.0" y="87.6" text-anchor="end" class="axis">114</text>
+    <text x="54.0" y="226.0" text-anchor="middle" class="axis">10.29</text><text x="210.9" y="226.0" text-anchor="middle" class="axis">11.03</text><text x="367.8" y="226.0" text-anchor="middle" class="axis">11.08</text><text x="524.7" y="226.0" text-anchor="middle" class="axis">11.13</text><text x="681.6" y="226.0" text-anchor="middle" class="axis">11.18</text><text x="838.5" y="226.0" text-anchor="middle" class="axis">11.23</text><text x="964.0" y="226.0" text-anchor="middle" class="axis">11.27</text>
+
+    <!-- Area Fill & Main Curve -->
+    <path d="M 54.0 206.0 C 69.7 206.0, 69.7 206.0, 85.4 206.0 C 101.1 206.0, 101.1 206.0, 116.8 206.0 C 132.4 206.0, 132.4 200.7, 148.1 200.7 C 163.8 200.7, 163.8 206.0, 179.5 206.0 C 195.2 206.0, 195.2 206.0, 210.9 206.0 C 226.6 206.0, 226.6 206.0, 242.3 206.0 C 258.0 206.0, 258.0 206.0, 273.7 206.0 C 289.4 206.0, 289.4 199.6, 305.0 199.6 C 320.7 199.6, 320.7 206.0, 336.4 206.0 C 352.1 206.0, 352.1 206.0, 367.8 206.0 C 383.5 206.0, 383.5 201.7, 399.2 201.7 C 414.9 201.7, 414.9 192.2, 430.6 192.2 C 446.2 192.2, 446.2 199.6, 461.9 199.6 C 477.6 199.6, 477.6 206.0, 493.3 206.0 C 509.0 206.0, 509.0 206.0, 524.7 206.0 C 540.4 206.0, 540.4 206.0, 556.1 206.0 C 571.8 206.0, 571.8 206.0, 587.4 206.0 C 603.1 206.0, 603.1 206.0, 618.8 206.0 C 634.5 206.0, 634.5 206.0, 650.2 206.0 C 665.9 206.0, 665.9 206.0, 681.6 206.0 C 697.3 206.0, 697.3 206.0, 713.0 206.0 C 728.6 206.0, 728.6 206.0, 744.3 206.0 C 760.0 206.0, 760.0 206.0, 775.7 206.0 C 791.4 206.0, 791.4 206.0, 807.1 206.0 C 822.8 206.0, 822.8 206.0, 838.5 206.0 C 854.2 206.0, 854.2 206.0, 869.9 206.0 C 885.5 206.0, 885.5 206.0, 901.2 206.0 C 916.9 206.0, 916.9 183.6, 932.6 183.6 C 948.3 183.6, 948.3 84.6, 964.0 84.6 L 964.0 206.0 L 54.0 206.0 Z" fill="url(#area-grad)"/>
+    <path d="M 54.0 206.0 C 69.7 206.0, 69.7 206.0, 85.4 206.0 C 101.1 206.0, 101.1 206.0, 116.8 206.0 C 132.4 206.0, 132.4 200.7, 148.1 200.7 C 163.8 200.7, 163.8 206.0, 179.5 206.0 C 195.2 206.0, 195.2 206.0, 210.9 206.0 C 226.6 206.0, 226.6 206.0, 242.3 206.0 C 258.0 206.0, 258.0 206.0, 273.7 206.0 C 289.4 206.0, 289.4 199.6, 305.0 199.6 C 320.7 199.6, 320.7 206.0, 336.4 206.0 C 352.1 206.0, 352.1 206.0, 367.8 206.0 C 383.5 206.0, 383.5 201.7, 399.2 201.7 C 414.9 201.7, 414.9 192.2, 430.6 192.2 C 446.2 192.2, 446.2 199.6, 461.9 199.6 C 477.6 199.6, 477.6 206.0, 493.3 206.0 C 509.0 206.0, 509.0 206.0, 524.7 206.0 C 540.4 206.0, 540.4 206.0, 556.1 206.0 C 571.8 206.0, 571.8 206.0, 587.4 206.0 C 603.1 206.0, 603.1 206.0, 618.8 206.0 C 634.5 206.0, 634.5 206.0, 650.2 206.0 C 665.9 206.0, 665.9 206.0, 681.6 206.0 C 697.3 206.0, 697.3 206.0, 713.0 206.0 C 728.6 206.0, 728.6 206.0, 744.3 206.0 C 760.0 206.0, 760.0 206.0, 775.7 206.0 C 791.4 206.0, 791.4 206.0, 807.1 206.0 C 822.8 206.0, 822.8 206.0, 838.5 206.0 C 854.2 206.0, 854.2 206.0, 869.9 206.0 C 885.5 206.0, 885.5 206.0, 901.2 206.0 C 916.9 206.0, 916.9 183.6, 932.6 183.6 C 948.3 183.6, 948.3 84.6, 964.0 84.6" fill="none" stroke="url(#line-grad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 54.0 206.0 C 69.7 206.0, 69.7 206.0, 85.4 206.0 C 101.1 206.0, 101.1 206.0, 116.8 206.0 C 132.4 206.0, 132.4 200.7, 148.1 200.7 C 163.8 200.7, 163.8 206.0, 179.5 206.0 C 195.2 206.0, 195.2 206.0, 210.9 206.0 C 226.6 206.0, 226.6 206.0, 242.3 206.0 C 258.0 206.0, 258.0 206.0, 273.7 206.0 C 289.4 206.0, 289.4 199.6, 305.0 199.6 C 320.7 199.6, 320.7 206.0, 336.4 206.0 C 352.1 206.0, 352.1 206.0, 367.8 206.0 C 383.5 206.0, 383.5 201.7, 399.2 201.7 C 414.9 201.7, 414.9 192.2, 430.6 192.2 C 446.2 192.2, 446.2 199.6, 461.9 199.6 C 477.6 199.6, 477.6 206.0, 493.3 206.0 C 509.0 206.0, 509.0 206.0, 524.7 206.0 C 540.4 206.0, 540.4 206.0, 556.1 206.0 C 571.8 206.0, 571.8 206.0, 587.4 206.0 C 603.1 206.0, 603.1 206.0, 618.8 206.0 C 634.5 206.0, 634.5 206.0, 650.2 206.0 C 665.9 206.0, 665.9 206.0, 681.6 206.0 C 697.3 206.0, 697.3 206.0, 713.0 206.0 C 728.6 206.0, 728.6 206.0, 744.3 206.0 C 760.0 206.0, 760.0 206.0, 775.7 206.0 C 791.4 206.0, 791.4 206.0, 807.1 206.0 C 822.8 206.0, 822.8 206.0, 838.5 206.0 C 854.2 206.0, 854.2 206.0, 869.9 206.0 C 885.5 206.0, 885.5 206.0, 901.2 206.0 C 916.9 206.0, 916.9 183.6, 932.6 183.6 C 948.3 183.6, 948.3 84.6, 964.0 84.6" fill="none" stroke="url(#energy-grad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="energy-wave"/>
+
+    <!-- Traveling Comet Orb along Real Contribution Curve -->
+    <circle r="8" fill="url(#comet-glow)">
+      <animateMotion dur="4.5s" repeatCount="indefinite">
+        <mpath href="#pulse-curve-path"/>
+      </animateMotion>
+    </circle>
+    <circle r="2.6" fill="#ffffff">
+      <animateMotion dur="4.5s" repeatCount="indefinite">
+        <mpath href="#pulse-curve-path"/>
+      </animateMotion>
+    </circle>
+
+    <!-- Active Day Nodes & Counts -->
+    <circle cx="148.1" cy="200.7" r="8.0" fill="#f43f5e" fill-opacity="0.22" class="node-active"/><circle cx="148.1" cy="200.7" r="3.0" fill="#ffffff" stroke="#fb7185" stroke-width="1.6"/><text x="148.1" y="190.7" text-anchor="middle" class="val-lbl">5</text><circle cx="305.0" cy="199.6" r="8.0" fill="#f43f5e" fill-opacity="0.22" class="node-active"/><circle cx="305.0" cy="199.6" r="3.0" fill="#ffffff" stroke="#fb7185" stroke-width="1.6"/><text x="305.0" y="189.6" text-anchor="middle" class="val-lbl">6</text><circle cx="399.2" cy="201.7" r="8.0" fill="#f43f5e" fill-opacity="0.22" class="node-active"/><circle cx="399.2" cy="201.7" r="3.0" fill="#ffffff" stroke="#fb7185" stroke-width="1.6"/><text x="399.2" y="191.7" text-anchor="middle" class="val-lbl">4</text><circle cx="430.6" cy="192.2" r="8.0" fill="#f43f5e" fill-opacity="0.22" class="node-active"/><circle cx="430.6" cy="192.2" r="3.0" fill="#ffffff" stroke="#fb7185" stroke-width="1.6"/><text x="430.6" y="182.2" text-anchor="middle" class="val-lbl">13</text><circle cx="461.9" cy="199.6" r="8.0" fill="#f43f5e" fill-opacity="0.22" class="node-active"/><circle cx="461.9" cy="199.6" r="3.0" fill="#ffffff" stroke="#fb7185" stroke-width="1.6"/><text x="461.9" y="189.6" text-anchor="middle" class="val-lbl">6</text><circle cx="932.6" cy="183.6" r="8.0" fill="#f43f5e" fill-opacity="0.22" class="node-active"/><circle cx="932.6" cy="183.6" r="3.0" fill="#ffffff" stroke="#fb7185" stroke-width="1.6"/><text x="932.6" y="173.6" text-anchor="middle" class="val-lbl">21</text><circle cx="964.0" cy="84.6" r="9.2" fill="#f43f5e" fill-opacity="0.22" class="node-peak"/><circle cx="964.0" cy="84.6" r="4.2" fill="#ffffff" stroke="#fb7185" stroke-width="1.6"/><text x="964.0" y="74.6" text-anchor="middle" class="val-lbl">114</text>
+  </g>
+  <rect x="0.5" y="0.5" width="999" height="247" rx="11.5" fill="none" stroke="#27272a" stroke-width="1"/>
+</svg>

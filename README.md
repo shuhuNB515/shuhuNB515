@@ -34,13 +34,13 @@
 
 <p align="left">
   <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=go,py,ts,vue,linux,kubernetes,docker,tauri,nodejs,git&theme=dark" alt="Tech Stack Icons" />
+    <img src="https://skillicons.dev/icons?i=go,py,c,cpp,ts,js,php,bash,linux,kubernetes,docker,nginx,vue,vite,tailwind,tauri,nodejs,express,flask,django,sqlite,postgres,git,githubactions&perline=12&theme=dark" alt="Tech Stack Icons" />
   </a>
 </p>
 
-- **Security & Cloud-Native** — `eBPF` · `Kubernetes` · `Linux Kernel` · `Go` · `SRC / Pentest` · `CTF` · `macOS Reverse / Dylib`
-- **AI & Agent Engineering** — `Multimodal AI` · `Claude Code Skills` · `MCP` · `NLP / ASR` · `Python` · `Agent Workflows`
-- **Frontend & Tooling** — `Vue 3` · `TypeScript` · `Tauri` · `Node.js` · `Puppeteer` · `WebGL / Audio Viz`
+- **Security & Systems** — `eBPF` · `C / C++` · `Go` · `Kubernetes` · `Linux Kernel` · `SRC / Pentest` · `CTF (Pwn / Crypto / Misc)` · `macOS Reverse / Dylib`
+- **AI & Backend** — `Python` · `Flask` · `Django` · `Node.js` · `Express` · `Multimodal AI` · `Claude Code Skills` · `MCP` · `NLP / ASR` · `SQLite / PostgreSQL`
+- **Frontend & Tooling** — `Vue 3` · `TypeScript` · `Vite` · `Tailwind CSS` · `Tauri` · `Puppeteer` · `WebGL / Audio Viz` · `Docker` · `Nginx` · `GitHub Actions`
 
 ---
 
@@ -150,10 +150,10 @@
 
 <!-- START_SECTION:activity -->
 - `2026.11.27` · `PUSH` — **[shuhuNB515/hunter-skill](https://github.com/shuhuNB515/hunter-skill)** (`main`)
-- `2026.11.27` · `PUSH` — **[shuhuNB515/pentest-best](https://github.com/shuhuNB515/pentest-best)** (`main`)
-- `2026.11.26` · `PUSH` — **[shuhuNB515/Sentio-AI](https://github.com/shuhuNB515/Sentio-AI)** (`main`)
-- `2026.11.26` · `PUSH` — **[shuhuNB515/Vocalendar](https://github.com/shuhuNB515/Vocalendar)** (`main`)
-- `2026.11.26` · `PUSH` — **[shuhuNB515/KubeVigil](https://github.com/shuhuNB515/KubeVigil)** (`main`)
+- `2026.11.27` · `ISSUE OPENED` — **[Seeed-Projects/reBot-DevArm#116](https://github.com/Seeed-Projects/reBot-DevArm/issues/116)**
+- `2026.11.27` · `ISSUE OPENED` — **[Seeed-Projects/reBot-DevArm#115](https://github.com/Seeed-Projects/reBot-DevArm/issues/115)**
+- `2026.11.27` · `PR OPENED` — **[Seeed-Projects/reBot-DevArm#114](https://github.com/Seeed-Projects/reBot-DevArm/pull/114)**
+- `2026.11.27` · `STAR` — **[AlkaidSTART/network-demo](https://github.com/AlkaidSTART/network-demo)**
 <!-- END_SECTION:activity -->
 
 </td>
@@ -180,7 +180,7 @@
 
 <div align="center">
   <a href="https://github.com/shuhuNB515">
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=shuhuNB515&bg_color=09090b&color=a1a1aa&line=fb7185&point=fda4af&area=true&area_color=9f1239&hide_border=true&custom_title=Contribution%20Pulse" alt="Contribution Pulse Graph" width="100%" />
+    <img src="./assets/contribution-pulse.svg" alt="Contribution Pulse Graph" width="100%" />
   </a>
 </div>
 
