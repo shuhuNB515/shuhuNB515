@@ -112,10 +112,10 @@
     <text x="72" y="80" class="v">Multimodal · Agents · SRC Skills</text>
 
     <text x="0" y="100" class="k">Repos</text>
-    <text x="72" y="100" class="v-accent"><!-- REPOS_START -->32 Public Repositories<!-- REPOS_END --></text>
+    <text x="72" y="100" class="v-accent"><!-- REPOS_START -->46 Public Repositories<!-- REPOS_END --></text>
 
     <text x="0" y="120" class="k">Stars</text>
-    <text x="72" y="120" class="v-accent"><!-- STARS_START -->51 Stars Earned<!-- STARS_END --></text>
+    <text x="72" y="120" class="v-accent"><!-- STARS_START -->65 Stars Earned<!-- STARS_END --></text>
 
     <text x="0" y="140" class="k">Links</text>
     <text x="72" y="140" class="v">shu560.cn · zpoint.studio</text>

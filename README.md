@@ -140,11 +140,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
+- `2026.11.27` · `CREATE` — **[shuhuNB515/MCMS](https://github.com/shuhuNB515/MCMS)** (`fix/ssrf-special-ip-ranges`)
 - `2026.11.27` · `PUSH` — **[shuhuNB515/hunter-skill](https://github.com/shuhuNB515/hunter-skill)** (`main`)
-- `2026.11.27` · `ISSUE OPENED` — **[Seeed-Projects/reBot-DevArm#116](https://github.com/Seeed-Projects/reBot-DevArm/issues/116)**
-- `2026.11.27` · `ISSUE OPENED` — **[Seeed-Projects/reBot-DevArm#115](https://github.com/Seeed-Projects/reBot-DevArm/issues/115)**
-- `2026.11.27` · `PR OPENED` — **[Seeed-Projects/reBot-DevArm#114](https://github.com/Seeed-Projects/reBot-DevArm/pull/114)**
-- `2026.11.27` · `STAR` — **[AlkaidSTART/network-demo](https://github.com/AlkaidSTART/network-demo)**
+- `2026.11.27` · `CREATE` — **[shuhuNB515/baoyu-skills](https://github.com/shuhuNB515/baoyu-skills)** (`fix/baoyu-fetch-cdp-disconnect-and-runtime-cleanup`)
+- `2026.11.27` · `CREATE` — **[shuhuNB515/TencentDB-Agent-Memory](https://github.com/shuhuNB515/TencentDB-Agent-Memory)** (`fix/ts-sdk-http-transport-security-and-lifecycle`)
+- `2026.11.27` · `PUSH` — **[shuhuNB515/clown-src-6k-skill](https://github.com/shuhuNB515/clown-src-6k-skill)** (`main`)
 <!-- END_SECTION:activity -->
 
 </td>
