@@ -1,10 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 38" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 40" width="100%" height="100%">
   <defs>
     <linearGradient id="bar-bg" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#09090b"/>
-      <stop offset="50%" stop-color="#0c0a0d"/>
+      <stop offset="50%" stop-color="#0d080c"/>
       <stop offset="100%" stop-color="#09090b"/>
     </linearGradient>
+    <linearGradient id="sweep-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="bar-clip">
+      <rect width="1000" height="40" rx="8"/>
+    </clipPath>
     <style>
       .tag {
         font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
@@ -17,27 +25,38 @@
         font-weight: 600;
       }
       .dot {
-        animation: blink 2.8s ease-in-out infinite;
+        animation: blink 2.2s ease-in-out infinite;
       }
       .dot-delay {
-        animation: blink 2.8s ease-in-out 1.4s infinite;
+        animation: blink 2.2s ease-in-out 1.1s infinite;
+      }
+      .beam {
+        animation: beamMove 5.5s ease-in-out infinite;
       }
       @keyframes blink {
         0%, 100% { opacity: 1; }
-        50% { opacity: 0.25; }
+        50% { opacity: 0.2; }
+      }
+      @keyframes beamMove {
+        0% { transform: translateX(-240px); }
+        100% { transform: translateX(1040px); }
       }
     </style>
   </defs>
 
-  <rect width="1000" height="38" rx="8" fill="url(#bar-bg)" stroke="#18181b" stroke-width="1"/>
+  <g clip-path="url(#bar-clip)">
+    <rect width="1000" height="40" rx="8" fill="url(#bar-bg)"/>
+    <rect x="0" y="0" width="220" height="40" fill="url(#sweep-light)" class="beam"/>
+  </g>
+  <rect x="0.5" y="0.5" width="999" height="39" rx="7.5" fill="none" stroke="#27272a" stroke-width="1"/>
 
-  <g transform="translate(24, 23)">
+  <g transform="translate(24, 24)">
     <circle cx="0" cy="-3.5" r="3" fill="#f43f5e" class="dot"/>
-    <text x="12" y="0" class="tag"><tspan class="accent">STATUS</tspan> · EXPLORING eBPF &amp; AUTONOMOUS SECURITY AGENTS</text>
+    <text x="12" y="0" class="tag"><tspan class="accent">LIVE TELEMETRY</tspan> · eBPF KERNEL SECURITY &amp; AI AGENT SYSTEMS</text>
   </g>
 
-  <g transform="translate(650, 23)">
-    <circle cx="0" cy="-3.5" r="2.5" fill="#fb7185" class="dot-delay"/>
+  <g transform="translate(646, 24)">
+    <circle cx="0" cy="-3.5" r="2.6" fill="#67e8f9" class="dot-delay"/>
     <text x="12" y="0" class="tag">SCORPIUS ♏ · <tspan class="accent">α SCO 16h 29m / −26° 25′</tspan></text>
   </g>
 </svg>
