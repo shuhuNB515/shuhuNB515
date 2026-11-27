@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://github.com/shuhuNB515">
-  <img src="./assets/shuhu-banner.svg" alt="Shu — Security Researcher & Full-Stack AI Builder (Scorpius)" width="100%" />
+  <img src="./assets/shuhu-banner.svg?v=5" alt="Shu — Security Researcher & Full-Stack AI Builder (Scorpius)" width="100%" />
 </a>
 
 <br/>

@@ -201,6 +201,43 @@
         letter-spacing: -1px;
         fill: url(#title-shimmer);
       }
+      .char-h-type {
+        animation: typeH 6s step-end infinite;
+      }
+      .char-u-type {
+        animation: typeU 6s step-end infinite;
+      }
+      @keyframes typeH {
+        0%, 47.9% { opacity: 1; }
+        48%, 63.9% { opacity: 0; }
+        64%, 100% { opacity: 1; }
+      }
+      @keyframes typeU {
+        0%, 35.9% { opacity: 1; }
+        36%, 75.9% { opacity: 0; }
+        76%, 100% { opacity: 1; }
+      }
+      .cursor-track {
+        animation: cursorMove 6s step-end infinite;
+      }
+      @keyframes cursorMove {
+        0%, 35.9% { transform: translateX(0px); }
+        36%, 47.9% { transform: translateX(-22px); }
+        48%, 63.9% { transform: translateX(-44px); }
+        64%, 75.9% { transform: translateX(-22px); }
+        76%, 100% { transform: translateX(0px); }
+      }
+      .underline-track {
+        transform-origin: 128px 58px;
+        animation: underlineScale 6s ease-in-out infinite;
+      }
+      @keyframes underlineScale {
+        0%, 33% { transform: scaleX(1); }
+        38%, 46% { transform: scaleX(0.68); }
+        50%, 62% { transform: scaleX(0.35); }
+        66%, 74% { transform: scaleX(0.68); }
+        78%, 100% { transform: scaleX(1); }
+      }
       .title-cursor {
         fill: #fb7185;
         animation: cursorBlink 0.9s step-end infinite;
@@ -523,30 +560,24 @@
         <text x="128" y="50" class="title glitch-cyan">Shu</text>
         <text x="128" y="50" class="title glitch-rose">Shu</text>
 
-        <!-- Per-Character Wave-Floating S / h / u with Stepwise Delete & Retype -->
+        <!-- Per-Character Wave-Floating S / h / u with Stepwise Delete and Retype -->
         <g class="char-float-1">
           <text x="128" y="50" class="title">S</text>
         </g>
         <g class="char-float-2">
-          <text x="152" y="50" class="title">h
-            <animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.36;0.48;0.64;0.76" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
-          </text>
+          <text x="152" y="50" class="title char-h-type">h</text>
         </g>
         <g class="char-float-3">
-          <text x="174" y="50" class="title">u
-            <animate attributeName="opacity" values="1;0;0;0;1" keyTimes="0;0.36;0.48;0.64;0.76" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
-          </text>
+          <text x="174" y="50" class="title char-u-type">u</text>
         </g>
 
         <!-- Tracking Blinking Terminal Cursor -->
-        <rect x="200" y="20" width="3.2" height="32" rx="1.6" class="title-cursor">
-          <animate attributeName="x" values="200;178;156;178;200" keyTimes="0;0.36;0.48;0.64;0.76" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
-        </rect>
+        <g class="cursor-track">
+          <rect x="200" y="20" width="3.2" height="32" rx="1.6" class="title-cursor"/>
+        </g>
 
         <!-- Dynamic Neon Underline synced to Shu -> Sh -> S -> Sh -> Shu -->
-        <rect x="128" y="58" width="68" height="2" rx="1" fill="#fb7185" opacity="0.75">
-          <animate attributeName="width" values="68;46;24;46;68" keyTimes="0;0.36;0.48;0.64;0.76" dur="6s" repeatCount="indefinite"/>
-        </rect>
+        <rect x="128" y="58" width="68" height="2" rx="1" fill="#fb7185" opacity="0.8" class="underline-track"/>
       </g>
 
       <!-- Gently Floating Shimmer Subtitle -->
