@@ -127,20 +127,11 @@
 
 ### 04 · GitHub Telemetry & 3D Contributions
 
-<table>
-  <tr>
-    <td width="54%" valign="middle" align="center">
-      <a href="https://github.com/shuhuNB515">
-        <img src="https://github-readme-stats.vercel.app/api?username=shuhuNB515&show_icons=true&hide_border=true&bg_color=09090b&title_color=fb7185&icon_color=fb7185&text_color=d4d4d8&ring_color=f43f5e&include_all_commits=true&count_private=true" alt="Shu's GitHub Stats" width="100%" />
-      </a>
-    </td>
-    <td width="46%" valign="middle" align="center">
-      <a href="https://github.com/shuhuNB515">
-        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=shuhuNB515&layout=compact&hide_border=true&bg_color=09090b&title_color=fb7185&text_color=d4d4d8&langs_count=6" alt="Top Languages" width="100%" />
-      </a>
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <a href="https://github.com/shuhuNB515">
+    <img src="./assets/github-telemetry.svg" alt="GitHub Live Telemetry & Language Matrix" width="100%" />
+  </a>
+</div>
 
 <table>
   <tr>

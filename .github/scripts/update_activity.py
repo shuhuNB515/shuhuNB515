@@ -10,6 +10,7 @@ BLOG_RSS_URL = "https://shu560.cn/rss.xml"
 README_PATH = "README.md"
 TERMINAL_SVG_PATH = "assets/neofetch-terminal.svg"
 PULSE_SVG_PATH = "assets/contribution-pulse.svg"
+TELEMETRY_SVG_PATH = "assets/github-telemetry.svg"
 MAX_ACTIVITY = 5
 MAX_POSTS = 5
 
@@ -393,6 +394,263 @@ def generate_contribution_pulse_svg():
         f.write(svg)
 
 
+def generate_github_telemetry_svg():
+    query = """
+    {
+      user(login: "%s") {
+        followers { totalCount }
+        pullRequests { totalCount }
+        issues { totalCount }
+        contributionsCollection {
+          totalCommitContributions
+          restrictedContributionsCount
+          contributionCalendar {
+            totalContributions
+          }
+        }
+        repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+          totalCount
+          nodes {
+            stargazerCount
+            languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+              edges {
+                size
+                node { name color }
+              }
+            }
+          }
+        }
+      }
+    }
+    """ % USERNAME
+    try:
+        res = github_graphql(query)
+        if not res or "data" not in res:
+            return
+        u = res["data"]["user"]
+        total_contribs = u["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+        total_commits = (
+            u["contributionsCollection"]["totalCommitContributions"]
+            + u["contributionsCollection"]["restrictedContributionsCount"]
+        )
+        total_prs = u["pullRequests"]["totalCount"]
+        total_issues = u["issues"]["totalCount"]
+        owned_repos = u["repositories"]["totalCount"]
+        total_stars = sum(n["stargazerCount"] for n in u["repositories"]["nodes"])
+
+        lang_sizes = {}
+        lang_colors = {}
+        for node in u["repositories"]["nodes"]:
+            for edge in node["languages"]["edges"]:
+                lname = edge["node"]["name"]
+                lang_sizes[lname] = lang_sizes.get(lname, 0) + edge["size"]
+                if edge["node"].get("color"):
+                    lang_colors[lname] = edge["node"]["color"]
+    except Exception:
+        return
+
+    # Top 6 languages
+    sorted_langs = sorted(lang_sizes.items(), key=lambda x: x[1], reverse=True)[:6]
+    total_bytes = sum(sz for _, sz in sorted_langs) or 1
+
+    # Compute activity grade ring (progress 0..1)
+    score = min(1.0, (total_contribs / 500.0) * 0.55 + (total_stars / 80.0) * 0.25 + (total_prs / 60.0) * 0.20)
+    if score >= 0.85:
+        grade = "A+"
+    elif score >= 0.70:
+        grade = "A"
+    elif score >= 0.55:
+        grade = "A-"
+    elif score >= 0.40:
+        grade = "B+"
+    else:
+        grade = "B"
+
+    circ = 2 * 3.14159 * 42
+    dash_filled = round(circ * max(0.25, score), 1)
+    dash_gap = round(circ - dash_filled, 1)
+
+    # Stacked language bar segments (width 428px at x=536..964)
+    bar_x = 536.0
+    bar_w = 428.0
+    bar_segments = []
+    cur_x = bar_x
+    for lname, sz in sorted_langs:
+        seg_w = round(bar_w * (sz / total_bytes), 2)
+        col = lang_colors.get(lname, "#fb7185")
+        bar_segments.append(
+            f'<rect x="{cur_x:.2f}" y="76" width="{seg_w:.2f}" height="10" fill="{col}"/>'
+        )
+        cur_x += seg_w
+
+    # Two-column language list with animated mini bars
+    lang_rows = []
+    for idx, (lname, sz) in enumerate(sorted_langs):
+        pct = sz * 100.0 / total_bytes
+        col = lang_colors.get(lname, "#fb7185")
+        col_idx = idx % 2
+        row_idx = idx // 2
+        lx = 536 + col_idx * 222
+        ly = 116 + row_idx * 36
+        mini_w = max(8.0, round(180.0 * (pct / 100.0), 1))
+        delay = f"{idx * 0.25:.2f}s"
+        lang_rows.append(
+            f'<circle cx="{lx + 5}" cy="{ly - 4}" r="4" fill="{col}" class="dot-pulse" style="animation-delay:{delay}"/>'
+            f'<text x="{lx + 16}" y="{ly}" class="lang-name">{lname}</text>'
+            f'<text x="{lx + 190}" y="{ly}" text-anchor="end" class="lang-pct">{pct:.1f}%</text>'
+            f'<rect x="{lx + 16}" y="{ly + 7}" width="174" height="3" rx="1.5" fill="#18181b"/>'
+            f'<rect x="{lx + 16}" y="{ly + 7}" width="{mini_w}" height="3" rx="1.5" fill="{col}" fill-opacity="0.85"/>'
+        )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" width="100%" height="100%">
+  <defs>
+    <linearGradient id="tel-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <linearGradient id="ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="50%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="bar-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="lang-bar-clip">
+      <rect x="536" y="76" width="428" height="10" rx="5"/>
+    </clipPath>
+    <style>
+      .sec-hdr {{
+        font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        fill: #fb7185;
+        font-weight: 600;
+      }}
+      .m-label {{
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 12.5px;
+        fill: #a1a1aa;
+      }}
+      .m-val {{
+        font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 13px;
+        fill: #fafafa;
+        font-weight: 700;
+      }}
+      .grade-txt {{
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 26px;
+        fill: #fafafa;
+        font-weight: 700;
+      }}
+      .grade-sub {{
+        font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 8.5px;
+        letter-spacing: 1.5px;
+        fill: #fda4af;
+      }}
+      .lang-name {{
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 12px;
+        fill: #e4e4e7;
+        font-weight: 500;
+      }}
+      .lang-pct {{
+        font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 11px;
+        fill: #a1a1aa;
+      }}
+      .ring-orbit {{
+        transform-origin: 416px 128px;
+        animation: ringSpin 18s linear infinite;
+      }}
+      .ring-glow {{
+        transform-origin: 416px 128px;
+        animation: ringPulse 3.4s ease-in-out infinite;
+      }}
+      @keyframes ringSpin {{
+        from {{ transform: rotate(0deg); }}
+        to {{ transform: rotate(360deg); }}
+      }}
+      @keyframes ringPulse {{
+        0%, 100% {{ opacity: 0.95; }}
+        50% {{ opacity: 0.45; }}
+      }}
+      .bar-glint {{
+        animation: glintSlide 4.2s ease-in-out infinite;
+      }}
+      @keyframes glintSlide {{
+        0% {{ transform: translateX(-120px); }}
+        100% {{ transform: translateX(520px); }}
+      }}
+      .dot-pulse {{
+        animation: dotBreath 3s ease-in-out infinite;
+      }}
+      @keyframes dotBreath {{
+        0%, 100% {{ opacity: 1; }}
+        50% {{ opacity: 0.4; }}
+      }}
+      .live-dot {{
+        animation: dotBreath 1.8s ease-in-out infinite;
+      }}
+    </style>
+  </defs>
+
+  <!-- Left Card: GitHub Live Telemetry -->
+  <rect x="0.5" y="0.5" width="490" height="225" rx="12" fill="url(#tel-bg)" stroke="#27272a" stroke-width="1"/>
+  <circle cx="24" cy="30" r="3.2" fill="#f43f5e" class="live-dot"/>
+  <text x="36" y="34" class="sec-hdr">GITHUB LIVE TELEMETRY</text>
+  <line x1="20" y1="48" x2="470" y2="48" stroke="#18181b" stroke-width="1"/>
+
+  <g transform="translate(26, 78)">
+    <text x="0" y="0" class="m-label">Total Stars Earned</text>
+    <text x="278" y="0" text-anchor="end" class="m-val">{total_stars}</text>
+
+    <text x="0" y="28" class="m-label">Yearly Contributions</text>
+    <text x="278" y="28" text-anchor="end" class="m-val">{total_contribs}</text>
+
+    <text x="0" y="56" class="m-label">Total Commits (1Y)</text>
+    <text x="278" y="56" text-anchor="end" class="m-val">{total_commits}</text>
+
+    <text x="0" y="84" class="m-label">Pull Requests</text>
+    <text x="278" y="84" text-anchor="end" class="m-val">{total_prs}</text>
+
+    <text x="0" y="112" class="m-label">Issues · Original Repos</text>
+    <text x="278" y="112" text-anchor="end" class="m-val">{total_issues} · {owned_repos}</text>
+  </g>
+
+  <!-- Animated Activity Ring -->
+  <circle cx="416" cy="128" r="52" fill="none" stroke="#fb7185" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 6" class="ring-orbit"/>
+  <circle cx="416" cy="128" r="42" fill="none" stroke="#18181b" stroke-width="6"/>
+  <circle cx="416" cy="128" r="42" fill="none" stroke="url(#ring-grad)" stroke-width="6" stroke-linecap="round"
+          stroke-dasharray="{dash_filled} {dash_gap}" transform="rotate(-90 416 128)" class="ring-glow"/>
+  <text x="416" y="133" text-anchor="middle" class="grade-txt">{grade}</text>
+  <text x="416" y="150" text-anchor="middle" class="grade-sub">LIVE</text>
+
+  <!-- Right Card: Language Matrix -->
+  <rect x="509.5" y="0.5" width="490" height="225" rx="12" fill="url(#tel-bg)" stroke="#27272a" stroke-width="1"/>
+  <circle cx="536" cy="30" r="3.2" fill="#a855f7" class="live-dot"/>
+  <text x="548" y="34" class="sec-hdr">MOST USED LANGUAGES</text>
+  <line x1="528" y1="48" x2="978" y2="48" stroke="#18181b" stroke-width="1"/>
+
+  <!-- Animated Shimmer Language Bar -->
+  <g clip-path="url(#lang-bar-clip)">
+    {"".join(bar_segments)}
+    <rect x="536" y="76" width="90" height="10" fill="url(#bar-sheen)" class="bar-glint"/>
+  </g>
+
+  <!-- Per-Language Rows -->
+  {"".join(lang_rows)}
+</svg>
+"""
+    os.makedirs(os.path.dirname(TELEMETRY_SVG_PATH), exist_ok=True)
+    with open(TELEMETRY_SVG_PATH, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
 def main():
     with open(README_PATH, "r", encoding="utf-8") as f:
         content = f.read()
@@ -423,6 +681,7 @@ def main():
 
     update_terminal_svg()
     generate_contribution_pulse_svg()
+    generate_github_telemetry_svg()
 
 
 if __name__ == "__main__":
