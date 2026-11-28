@@ -623,10 +623,12 @@ def generate_github_telemetry_svg():
   </g>
 
   <!-- Animated Activity Ring -->
-  <circle cx="416" cy="128" r="52" fill="none" stroke="#fb7185" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 6" class="ring-orbit"/>
-  <circle cx="416" cy="128" r="42" fill="none" stroke="#18181b" stroke-width="6"/>
-  <circle cx="416" cy="128" r="42" fill="none" stroke="url(#ring-grad)" stroke-width="6" stroke-linecap="round"
+  <circle cx="416" cy="128" r="52" fill="none" stroke="#fb7185" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 6" class="ring-orbit"/>
+  <circle cx="416" cy="128" r="42" fill="none" stroke="#27272a" stroke-width="6"/>
+  <circle cx="416" cy="128" r="42" fill="none" stroke="#f43f5e" stroke-opacity="0.28" stroke-width="10" stroke-linecap="round"
           stroke-dasharray="{dash_filled} {dash_gap}" transform="rotate(-90 416 128)" class="ring-glow"/>
+  <circle cx="416" cy="128" r="42" fill="none" stroke="#fb7185" stroke-width="5.5" stroke-linecap="round"
+          stroke-dasharray="{dash_filled} {dash_gap}" transform="rotate(-90 416 128)"/>
   <text x="416" y="133" text-anchor="middle" class="grade-txt">{grade}</text>
   <text x="416" y="150" text-anchor="middle" class="grade-sub">LIVE</text>
 
