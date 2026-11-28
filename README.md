@@ -140,11 +140,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.11.28` · `STAR` — **[huggingface/transformers](https://github.com/huggingface/transformers)**
-- `2026.11.28` · `STAR` — **[Xia0xiaoshuan/tideline-harbor](https://github.com/Xia0xiaoshuan/tideline-harbor)**
-- `2026.11.27` · `PUSH` — **[shuhuNB515/zhisun](https://github.com/shuhuNB515/zhisun)** (`main`)
-- `2026.11.27` · `PUSH` — **[shuhuNB515/Sentio-AI](https://github.com/shuhuNB515/Sentio-AI)** (`master`)
-- `2026.11.26` · `CREATE` — **[shuhuNB515/OmniSync](https://github.com/shuhuNB515/OmniSync)** (`codex/fix-republish-failure-history`)
+- `2026.11.26` · `PUSH` — **[GeWu-academy/GeWu-Official-Website](https://github.com/GeWu-academy/GeWu-Official-Website)** (`main`)
+- `2026.11.26` · `PUSH` — **[GeWu-academy/LingOps-Enhanced](https://github.com/GeWu-academy/LingOps-Enhanced)** (`main`)
+- `2026.11.28` · `CREATE` — **[shuhuNB515/transformers](https://github.com/shuhuNB515/transformers)** (`fix/static-indexed-layer-crop-position-ids`)
+- `2026.11.28` · `STAR` — **[shuhuNB515/ms-swift](https://github.com/shuhuNB515/ms-swift)**
+- `2026.11.28` · `STAR` — **[shuhuNB515/php-src](https://github.com/shuhuNB515/php-src)**
 <!-- END_SECTION:activity -->
 
 </td>
