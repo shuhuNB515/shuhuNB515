@@ -106,10 +106,10 @@
     <text x="278" y="0" text-anchor="end" class="m-val">49</text>
 
     <text x="0" y="28" class="m-label">Yearly Contributions</text>
-    <text x="278" y="28" text-anchor="end" class="m-val">422</text>
+    <text x="278" y="28" text-anchor="end" class="m-val">423</text>
 
     <text x="0" y="56" class="m-label">Total Commits (1Y)</text>
-    <text x="278" y="56" text-anchor="end" class="m-val">280</text>
+    <text x="278" y="56" text-anchor="end" class="m-val">281</text>
 
     <text x="0" y="84" class="m-label">Pull Requests</text>
     <text x="278" y="84" text-anchor="end" class="m-val">84</text>
@@ -119,10 +119,12 @@
   </g>
 
   <!-- Animated Activity Ring -->
-  <circle cx="416" cy="128" r="52" fill="none" stroke="#fb7185" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 6" class="ring-orbit"/>
-  <circle cx="416" cy="128" r="42" fill="none" stroke="#18181b" stroke-width="6"/>
-  <circle cx="416" cy="128" r="42" fill="none" stroke="url(#ring-grad)" stroke-width="6" stroke-linecap="round"
-          stroke-dasharray="236.8 27.1" transform="rotate(-90 416 128)" class="ring-glow"/>
+  <circle cx="416" cy="128" r="52" fill="none" stroke="#fb7185" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 6" class="ring-orbit"/>
+  <circle cx="416" cy="128" r="42" fill="none" stroke="#27272a" stroke-width="6"/>
+  <circle cx="416" cy="128" r="42" fill="none" stroke="#f43f5e" stroke-opacity="0.28" stroke-width="10" stroke-linecap="round"
+          stroke-dasharray="237.1 26.8" transform="rotate(-90 416 128)" class="ring-glow"/>
+  <circle cx="416" cy="128" r="42" fill="none" stroke="#fb7185" stroke-width="5.5" stroke-linecap="round"
+          stroke-dasharray="237.1 26.8" transform="rotate(-90 416 128)"/>
   <text x="416" y="133" text-anchor="middle" class="grade-txt">A+</text>
   <text x="416" y="150" text-anchor="middle" class="grade-sub">LIVE</text>
 
