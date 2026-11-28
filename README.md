@@ -140,11 +140,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.11.26` · `PUSH` — **[GeWu-academy/GeWu-Official-Website](https://github.com/GeWu-academy/GeWu-Official-Website)** (`main`)
-- `2026.11.26` · `PUSH` — **[GeWu-academy/LingOps-Enhanced](https://github.com/GeWu-academy/LingOps-Enhanced)** (`main`)
-- `2026.11.28` · `CREATE` — **[shuhuNB515/transformers](https://github.com/shuhuNB515/transformers)** (`fix/static-indexed-layer-crop-position-ids`)
-- `2026.11.28` · `STAR` — **[shuhuNB515/ms-swift](https://github.com/shuhuNB515/ms-swift)**
-- `2026.11.28` · `STAR` — **[shuhuNB515/php-src](https://github.com/shuhuNB515/php-src)**
+- `2026.11.28` · `CREATE` — **[shuhuNB515/claude-howto](https://github.com/shuhuNB515/claude-howto)** (`fix-uk-hooks-readme`)
+- `2026.11.28` · `CREATE` — **[shuhuNB515/taste-skill](https://github.com/shuhuNB515/taste-skill)** (`add-contribution-guides`)
+- `2026.11.28` · `PUSH` — **[shuhuNB515/ai-pojia](https://github.com/shuhuNB515/ai-pojia)** (`fix/stale-lock-recovery`)
+- `2026.11.26` · `CREATE` — **[GeWu-academy/Modu-AI](https://github.com/GeWu-academy/Modu-AI)** (`codex/handle-empty-api-responses`)
+- `2026.11.26` · `CREATE` — **[GeWu-academy/LingOps-Enhanced](https://github.com/GeWu-academy/LingOps-Enhanced)** (`codex/fix-empty-file-patches`)
 <!-- END_SECTION:activity -->
 
 </td>
