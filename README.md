@@ -140,11 +140,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.11.27` · `PUSH` — **[GeWu-academy/hunter-skill](https://github.com/GeWu-academy/hunter-skill)** (`main`)
-- `2026.11.29` · `STAR` — **[shuhuNB515/scikit-learn](https://github.com/shuhuNB515/scikit-learn)**
-- `2026.11.29` · `STAR` — **[shuhuNB515/arwes](https://github.com/shuhuNB515/arwes)**
-- `2026.11.29` · `PR OPENED` — **[scikit-learn/scikit-learn#35562](https://github.com/scikit-learn/scikit-learn/pull/35562)**
-- `2026.11.29` · `PR OPENED` — **[arwes/arwes#248](https://github.com/arwes/arwes/pull/248)**
+- `2026.11.27` · `CREATE` — **[shuhuNB515/Qwen](https://github.com/shuhuNB515/Qwen)** (`fix/finetune-lora-only-bias`)
+- `2026.11.27` · `CREATE` — **[GeWu-academy/hunter-skill](https://github.com/GeWu-academy/hunter-skill)** (`feat/skill-validator-and-ci`)
+- `2026.11.27` · `PUSH` — **[GeWu-academy/pentest-best](https://github.com/GeWu-academy/pentest-best)** (`main`)
+- `2026.11.27` · `CREATE` — **[GeWu-academy/pentest-best](https://github.com/GeWu-academy/pentest-best)** (`feat/cross-platform-deploy`)
+- `2026.11.27` · `CREATE` — **[shuhuNB515/TencentDB-Agent-Memory](https://github.com/shuhuNB515/TencentDB-Agent-Memory)** (`fix/fs-storage-prefix-safety-and-key-validation`)
 <!-- END_SECTION:activity -->
 
 </td>
