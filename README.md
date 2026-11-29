@@ -140,11 +140,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.11.28` · `CREATE` — **[shuhuNB515/claude-howto](https://github.com/shuhuNB515/claude-howto)** (`fix-uk-hooks-readme`)
-- `2026.11.28` · `CREATE` — **[shuhuNB515/taste-skill](https://github.com/shuhuNB515/taste-skill)** (`add-contribution-guides`)
-- `2026.11.28` · `PUSH` — **[shuhuNB515/ai-pojia](https://github.com/shuhuNB515/ai-pojia)** (`fix/stale-lock-recovery`)
-- `2026.11.26` · `CREATE` — **[GeWu-academy/Modu-AI](https://github.com/GeWu-academy/Modu-AI)** (`codex/handle-empty-api-responses`)
-- `2026.11.26` · `CREATE` — **[GeWu-academy/LingOps-Enhanced](https://github.com/GeWu-academy/LingOps-Enhanced)** (`codex/fix-empty-file-patches`)
+- `2026.11.27` · `PUSH` — **[GeWu-academy/hunter-skill](https://github.com/GeWu-academy/hunter-skill)** (`main`)
+- `2026.11.28` · `PUSH` — **[shuhuNB515/Synesthesia](https://github.com/shuhuNB515/Synesthesia)** (`m`)
+- `2026.11.27` · `PUSH` — **[GeWu-academy/pentest-best](https://github.com/GeWu-academy/pentest-best)** (`main`)
+- `2026.11.27` · `PUSH` — **[GeWu-academy/LingOps-Enhanced](https://github.com/GeWu-academy/LingOps-Enhanced)** (`main`)
+- `2026.11.28` · `CREATE` — **[shuhuNB515/dsh-our-free-model](https://github.com/shuhuNB515/dsh-our-free-model)** (`fix/forward-preflight-and-relay-error`)
 <!-- END_SECTION:activity -->
 
 </td>
