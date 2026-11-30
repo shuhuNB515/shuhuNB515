@@ -140,11 +140,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.11.27` · `PUSH` — **[GeWu-academy/clown-src-6k-skill](https://github.com/GeWu-academy/clown-src-6k-skill)** (`main`)
-- `2026.11.27` · `CREATE` — **[shuhuNB515/career-ops](https://github.com/shuhuNB515/career-ops)** (`fix/merge-tracker-data-integrity`)
-- `2026.11.30` · `STAR` — **[shuhuNB515/home](https://github.com/shuhuNB515/home)**
-- `2026.11.29` · `CREATE` — **[shuhuNB515/reverse-skill](https://github.com/shuhuNB515/reverse-skill)** (`fix/journal-scan-hardening`)
-- `2026.11.29` · `CREATE` — **[shuhuNB515/dsh-our-free-model](https://github.com/shuhuNB515/dsh-our-free-model)** (`fix/manifest-parse-gates`)
+- `2026.11.29` · `CREATE` — **[shuhuNB515/scikit-learn](https://github.com/shuhuNB515/scikit-learn)** (`fix-simple-imputer-pandas-na-error`)
+- `2026.11.29` · `CREATE` — **[GeWu-academy/LingOps-Enhanced](https://github.com/GeWu-academy/LingOps-Enhanced)** (`quality/add-regression-ci`)
+- `2026.11.29` · `PUSH` — **[shuhuNB515/taste-skill](https://github.com/shuhuNB515/taste-skill)** (`fix/cli-arg-boundaries`)
+- `2026.11.28` · `PUSH` — **[shuhuNB515/learn-claude-code](https://github.com/shuhuNB515/learn-claude-code)** (`fix/s15-symlink-workdir`)
+- `2026.11.29` · `CREATE` — **[shuhuNB515/taste-skill](https://github.com/shuhuNB515/taste-skill)** (`fix/icons-fetch-nothing-saved`)
 <!-- END_SECTION:activity -->
 
 </td>
