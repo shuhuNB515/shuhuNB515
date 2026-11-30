@@ -140,11 +140,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.11.27` · `CREATE` — **[shuhuNB515/Qwen](https://github.com/shuhuNB515/Qwen)** (`fix/finetune-lora-only-bias`)
-- `2026.11.27` · `CREATE` — **[GeWu-academy/hunter-skill](https://github.com/GeWu-academy/hunter-skill)** (`feat/skill-validator-and-ci`)
-- `2026.11.27` · `PUSH` — **[GeWu-academy/pentest-best](https://github.com/GeWu-academy/pentest-best)** (`main`)
-- `2026.11.27` · `CREATE` — **[GeWu-academy/pentest-best](https://github.com/GeWu-academy/pentest-best)** (`feat/cross-platform-deploy`)
-- `2026.11.27` · `CREATE` — **[shuhuNB515/TencentDB-Agent-Memory](https://github.com/shuhuNB515/TencentDB-Agent-Memory)** (`fix/fs-storage-prefix-safety-and-key-validation`)
+- `2026.11.27` · `PUSH` — **[GeWu-academy/clown-src-6k-skill](https://github.com/GeWu-academy/clown-src-6k-skill)** (`main`)
+- `2026.11.27` · `CREATE` — **[shuhuNB515/career-ops](https://github.com/shuhuNB515/career-ops)** (`fix/merge-tracker-data-integrity`)
+- `2026.11.30` · `STAR` — **[shuhuNB515/home](https://github.com/shuhuNB515/home)**
+- `2026.11.29` · `CREATE` — **[shuhuNB515/reverse-skill](https://github.com/shuhuNB515/reverse-skill)** (`fix/journal-scan-hardening`)
+- `2026.11.29` · `CREATE` — **[shuhuNB515/dsh-our-free-model](https://github.com/shuhuNB515/dsh-our-free-model)** (`fix/manifest-parse-gates`)
 <!-- END_SECTION:activity -->
 
 </td>
