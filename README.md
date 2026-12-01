@@ -140,11 +140,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.11.29` · `CREATE` — **[shuhuNB515/scikit-learn](https://github.com/shuhuNB515/scikit-learn)** (`fix-simple-imputer-pandas-na-error`)
-- `2026.11.29` · `CREATE` — **[GeWu-academy/LingOps-Enhanced](https://github.com/GeWu-academy/LingOps-Enhanced)** (`quality/add-regression-ci`)
-- `2026.11.29` · `PUSH` — **[shuhuNB515/taste-skill](https://github.com/shuhuNB515/taste-skill)** (`fix/cli-arg-boundaries`)
-- `2026.11.28` · `PUSH` — **[shuhuNB515/learn-claude-code](https://github.com/shuhuNB515/learn-claude-code)** (`fix/s15-symlink-workdir`)
-- `2026.11.29` · `CREATE` — **[shuhuNB515/taste-skill](https://github.com/shuhuNB515/taste-skill)** (`fix/icons-fetch-nothing-saved`)
+- `2026.11.30` · `CREATE` — **[shuhuNB515/oekit](https://github.com/shuhuNB515/oekit)** (`ci/fail-on-go-list-errors`)
+- `2026.11.30` · `CREATE` — **[shuhuNB515/funNLP](https://github.com/shuhuNB515/funNLP)** (`data/normalize-thuocl-field-whitespace`)
+- `2026.11.30` · `CREATE` — **[shuhuNB515/funNLP](https://github.com/shuhuNB515/funNLP)** (`data/trim-synonym-whitespace`)
+- `2026.11.30` · `PR MERGED` — **[thedotmack/claude-mem#6604](https://github.com/thedotmack/claude-mem/pull/6604)**
+- `2026.11.30` · `PR MERGED` — **[thedotmack/claude-mem#6612](https://github.com/thedotmack/claude-mem/pull/6612)**
 <!-- END_SECTION:activity -->
 
 </td>
