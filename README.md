@@ -140,11 +140,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.11.30` · `CREATE` — **[shuhuNB515/oekit](https://github.com/shuhuNB515/oekit)** (`ci/fail-on-go-list-errors`)
-- `2026.11.30` · `CREATE` — **[shuhuNB515/funNLP](https://github.com/shuhuNB515/funNLP)** (`data/normalize-thuocl-field-whitespace`)
-- `2026.11.30` · `CREATE` — **[shuhuNB515/funNLP](https://github.com/shuhuNB515/funNLP)** (`data/trim-synonym-whitespace`)
-- `2026.11.30` · `PR MERGED` — **[thedotmack/claude-mem#6604](https://github.com/thedotmack/claude-mem/pull/6604)**
-- `2026.11.30` · `PR MERGED` — **[thedotmack/claude-mem#6612](https://github.com/thedotmack/claude-mem/pull/6612)**
+- `2026.12.01` · `CREATE` — **[shuhuNB515/dsh-our-free-model](https://github.com/shuhuNB515/dsh-our-free-model)** (`fix/hook-timeout-fail-open`)
+- `2026.12.01` · `CREATE` — **[shuhuNB515/funNLP](https://github.com/shuhuNB515/funNLP)** (`docs/update-renamed-repos-llm`)
+- `2026.12.01` · `PR MERGED` — **[oekit/oekit#310](https://github.com/oekit/oekit/pull/310)**
+- `2026.12.01` · `PR MERGED` — **[oekit/oekit#307](https://github.com/oekit/oekit/pull/307)**
+- `2026.12.01` · `PUSH` — **[shuhuNB515/last30days-skill](https://github.com/shuhuNB515/last30days-skill)** (`fix/instagram-taken-at-string`)
 <!-- END_SECTION:activity -->
 
 </td>
