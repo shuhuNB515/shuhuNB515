@@ -63,7 +63,7 @@
 - `2026.08.08` — **[Misc杂项题目学习笔记](https://shu560.cn/posts/ctf-misc/)**
 <!-- END_SECTION:blog -->
 
-<sub>Auto-synced every 30m via RSS · <a href="https://github.com/shuhuNB515/shu-CTF-blog">CTF Blog Archive ↗</a></sub>
+<sub>Auto-synced daily via RSS · <a href="https://github.com/shuhuNB515/shu-CTF-blog">CTF Blog Archive ↗</a></sub>
 
 </td>
   </tr>

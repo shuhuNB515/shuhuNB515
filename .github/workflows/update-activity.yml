@@ -2,8 +2,8 @@ name: Refresh GitHub Real-time Activity Pulse
 
 on:
   schedule:
-    # Runs every 30 minutes automatically
-    - cron: "*/30 * * * *"
+    # Runs once a day automatically (low-frequency, safe for account)
+    - cron: "0 18 * * *"
   workflow_dispatch:
   push:
     branches:
