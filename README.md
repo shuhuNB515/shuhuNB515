@@ -140,11 +140,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.12.01` · `CREATE` — **[shuhuNB515/dsh-our-free-model](https://github.com/shuhuNB515/dsh-our-free-model)** (`fix/hook-timeout-fail-open`)
-- `2026.12.01` · `CREATE` — **[shuhuNB515/funNLP](https://github.com/shuhuNB515/funNLP)** (`docs/update-renamed-repos-llm`)
-- `2026.12.01` · `PR MERGED` — **[oekit/oekit#310](https://github.com/oekit/oekit/pull/310)**
-- `2026.12.01` · `PR MERGED` — **[oekit/oekit#307](https://github.com/oekit/oekit/pull/307)**
-- `2026.12.01` · `PUSH` — **[shuhuNB515/last30days-skill](https://github.com/shuhuNB515/last30days-skill)** (`fix/instagram-taken-at-string`)
+- `2026.12.10` · `PR OPENED` — **[thedotmack/claude-mem#7002](https://github.com/thedotmack/claude-mem/pull/7002)**
+- `2026.12.09` · `CREATE` — **[shuhuNB515/dsh-desktop](https://github.com/shuhuNB515/dsh-desktop)** (`fix/dialog-follows-focused-display`)
+- `2026.12.10` · `PR OPENED` — **[thedotmack/claude-mem#7001](https://github.com/thedotmack/claude-mem/pull/7001)**
+- `2026.12.09` · `CREATE` — **[shuhuNB515/dsh-our-free-model](https://github.com/shuhuNB515/dsh-our-free-model)** (`fix/eac-cancel-unbound-link`)
+- `2026.12.09` · `CREATE` — **[shuhuNB515/claude-mem](https://github.com/shuhuNB515/claude-mem)** (`fix/audit-input-byte-cap-again`)
 <!-- END_SECTION:activity -->
 
 </td>
