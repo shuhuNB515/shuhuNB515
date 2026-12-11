@@ -100,7 +100,7 @@
 
 <div align="center">
   <a href="https://github.com/shuhuNB515">
-    <img src="./assets/contrib-3d-constellation.svg" alt="3D Constellation Contribution Terrain" width="100%" />
+    <img src="./assets/contrib-3d-constellation.svg?v=2" alt="3D Constellation Contribution Terrain" width="100%" />
   </a>
 </div>
 
