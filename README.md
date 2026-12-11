@@ -40,7 +40,7 @@
 </p>
 
 <div align="center">
-  <img src="./assets/stack-matrix.svg?v=2" alt="Security, AI and Full-Stack Matrix" width="100%" />
+  <img src="./assets/stack-matrix.svg?v=3" alt="Security, AI and Full-Stack Matrix" width="100%" />
 </div>
 
 <img src="./assets/divider.svg?v=4" alt="" width="100%" />
@@ -49,7 +49,7 @@
 
 <div align="center">
   <a href="https://shu560.cn">
-    <img src="./assets/terminal-writing.svg" alt="Shu Terminal and Latest Writing from shu560.cn" width="100%" />
+    <img src="./assets/terminal-writing.svg?v=2" alt="Shu Terminal and Latest Writing from shu560.cn" width="100%" />
   </a>
 </div>
 
@@ -68,7 +68,7 @@
 
 <div align="center">
   <a href="https://github.com/shuhuNB515?tab=repositories">
-    <img src="./assets/more-works.svg" alt="More Shipped Projects" width="100%" />
+    <img src="./assets/more-works.svg?v=2" alt="More Shipped Projects" width="100%" />
   </a>
 </div>
 
@@ -100,7 +100,7 @@
 
 <div align="center">
   <a href="https://github.com/shuhuNB515">
-    <img src="./assets/contrib-3d-constellation.svg?v=2" alt="3D Constellation Contribution Terrain" width="100%" />
+    <img src="./assets/contrib-3d-constellation.svg?v=3" alt="3D Constellation Contribution Terrain" width="100%" />
   </a>
 </div>
 

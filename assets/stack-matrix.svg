@@ -51,6 +51,13 @@
     <g clip-path="url(#c1)">
       <rect width="322" height="204" fill="url(#sm-bg)"/>
       <rect width="322" height="3.5" fill="url(#sm-top-1)"/>
+      <g opacity="0.45">
+        <path d="M 218 22 L 246 38 L 274 28 L 298 46" fill="none" stroke="#fda4af" stroke-width="1" stroke-dasharray="2 3"/>
+        <circle cx="218" cy="22" r="2" fill="#fda4af" class="dot"/>
+        <circle cx="246" cy="38" r="2.2" fill="#ffffff" class="dot" style="animation-delay:0.6s"/>
+        <circle cx="274" cy="28" r="1.8" fill="#f43f5e" class="dot" style="animation-delay:1.2s"/>
+        <path d="M 298 39 L 299 45 L 305 46 L 299 47 L 298 53 L 297 47 L 291 46 L 297 45 Z" fill="#ffffff" class="dot"/>
+      </g>
       <rect x="0" y="0" width="76" height="204" fill="url(#sheen)" class="sweep"/>
     </g>
     <rect x="0.75" y="0.75" width="320.5" height="202.5" rx="13.5" fill="none" stroke="#f43f5e" stroke-width="1.3" class="b-pulse"/>
@@ -85,6 +92,13 @@
     <g clip-path="url(#c2)">
       <rect width="322" height="204" fill="url(#sm-bg)"/>
       <rect width="322" height="3.5" fill="url(#sm-top-2)"/>
+      <g opacity="0.45">
+        <path d="M 218 36 L 248 20 L 276 36 L 300 24" fill="none" stroke="#d8b4fe" stroke-width="1" stroke-dasharray="2 3"/>
+        <circle cx="218" cy="36" r="2" fill="#d8b4fe" class="dot" style="animation-delay:0.4s"/>
+        <circle cx="248" cy="20" r="2.4" fill="#ffffff" class="dot" style="animation-delay:1s"/>
+        <circle cx="276" cy="36" r="1.8" fill="#a855f7" class="dot" style="animation-delay:1.5s"/>
+        <path d="M 300 17 L 301 23 L 307 24 L 301 25 L 300 31 L 299 25 L 293 24 L 299 23 Z" fill="#d8b4fe" class="dot"/>
+      </g>
       <rect x="0" y="0" width="76" height="204" fill="url(#sheen)" class="sweep" style="animation-delay:0.8s"/>
     </g>
     <rect x="0.75" y="0.75" width="320.5" height="202.5" rx="13.5" fill="none" stroke="#a855f7" stroke-width="1.3" class="b-pulse" style="animation-delay:0.5s"/>
@@ -119,6 +133,13 @@
     <g clip-path="url(#c3)">
       <rect width="322" height="204" fill="url(#sm-bg)"/>
       <rect width="322" height="3.5" fill="url(#sm-top-3)"/>
+      <g opacity="0.45">
+        <path d="M 222 24 L 252 38 L 280 22 L 302 38" fill="none" stroke="#67e8f9" stroke-width="1" stroke-dasharray="2 3"/>
+        <circle cx="222" cy="24" r="2" fill="#67e8f9" class="dot" style="animation-delay:0.8s"/>
+        <circle cx="252" cy="38" r="2.2" fill="#ffffff" class="dot" style="animation-delay:1.4s"/>
+        <circle cx="280" cy="22" r="1.8" fill="#06b6d4" class="dot" style="animation-delay:0.2s"/>
+        <path d="M 302 31 L 303 37 L 309 38 L 303 39 L 302 45 L 301 39 L 295 38 L 301 37 Z" fill="#67e8f9" class="dot"/>
+      </g>
       <rect x="0" y="0" width="76" height="204" fill="url(#sheen)" class="sweep" style="animation-delay:1.6s"/>
     </g>
     <rect x="0.75" y="0.75" width="320.5" height="202.5" rx="13.5" fill="none" stroke="#06b6d4" stroke-width="1.3" class="b-pulse" style="animation-delay:1.0s"/>

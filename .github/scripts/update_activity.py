@@ -1237,15 +1237,58 @@ def generate_3d_constellation_svg():
     <rect width="1000" height="440" fill="url(#c3d-neb1)"/>
     <rect width="1000" height="440" fill="url(#c3d-neb2)"/>
 
-    <!-- Deep-Space Starfield -->
-    <g fill="#e4e4e7">
-      <circle cx="72" cy="84" r="1.2" class="tw"/>
-      <circle cx="154" cy="96" r="1.4" fill="#c4b5fd" class="tw" style="animation-delay:0.8s"/>
-      <circle cx="242" cy="74" r="1.1" fill="#fda4af" class="tw" style="animation-delay:1.4s"/>
-      <circle cx="328" cy="112" r="1.3" fill="#67e8f9" class="tw" style="animation-delay:0.4s"/>
-      <circle cx="664" cy="82" r="1.2" class="tw" style="animation-delay:1.1s"/>
-      <circle cx="888" cy="94" r="1.3" fill="#fda4af" class="tw" style="animation-delay:0.5s"/>
-      <circle cx="944" cy="186" r="1.3" fill="#67e8f9" class="tw" style="animation-delay:1.2s"/>
+    <!-- Planetarium Celestial Dome Arcs, Companion Constellations (Libra & Sagittarius) & Meteor Shower -->
+    <g>
+      <ellipse cx="500" cy="460" rx="520" ry="370" fill="none" stroke="#a855f7" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 8"/>
+      <ellipse cx="500" cy="460" rx="380" ry="285" fill="none" stroke="#f43f5e" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 7"/>
+      <line x1="542" y1="48" x2="542" y2="412" stroke="#27272a" stroke-opacity="0.45" stroke-width="0.8" stroke-dasharray="2 6"/>
+
+      <!-- Left Companion Constellation: LIBRA (天秤座) -->
+      <g opacity="0.78">
+        <path d="M 104 132 L 154 88 L 218 112 L 182 162 Z" fill="none" stroke="#a855f7" stroke-opacity="0.7" stroke-width="1.4"/>
+        <line x1="182" y1="162" x2="210" y2="202" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.2"/>
+        <line x1="104" y1="132" x2="86" y2="178" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.2"/>
+        <circle cx="104" cy="132" r="2.8" fill="#d8b4fe" class="tw"/>
+        <circle cx="154" cy="88" r="3.4" fill="#ffffff" class="tw" style="animation-delay:0.6s"/>
+        <circle cx="218" cy="112" r="2.8" fill="#c4b5fd" class="tw" style="animation-delay:1.2s"/>
+        <circle cx="182" cy="162" r="2.6" fill="#ffffff" class="tw" style="animation-delay:0.4s"/>
+        <circle cx="210" cy="202" r="2.2" fill="#d8b4fe" class="tw" style="animation-delay:1.5s"/>
+        <circle cx="86" cy="178" r="2.2" fill="#d8b4fe" class="tw" style="animation-delay:0.9s"/>
+        <text x="154" y="76" text-anchor="middle" class="sky-sub">LIBRA · ♎</text>
+      </g>
+
+      <!-- Right Companion Constellation: SAGITTARIUS (射手座) -->
+      <g opacity="0.78">
+        <path d="M 862 124 L 896 96 L 938 112 L 948 154 L 892 162 Z" fill="none" stroke="#06b6d4" stroke-opacity="0.7" stroke-width="1.4"/>
+        <line x1="896" y1="96" x2="914" y2="74" stroke="#67e8f9" stroke-opacity="0.6" stroke-width="1.2"/>
+        <circle cx="862" cy="124" r="2.6" fill="#67e8f9" class="tw" style="animation-delay:0.5s"/>
+        <circle cx="896" cy="96" r="3.2" fill="#ffffff" class="tw" style="animation-delay:1.1s"/>
+        <circle cx="938" cy="112" r="2.7" fill="#67e8f9" class="tw" style="animation-delay:0.2s"/>
+        <circle cx="948" cy="154" r="2.6" fill="#ffffff" class="tw" style="animation-delay:0.8s"/>
+        <circle cx="892" cy="162" r="2.7" fill="#67e8f9" class="tw" style="animation-delay:1.4s"/>
+        <circle cx="914" cy="74" r="2.4" fill="#ffffff" class="tw"/>
+        <text x="914" y="65" text-anchor="middle" class="sky-sub">SAGITTARIUS · ♐</text>
+      </g>
+
+      <!-- Animated Meteor Shower across the 3D Sky -->
+      <line x1="360" y1="56" x2="290" y2="92" stroke="#fda4af" stroke-width="1.8" stroke-linecap="round" opacity="0">
+        <animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.45;0.52;0.64;1" dur="6s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-110 58;-110 58" keyTimes="0;0.45;0.64;1" dur="6s" repeatCount="indefinite"/>
+      </line>
+      <line x1="940" y1="60" x2="880" y2="90" stroke="#67e8f9" stroke-width="1.6" stroke-linecap="round" opacity="0">
+        <animate attributeName="opacity" values="0;0;0.9;0;0" keyTimes="0;0.18;0.25;0.38;1" dur="7.5s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-120 60;-120 60" keyTimes="0;0.18;0.38;1" dur="7.5s" repeatCount="indefinite"/>
+      </line>
+
+      <!-- Deep-Space Multi-Tint Starfield -->
+      <circle cx="52" cy="84" r="1.3" fill="#e4e4e7" class="tw"/>
+      <circle cx="288" cy="78" r="1.4" fill="#c4b5fd" class="tw" style="animation-delay:0.8s"/>
+      <circle cx="348" cy="144" r="1.2" fill="#fda4af" class="tw" style="animation-delay:1.4s"/>
+      <circle cx="642" cy="82" r="1.4" fill="#67e8f9" class="tw" style="animation-delay:0.4s"/>
+      <circle cx="712" cy="96" r="1.2" fill="#ffffff" class="tw" style="animation-delay:1.1s"/>
+      <circle cx="842" cy="78" r="1.3" fill="#fda4af" class="tw" style="animation-delay:0.5s"/>
+      <circle cx="964" cy="216" r="1.3" fill="#67e8f9" class="tw" style="animation-delay:1.2s"/>
+      <circle cx="64" cy="276" r="1.3" fill="#c4b5fd" class="tw" style="animation-delay:0.7s"/>
       <circle cx="110" cy="364" r="1.2" fill="#fda4af" class="tw" style="animation-delay:1.7s"/>
       <circle cx="284" cy="392" r="1.1" fill="#c4b5fd" class="tw" style="animation-delay:0.6s"/>
     </g>
@@ -1437,10 +1480,20 @@ def generate_terminal_writing_svg(blog_items):
     <rect x="112" y="-10" width="6.5" height="12" rx="1" fill="#fb7185" class="blink"/>
   </g>
 
-  <!-- Right: Latest Writing (RSS) -->
+  <!-- Right: Latest Writing (RSS) with Subtle Cosmic Constellation Backdrop -->
   <rect x="509.5" y="0.5" width="490" height="285" rx="14" fill="url(#tw-bg)" stroke="#27272a"/>
+  <g opacity="0.55">
+    <path d="M 886 68 L 916 96 L 948 86 L 966 122 L 942 158 L 968 192 L 938 228" fill="none" stroke="#fb7185" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 4"/>
+    <circle cx="886" cy="68" r="2" fill="#d8b4fe" class="dot"/>
+    <circle cx="916" cy="96" r="2.6" fill="#ffffff" class="dot" style="animation-delay:0.6s"/>
+    <circle cx="948" cy="86" r="2" fill="#fda4af" class="dot" style="animation-delay:1.1s"/>
+    <circle cx="966" cy="122" r="2.4" fill="#67e8f9" class="dot" style="animation-delay:0.3s"/>
+    <circle cx="942" cy="158" r="2.2" fill="#ffffff" class="dot" style="animation-delay:0.9s"/>
+    <circle cx="968" cy="192" r="2.4" fill="#fda4af" class="dot" style="animation-delay:1.4s"/>
+    <path d="M 938 218 L 939.2 226.8 L 948 228 L 939.2 229.2 L 938 238 L 936.8 229.2 L 928 228 L 936.8 226.8 Z" fill="#ffffff" class="dot"/>
+  </g>
   <circle cx="536" cy="30" r="3.2" fill="#f43f5e" class="dot"/>
-  <text x="548" y="34" class="hdr">LATEST WRITING · SHU560.CN</text>
+  <text x="548" y="34" class="hdr">LATEST WRITING · SHU560.CN · ♏</text>
   <line x1="530" y1="48" x2="978" y2="48" stroke="#18181b"/>
   {"".join(post_rows)}
   <text x="536" y="266" class="sub">AUTO-SYNCED EVERY 6H VIA RSS · CLICK CARD TO READ ↗</text>

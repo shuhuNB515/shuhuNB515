@@ -9,11 +9,27 @@
       .name { font-family: 'Inter',-apple-system,sans-serif; font-size: 13.5px; font-weight: 700; fill: #fafafa; }
       .desc { font-family: 'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size: 11.5px; fill: #a1a1aa; }
       .tag { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 10px; fill: #fda4af; }
+      .tw { animation: tw 2.8s ease-in-out infinite; }
+      @keyframes tw { 0%,100% { opacity: 1; } 50% { opacity: .22; } }
+      .flow { stroke-dasharray: 45 480; stroke-dashoffset: 525; animation: fl 5s ease-in-out infinite; }
+      @keyframes fl { 0% { stroke-dashoffset: 525; opacity: 0; } 15% { opacity: .9; } 85% { opacity: .85; } 100% { stroke-dashoffset: -45; opacity: 0; } }
     </style>
   </defs>
 
   <rect x="0.5" y="0.5" width="999" height="175" rx="14" fill="url(#mw-bg)" stroke="#27272a"/>
-  <text x="24" y="28" class="hdr">MORE SHIPPED PROJECTS</text>
+  <!-- Header Constellation Ribbon -->
+  <circle cx="24" cy="24" r="3" fill="#f43f5e" class="tw"/>
+  <text x="36" y="28" class="hdr">MORE SHIPPED PROJECTS · CONSTELLATION INDEX</text>
+  <g opacity="0.8">
+    <path d="M 760 24 L 802 16 L 846 28 L 892 18 L 938 26 L 972 18" fill="none" stroke="#fb7185" stroke-opacity="0.45" stroke-width="1.1"/>
+    <path d="M 760 24 L 802 16 L 846 28 L 892 18 L 938 26 L 972 18" fill="none" stroke="#ffffff" stroke-width="1.8" class="flow"/>
+    <circle cx="760" cy="24" r="2" fill="#c4b5fd" class="tw"/>
+    <circle cx="802" cy="16" r="2.2" fill="#ffffff" class="tw" style="animation-delay:0.5s"/>
+    <circle cx="846" cy="28" r="2.4" fill="#fda4af" class="tw" style="animation-delay:1s"/>
+    <circle cx="892" cy="18" r="2" fill="#67e8f9" class="tw" style="animation-delay:1.5s"/>
+    <circle cx="938" cy="26" r="2.2" fill="#ffffff" class="tw" style="animation-delay:0.8s"/>
+    <path d="M 972 11 L 973 17 L 979 18 L 973 19 L 972 25 L 971 19 L 965 18 L 971 17 Z" fill="#ffffff" class="tw"/>
+  </g>
   <line x1="24" y1="40" x2="976" y2="40" stroke="#18181b"/>
 
   <!-- Row 1 -->

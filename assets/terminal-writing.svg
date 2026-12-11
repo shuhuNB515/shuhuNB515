@@ -68,10 +68,20 @@
     <rect x="112" y="-10" width="6.5" height="12" rx="1" fill="#fb7185" class="blink"/>
   </g>
 
-  <!-- Right: Latest Writing (RSS) -->
+  <!-- Right: Latest Writing (RSS) with Subtle Cosmic Constellation Backdrop -->
   <rect x="509.5" y="0.5" width="490" height="285" rx="14" fill="url(#tw-bg)" stroke="#27272a"/>
+  <g opacity="0.55">
+    <path d="M 886 68 L 916 96 L 948 86 L 966 122 L 942 158 L 968 192 L 938 228" fill="none" stroke="#fb7185" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 4"/>
+    <circle cx="886" cy="68" r="2" fill="#d8b4fe" class="dot"/>
+    <circle cx="916" cy="96" r="2.6" fill="#ffffff" class="dot" style="animation-delay:0.6s"/>
+    <circle cx="948" cy="86" r="2" fill="#fda4af" class="dot" style="animation-delay:1.1s"/>
+    <circle cx="966" cy="122" r="2.4" fill="#67e8f9" class="dot" style="animation-delay:0.3s"/>
+    <circle cx="942" cy="158" r="2.2" fill="#ffffff" class="dot" style="animation-delay:0.9s"/>
+    <circle cx="968" cy="192" r="2.4" fill="#fda4af" class="dot" style="animation-delay:1.4s"/>
+    <path d="M 938 218 L 939.2 226.8 L 948 228 L 939.2 229.2 L 938 238 L 936.8 229.2 L 928 228 L 936.8 226.8 Z" fill="#ffffff" class="dot"/>
+  </g>
   <circle cx="536" cy="30" r="3.2" fill="#f43f5e" class="dot"/>
-  <text x="548" y="34" class="hdr">LATEST WRITING · SHU560.CN</text>
+  <text x="548" y="34" class="hdr">LATEST WRITING · SHU560.CN · ♏</text>
   <line x1="530" y1="48" x2="978" y2="48" stroke="#18181b"/>
   <rect x="536" y="69" width="78" height="20" rx="4" fill="#18181b" stroke="#27272a"/><text x="575" y="82" text-anchor="middle" class="pdate">2026.08.10</text><text x="626" y="82" class="ptitle">Django 学习笔记</text><rect x="536" y="107" width="78" height="20" rx="4" fill="#18181b" stroke="#27272a"/><text x="575" y="120" text-anchor="middle" class="pdate">2026.08.10</text><text x="626" y="120" class="ptitle">Flask 学习笔记</text><rect x="536" y="145" width="78" height="20" rx="4" fill="#18181b" stroke="#27272a"/><text x="575" y="158" text-anchor="middle" class="pdate">2026.08.08</text><text x="626" y="158" class="ptitle">密码学：RSA到底是什么东西？</text><rect x="536" y="183" width="78" height="20" rx="4" fill="#18181b" stroke="#27272a"/><text x="575" y="196" text-anchor="middle" class="pdate">2026.08.08</text><text x="626" y="196" class="ptitle">从零开始的CTF之路：一只小鲤鱼的自我修养</text><rect x="536" y="221" width="78" height="20" rx="4" fill="#18181b" stroke="#27272a"/><text x="575" y="234" text-anchor="middle" class="pdate">2026.08.08</text><text x="626" y="234" class="ptitle">Misc杂项题目学习笔记</text>
   <text x="536" y="266" class="sub">AUTO-SYNCED EVERY 6H VIA RSS · CLICK CARD TO READ ↗</text>
