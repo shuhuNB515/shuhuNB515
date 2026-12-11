@@ -809,6 +809,84 @@ def generate_hero_stats_svg(oss):
         f.write(svg)
 
 
+FEATURED = ["KubeVigil", "Sentio-AI", "Argus", "hunter-skill"]
+LANG_COLORS = {
+    "Go": "#00ADD8", "Python": "#3572A5", "TypeScript": "#3178c6", "Vue": "#41b883",
+    "PHP": "#4F5D95", "JavaScript": "#f1e05a", "HTML": "#e34c26", "C": "#9ca3af",
+    "Rust": "#dea584", "Shell": "#89e051",
+}
+
+
+def _wrap_text(text, max_units=56, max_lines=2):
+    """Greedy wrap where CJK characters count as 2 width units."""
+    lines, cur, units = [], "", 0
+    for ch in text:
+        w = 2 if ord(ch) > 0x2E80 else 1
+        if units + w > max_units:
+            lines.append(cur)
+            cur, units = "", 0
+            if len(lines) == max_lines:
+                break
+        cur += ch
+        units += w
+    if len(lines) < max_lines and cur:
+        lines.append(cur)
+    elif len(lines) == max_lines and cur is not None:
+        lines[-1] = lines[-1].rstrip()[:-1] + "…"
+    return lines[:max_lines]
+
+
+def generate_project_cards():
+    import html as _h
+    for name in FEATURED:
+        try:
+            r = github_get(f"repos/{USERNAME}/{name}")
+        except Exception:
+            continue
+        desc = (r.get("description") or "No description yet.").strip().replace("\n", " ")
+        lines = _wrap_text(desc)
+        lang = r.get("language") or "Code"
+        col = LANG_COLORS.get(lang, "#fb7185")
+        stars, forks = r.get("stargazers_count", 0), r.get("forks_count", 0)
+        desc_svg = "".join(
+            f'<text x="24" y="{66 + i * 19}" class="d">{_h.escape(l)}</text>' for i, l in enumerate(lines)
+        )
+        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 136" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d0d12"/><stop offset="100%" stop-color="#050508"/></linearGradient>
+    <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="492" y2="0"><stop offset="0%" stop-color="{col}"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity="0.09"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="c"><rect width="492" height="136" rx="14"/></clipPath>
+    <style>
+      .n {{ font-family:'Inter',-apple-system,sans-serif; font-size:17px; font-weight:700; fill:#fafafa; }}
+      .d {{ font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size:12px; fill:#a1a1aa; }}
+      .m {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11px; fill:#d4d4d8; }}
+      .b {{ animation: p 3.4s ease-in-out infinite; }}
+      @keyframes p {{ 0%,100% {{ stroke-opacity:.3; }} 50% {{ stroke-opacity:.95; }} }}
+      .s {{ animation: sw 5s ease-in-out infinite; }}
+      @keyframes sw {{ 0% {{ transform:translateX(-80px); }} 60%,100% {{ transform:translateX(560px); }} }}
+      .dot {{ animation: dp 2.6s ease-in-out infinite; }}
+      @keyframes dp {{ 0%,100% {{ opacity:1; }} 50% {{ opacity:.35; }} }}
+    </style>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="492" height="136" fill="url(#bg)"/>
+    <rect width="492" height="4" fill="url(#bar)"/>
+    <rect x="0" y="0" width="70" height="136" fill="url(#sheen)" class="s"/>
+  </g>
+  <rect x="0.75" y="0.75" width="490.5" height="134.5" rx="13.5" fill="none" stroke="{col}" stroke-width="1.5" class="b"/>
+  <text x="24" y="40" class="n">{_h.escape(name)}</text>
+  {desc_svg}
+  <circle cx="30" cy="114" r="5" fill="{col}" class="dot"/>
+  <text x="42" y="118" class="m">{_h.escape(lang)}</text>
+  <text x="150" y="118" class="m" fill="#fbbf24" style="fill:#fbbf24">★ {stars}</text>
+  <text x="210" y="118" class="m">⑂ {forks}</text>
+</svg>
+"""
+        with open(f"assets/card-{name}.svg", "w", encoding="utf-8") as f:
+            f.write(svg)
+
+
 def main():
     with open(README_PATH, "r", encoding="utf-8") as f:
         content = f.read()
@@ -841,6 +919,7 @@ def main():
     generate_contribution_pulse_svg()
     generate_github_telemetry_svg()
     generate_hero_stats_svg(generate_oss_contributions_svg())
+    generate_project_cards()
 
 if __name__ == "__main__":
     main()

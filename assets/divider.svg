@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 24" width="100%" height="100%">
   <defs>
-    <linearGradient id="line" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="960" y2="0">
       <stop offset="0%" stop-color="#a855f7" stop-opacity="0"/>
       <stop offset="25%" stop-color="#a855f7" stop-opacity="0.8"/>
       <stop offset="50%" stop-color="#f43f5e"/>
@@ -12,7 +12,7 @@
       <stop offset="40%" stop-color="#fda4af" stop-opacity="0.9"/>
       <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
     </radialGradient>
-    <filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="24"><feGaussianBlur stdDeviation="2.5"/></filter>
     <style>
       .travel { animation: travel 5s ease-in-out infinite alternate; }
       @keyframes travel { from { transform: translateX(-380px); } to { transform: translateX(380px); } }

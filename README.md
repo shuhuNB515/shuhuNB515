@@ -79,24 +79,24 @@
   <tr>
     <td width="50%" align="center">
       <a href="https://github.com/shuhuNB515/KubeVigil">
-        <img src="https://github-readme-stats.vercel.app/api/pin/?username=shuhuNB515&repo=KubeVigil&bg_color=09090b&title_color=fb7185&icon_color=fb7185&text_color=d4d4d8&border_color=27272a" alt="KubeVigil" width="100%" />
+        <img src="./assets/card-KubeVigil.svg" alt="KubeVigil" width="100%" />
       </a>
     </td>
     <td width="50%" align="center">
       <a href="https://github.com/shuhuNB515/Sentio-AI">
-        <img src="https://github-readme-stats.vercel.app/api/pin/?username=shuhuNB515&repo=Sentio-AI&bg_color=09090b&title_color=fb7185&icon_color=fb7185&text_color=d4d4d8&border_color=27272a" alt="Sentio-AI" width="100%" />
+        <img src="./assets/card-Sentio-AI.svg" alt="Sentio-AI" width="100%" />
       </a>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <a href="https://github.com/shuhuNB515/Argus">
-        <img src="https://github-readme-stats.vercel.app/api/pin/?username=shuhuNB515&repo=Argus&bg_color=09090b&title_color=fb7185&icon_color=fb7185&text_color=d4d4d8&border_color=27272a" alt="Argus" width="100%" />
+        <img src="./assets/card-Argus.svg" alt="Argus" width="100%" />
       </a>
     </td>
     <td width="50%" align="center">
       <a href="https://github.com/shuhuNB515/hunter-skill">
-        <img src="https://github-readme-stats.vercel.app/api/pin/?username=shuhuNB515&repo=hunter-skill&bg_color=09090b&title_color=fb7185&icon_color=fb7185&text_color=d4d4d8&border_color=27272a" alt="hunter-skill" width="100%" />
+        <img src="./assets/card-hunter-skill.svg" alt="hunter-skill" width="100%" />
       </a>
     </td>
   </tr>
@@ -152,11 +152,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
+- `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1201](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1201)**
+- `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1200](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1200)**
 - `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1199](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1199)**
 - `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1198](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1198)**
 - `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1197](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1197)**
-- `2026.12.11` · `PR OPENED` — **[anywhere-labs/dsh-desktop#1900](https://github.com/anywhere-labs/dsh-desktop/pull/1900)**
-- `2026.12.11` · `PR OPENED` — **[anywhere-labs/dsh-desktop#1899](https://github.com/anywhere-labs/dsh-desktop/pull/1899)**
 <!-- END_SECTION:activity -->
 
 </td>
