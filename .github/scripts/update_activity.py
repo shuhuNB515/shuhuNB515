@@ -1036,6 +1036,249 @@ def generate_project_cards():
             f.write(svg)
 
 
+CONTRIB_3D_SVG_PATH = "assets/contrib-3d-constellation.svg"
+
+
+def generate_3d_constellation_svg():
+    """Custom dark-neon 3D isometric contribution terrain with glowing constellation lines connecting peak pillars."""
+    query = """
+    {
+      user(login: "%s") {
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+                weekday
+              }
+            }
+          }
+        }
+      }
+    }
+    """ % USERNAME
+    try:
+        res = github_graphql(query)
+        if not res or "data" not in res:
+            return
+        cal = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+        total = cal["totalContributions"]
+        weeks = cal["weeks"][-52:]
+    except Exception:
+        return
+
+    if not weeks:
+        return
+
+    all_days = [d for w in weeks for d in w["contributionDays"]]
+    max_c = max((d["contributionCount"] for d in all_days), default=1) or 1
+    active_days = sum(1 for d in all_days if d["contributionCount"] > 0)
+    peak_day = max(all_days, key=lambda d: d["contributionCount"])
+    peak_val = peak_day["contributionCount"]
+    peak_date = peak_day["date"][5:].replace("-", ".")
+
+    # Isometric projection params: 52 weeks (col) x 7 days (row)
+    # Fits cleanly inside x=[45..955], y=[115..385] of 1000x410 canvas
+    dx_w, dy_w = 14.0, 4.35
+    dx_d, dy_d = -13.5, 6.2
+    origin_x, origin_y = 148.0, 128.0
+    tw, th = 6.4, 3.0  # half-tile isometric diamond radii
+
+    def iso(w_idx, d_idx, h=0.0):
+        x = origin_x + w_idx * dx_w + d_idx * dx_d
+        y = origin_y + w_idx * dy_w + d_idx * dy_d - h
+        return round(x, 1), round(y, 1)
+
+    def pillar_colors(c):
+        if c <= 0:
+            return ("#12121a", "#0b0b10", "#08080c")
+        if c <= 4:
+            return ("#8b5cf6", "#5b21b6", "#3b0764")
+        if c <= 15:
+            return ("#f43f5e", "#be123c", "#881337")
+        if c <= 40:
+            return ("#fb7185", "#e11d48", "#9f1239")
+        return ("#ffe4e6", "#fb7185", "#be123c")
+
+    # Render back-to-front (w=0..51, d=0..6) for accurate painter's algorithm occlusion
+    pillars_svg = []
+    peak_points = []
+    for wi, week in enumerate(weeks):
+        for day in week["contributionDays"]:
+            di = day["weekday"]
+            c = day["contributionCount"]
+            # Log-scaled height so medium days are clearly visible while peaks soar dramatically
+            if c <= 0:
+                h = 2.0
+            else:
+                import math
+                h = 7.0 + (math.log1p(c) / math.log1p(max_c)) * 86.0
+
+            top_c, left_c, right_c = pillar_colors(c)
+            cx, cy = iso(wi, di, h)
+            bx, by = iso(wi, di, 0.0)
+
+            # Top diamond
+            p_n = (cx, round(cy - th, 1))
+            p_e = (round(cx + tw, 1), cy)
+            p_s = (cx, round(cy + th, 1))
+            p_w = (round(cx - tw, 1), cy)
+
+            # Bottom diamond corners for sides
+            b_e = (round(bx + tw, 1), by)
+            b_s = (bx, round(by + th, 1))
+            b_w = (round(bx - tw, 1), by)
+
+            if c <= 0:
+                pillars_svg.append(
+                    f'<polygon points="{p_n[0]},{p_n[1]} {p_e[0]},{p_e[1]} {p_s[0]},{p_s[1]} {p_w[0]},{p_w[1]}" '
+                    f'fill="{top_c}" stroke="#1c1c28" stroke-width="0.45"/>'
+                )
+            else:
+                pillars_svg.append(
+                    f'<polygon points="{p_w[0]},{p_w[1]} {p_s[0]},{p_s[1]} {b_s[0]},{b_s[1]} {b_w[0]},{b_w[1]}" fill="{left_c}"/>'
+                    f'<polygon points="{p_s[0]},{p_s[1]} {p_e[0]},{p_e[1]} {b_e[0]},{b_e[1]} {b_s[0]},{b_s[1]}" fill="{right_c}"/>'
+                    f'<polygon points="{p_n[0]},{p_n[1]} {p_e[0]},{p_e[1]} {p_s[0]},{p_s[1]} {p_w[0]},{p_w[1]}" fill="{top_c}"/>'
+                )
+                if c >= max(5, int(max_c * 0.08)):
+                    peak_points.append((wi, di, cx, cy, c))
+
+    # Select up to 9 spaced-out peak stars across the year to form a real 3D Constellation Ridge
+    peak_points.sort(key=lambda t: t[0])
+    const_stars = []
+    for pt in peak_points:
+        if not const_stars or (pt[0] - const_stars[-1][0] >= 3):
+            const_stars.append(pt)
+        elif pt[4] > const_stars[-1][4]:
+            const_stars[-1] = pt
+    if len(const_stars) > 9:
+        const_stars = sorted(
+            sorted(const_stars, key=lambda t: t[4], reverse=True)[:9],
+            key=lambda t: t[0],
+        )
+
+    const_path_svg = ""
+    const_nodes_svg = []
+    if len(const_stars) >= 2:
+        d_str = " L ".join(f"{pt[2]} {round(pt[3] - 4, 1)}" for pt in const_stars)
+        d_str = "M " + d_str
+        const_path_svg = (
+            f'<path d="{d_str}" fill="none" stroke="#fda4af" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="3 4"/>'
+            f'<path d="{d_str}" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" class="ridge-flow"/>'
+        )
+    for idx, (_wi, _di, sx, sy, sc) in enumerate(const_stars):
+        star_y = round(sy - 4, 1)
+        is_max = sc == peak_val
+        delay = f"{idx * 0.35:.2f}s"
+        if is_max:
+            const_nodes_svg.append(
+                f'<circle cx="{sx}" cy="{star_y}" r="16" fill="url(#c3d-core)" class="tw"/>'
+                f'<path d="M {sx} {star_y - 12} L {sx + 1.4} {star_y - 1.4} L {sx + 12} {star_y} L {sx + 1.4} {star_y + 1.4} L {sx} {star_y + 12} L {sx - 1.4} {star_y + 1.4} L {sx - 12} {star_y} L {sx - 1.4} {star_y - 1.4} Z" fill="#ffffff"/>'
+                f'<text x="{sx}" y="{star_y - 16}" text-anchor="middle" class="pk-lbl">★ {sc} ({peak_date})</text>'
+            )
+        else:
+            const_nodes_svg.append(
+                f'<circle cx="{sx}" cy="{star_y}" r="7" fill="url(#c3d-core)" class="tw" style="animation-delay:{delay}"/>'
+                f'<circle cx="{sx}" cy="{star_y}" r="2.4" fill="#ffffff"/>'
+            )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 412" width="1000" height="412">
+  <defs>
+    <linearGradient id="c3d-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090d"/><stop offset="55%" stop-color="#0a060e"/><stop offset="100%" stop-color="#040407"/>
+    </linearGradient>
+    <radialGradient id="c3d-neb1" cx="76%" cy="56%" r="48%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.20"/><stop offset="50%" stop-color="#9f1239" stop-opacity="0.06"/><stop offset="100%" stop-color="#040407" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c3d-neb2" cx="22%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.14"/><stop offset="100%" stop-color="#040407" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c3d-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="35%" stop-color="#fda4af" stop-opacity="0.85"/><stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="c3d-clip"><rect width="1000" height="412" rx="14"/></clipPath>
+    <style>
+      .hdr {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11px; letter-spacing:2.2px; fill:#fb7185; font-weight:700; }}
+      .stat {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10.5px; fill:#a1a1aa; }}
+      .s-hi {{ fill:#fafafa; font-weight:700; }}
+      .s-pk {{ fill:#fda4af; font-weight:700; }}
+      .pk-lbl {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10px; fill:#ffe4e6; font-weight:700; }}
+      .leg {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:9.5px; fill:#71717a; letter-spacing:1px; }}
+      .tw {{ animation: tw 2.8s ease-in-out infinite; }}
+      @keyframes tw {{ 0%,100% {{ opacity:1; }} 50% {{ opacity:.25; }} }}
+      .spin1 {{ animation: sp1 28s linear infinite; }}
+      .spin2 {{ animation: sp2 40s linear infinite; }}
+      @keyframes sp1 {{ from {{ transform:rotate(0deg); }} to {{ transform:rotate(360deg); }} }}
+      @keyframes sp2 {{ from {{ transform:rotate(360deg); }} to {{ transform:rotate(0deg); }} }}
+      .ridge-flow {{ stroke-dasharray: 54 600; stroke-dashoffset: 654; animation: rf 5s ease-in-out infinite; }}
+      @keyframes rf {{ 0% {{ stroke-dashoffset:654; opacity:0; }} 12% {{ opacity:1; }} 86% {{ opacity:.95; }} 100% {{ stroke-dashoffset:-54; opacity:0; }} }}
+    </style>
+  </defs>
+
+  <g clip-path="url(#c3d-clip)">
+    <rect width="1000" height="412" fill="url(#c3d-bg)"/>
+    <rect width="1000" height="412" fill="url(#c3d-neb1)"/>
+    <rect width="1000" height="412" fill="url(#c3d-neb2)"/>
+
+    <!-- Deep-Space Background Starfield -->
+    <g fill="#e4e4e7">
+      <circle cx="72" cy="84" r="1.0" class="tw"/>
+      <circle cx="192" cy="72" r="1.2" fill="#c4b5fd" class="tw" style="animation-delay:0.8s"/>
+      <circle cx="348" cy="86" r="0.9" fill="#fda4af" class="tw" style="animation-delay:1.4s"/>
+      <circle cx="512" cy="78" r="1.1" fill="#67e8f9" class="tw" style="animation-delay:0.4s"/>
+      <circle cx="664" cy="92" r="1.0" class="tw" style="animation-delay:1.1s"/>
+      <circle cx="110" cy="336" r="1.1" fill="#fda4af" class="tw" style="animation-delay:1.7s"/>
+      <circle cx="284" cy="364" r="1.0" fill="#c4b5fd" class="tw" style="animation-delay:0.6s"/>
+      <circle cx="944" cy="212" r="1.2" fill="#67e8f9" class="tw" style="animation-delay:1.2s"/>
+    </g>
+
+    <!-- Header -->
+    <circle cx="28" cy="30" r="3.4" fill="#f43f5e" class="tw"/>
+    <text x="40" y="34" class="hdr">3D CONSTELLATION TERRAIN · 52 WEEKS</text>
+    <text x="972" y="34" text-anchor="end" class="stat">
+      TOTAL <tspan class="s-hi">{total}</tspan>  ·  ACTIVE DAYS <tspan class="s-hi">{active_days}</tspan>  ·  PEAK <tspan class="s-pk">{peak_val}</tspan> ({peak_date})
+    </text>
+    <line x1="24" y1="48" x2="976" y2="48" stroke="#18181b"/>
+
+    <!-- Top-Right Floating Scorpius Celestial Astrolabe -->
+    <g transform="translate(866, 118)" opacity="0.88">
+      <circle r="46" fill="none" stroke="#a855f7" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 6" class="spin1"/>
+      <circle r="30" fill="none" stroke="#f43f5e" stroke-opacity="0.30" stroke-width="1" stroke-dasharray="2 4" class="spin2"/>
+      <path d="M -28 -14 L -10 -8 L 0 0 L 8 14 L 22 18 L 28 4 L 20 -4" fill="none" stroke="#fda4af" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="3" fill="#ffffff"/>
+      <circle cx="-28" cy="-14" r="2" fill="#d8b4fe" class="tw"/>
+      <circle cx="20" cy="-4" r="2.2" fill="#ffffff" class="tw" style="animation-delay:0.9s"/>
+      <text x="0" y="58" text-anchor="middle" class="leg">α SCORPII · ♏</text>
+    </g>
+
+    <!-- 3D Isometric Crystal Contribution Pillars -->
+    <g>{"".join(pillars_svg)}</g>
+
+    <!-- Glowing 3D Constellation Ridge Connecting Peak Pillars -->
+    {const_path_svg}
+    {"".join(const_nodes_svg)}
+
+    <!-- Bottom Legend -->
+    <g transform="translate(28, 390)">
+      <text x="0" y="0" class="leg">INTENSITY:</text>
+      <rect x="74" y="-8" width="12" height="8" rx="2" fill="#12121a" stroke="#27272a"/>
+      <rect x="92" y="-8" width="12" height="8" rx="2" fill="#8b5cf6"/>
+      <rect x="110" y="-8" width="12" height="8" rx="2" fill="#f43f5e"/>
+      <rect x="128" y="-8" width="12" height="8" rx="2" fill="#fb7185"/>
+      <rect x="146" y="-8" width="12" height="8" rx="2" fill="#ffe4e6"/>
+      <text x="168" y="0" class="leg">SUPERGIANT PEAK</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="999" height="411" rx="13.5" fill="none" stroke="#27272a"/>
+</svg>
+"""
+    os.makedirs(os.path.dirname(CONTRIB_3D_SVG_PATH), exist_ok=True)
+    with open(CONTRIB_3D_SVG_PATH, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
 def generate_terminal_writing_svg(blog_items):
     """Unified 1000x286 dark-neon dual card: Neofetch Terminal (left) + Latest Writing (right)."""
     import html as _h
@@ -1283,6 +1526,7 @@ def main():
     generate_project_cards()
     generate_terminal_writing_svg(blog_items)
     generate_activity_now_svg(events_data)
+    generate_3d_constellation_svg()
 
 if __name__ == "__main__":
     main()

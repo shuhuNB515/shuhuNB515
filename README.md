@@ -100,6 +100,12 @@
 
 <div align="center">
   <a href="https://github.com/shuhuNB515">
+    <img src="./assets/contrib-3d-constellation.svg" alt="3D Constellation Contribution Terrain" width="100%" />
+  </a>
+</div>
+
+<div align="center">
+  <a href="https://github.com/shuhuNB515">
     <img src="./assets/contribution-pulse.svg" alt="Contribution Pulse Graph" width="100%" />
   </a>
 </div>
