@@ -33,6 +33,12 @@
 
 ### 01 · Focus & Stack
 
+<p align="center">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=go,py,c,cpp,ts,js,php,bash,linux,kubernetes,docker,nginx,vue,vite,tailwind,tauri,nodejs,express,flask,django,sqlite,postgres,git,githubactions&perline=12&theme=dark" alt="Tech Stack Icons" />
+  </a>
+</p>
+
 <div align="center">
   <img src="./assets/stack-matrix.svg?v=2" alt="Security, AI and Full-Stack Matrix" width="100%" />
 </div>
