@@ -27,17 +27,17 @@
 
 <img src="./assets/hero-stats.svg?v=2" alt="Open source impact: merged PRs, projects, repositories, stars" width="100%" />
 
+<img src="./assets/trophy-constellation.svg" alt="Constellation Achievements" width="100%" />
+
 </div>
 
 <img src="./assets/divider.svg?v=4" alt="" width="100%" />
 
 ### 01 · Focus & Stack
 
-<p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=go,py,c,cpp,ts,js,php,bash,linux,kubernetes,docker,nginx,vue,vite,tailwind,tauri,nodejs,express,flask,django,sqlite,postgres,git,githubactions&perline=12&theme=dark" alt="Tech Stack Icons" />
-  </a>
-</p>
+<div align="center">
+  <img src="./assets/skill-icons-animated.svg" alt="Animated Tech Stack Icons" width="100%" />
+</div>
 
 <div align="center">
   <img src="./assets/stack-matrix.svg?v=3" alt="Security, AI and Full-Stack Matrix" width="100%" />
@@ -118,10 +118,18 @@
   </picture>
 </div>
 
+<img src="./assets/divider.svg?v=4" alt="" width="100%" />
+
+### 06 · Celestial Radar & Milestones
+
+<div align="center">
+  <img src="./assets/cosmic-radar.svg" alt="Celestial Capability Radar and Constellation Milestones" width="100%" />
+</div>
+
 <br/>
 
 <div align="center">
-  <sub>
-    <code>α SCORPII · ANTARES · ♏</code> &nbsp;—&nbsp; <i>Explore the kernel, build the intelligent edge.</i>
-  </sub>
+  <a href="https://shu560.cn">
+    <img src="./assets/zodiac-footer.svg" alt="Scorpius Observatory Footer" width="100%" />
+  </a>
 </div>

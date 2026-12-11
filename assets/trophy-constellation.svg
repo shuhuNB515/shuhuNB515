@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 138" width="1000" height="138">
+  <defs>
+    <linearGradient id="tr-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0d13"/><stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <linearGradient id="tr-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fff" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tc0"><rect width="190" height="122" rx="14"/></clipPath>
+    <clipPath id="tc1"><rect width="190" height="122" rx="14"/></clipPath>
+    <clipPath id="tc2"><rect width="190" height="122" rx="14"/></clipPath>
+    <clipPath id="tc3"><rect width="190" height="122" rx="14"/></clipPath>
+    <clipPath id="tc4"><rect width="190" height="122" rx="14"/></clipPath>
+    <style>
+      .t-rank { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10px; font-weight:700; letter-spacing:1.4px; }
+      .t-title { font-family:'Inter',-apple-system,sans-serif; font-size:13px; font-weight:700; fill:#fafafa; }
+      .t-sub { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:9.5px; fill:#a1a1aa; }
+      .bp { animation: bp 3.4s ease-in-out infinite; }
+      @keyframes bp { 0%,100% { stroke-opacity:.3; } 50% { stroke-opacity:.92; } }
+      .tw { animation: tw 2.6s ease-in-out infinite; }
+      @keyframes tw { 0%,100% { opacity:1; } 50% { opacity:.25; } }
+      .sw { animation: sw 5.2s ease-in-out infinite; }
+      @keyframes sw { 0% { transform:translateX(-70px); } 55%,100% { transform:translateX(260px); } }
+    </style>
+  </defs>
+
+  <!-- Badge 1: OSS HUNTER -->
+  <g transform="translate(4, 8)">
+    <g clip-path="url(#tc0)">
+      <rect width="190" height="122" fill="url(#tr-bg)"/>
+      <rect x="0" y="0" width="52" height="122" fill="url(#tr-sheen)" class="sw"/>
+    </g>
+    <rect x="0.75" y="0.75" width="188.5" height="120.5" rx="13.5" fill="none" stroke="#f43f5e" stroke-width="1.3" class="bp"/>
+    <polygon points="95,16 116,28 116,52 95,64 74,52 74,28" fill="#4c0519" stroke="#fb7185" stroke-width="1.4"/>
+    <path d="M 95 28 L 97 38 L 107 40 L 97 42 L 95 52 L 93 42 L 83 40 L 93 38 Z" fill="#ffffff" class="tw"/>
+    <text x="95" y="84" text-anchor="middle" class="t-rank" fill="#fda4af">S+ · CONSTELLATION</text>
+    <text x="95" y="100" text-anchor="middle" class="t-title">OSS Hunter</text>
+    <text x="95" y="114" text-anchor="middle" class="t-sub">115+ Merged PRs</text>
+  </g>
+
+  <!-- Badge 2: 100K+ CLUB -->
+  <g transform="translate(204, 8)">
+    <g clip-path="url(#tc1)">
+      <rect width="190" height="122" fill="url(#tr-bg)"/>
+      <rect x="0" y="0" width="52" height="122" fill="url(#tr-sheen)" class="sw" style="animation-delay:0.5s"/>
+    </g>
+    <rect x="0.75" y="0.75" width="188.5" height="120.5" rx="13.5" fill="none" stroke="#a855f7" stroke-width="1.3" class="bp" style="animation-delay:0.4s"/>
+    <polygon points="95,16 116,28 116,52 95,64 74,52 74,28" fill="#2e1065" stroke="#d8b4fe" stroke-width="1.4"/>
+    <circle cx="95" cy="40" r="10" fill="none" stroke="#d8b4fe" stroke-width="1.2" stroke-dasharray="2 3"/>
+    <circle cx="95" cy="40" r="4" fill="#ffffff" class="tw" style="animation-delay:0.4s"/>
+    <text x="95" y="84" text-anchor="middle" class="t-rank" fill="#d8b4fe">S · STARLIGHT</text>
+    <text x="95" y="100" text-anchor="middle" class="t-title">100K★ Contributor</text>
+    <text x="95" y="114" text-anchor="middle" class="t-sub">claude-mem · dsh</text>
+  </g>
+
+  <!-- Badge 3: KERNEL GUARD -->
+  <g transform="translate(404, 8)">
+    <g clip-path="url(#tc2)">
+      <rect width="190" height="122" fill="url(#tr-bg)"/>
+      <rect x="0" y="0" width="52" height="122" fill="url(#tr-sheen)" class="sw" style="animation-delay:1.0s"/>
+    </g>
+    <rect x="0.75" y="0.75" width="188.5" height="120.5" rx="13.5" fill="none" stroke="#06b6d4" stroke-width="1.3" class="bp" style="animation-delay:0.8s"/>
+    <polygon points="95,16 116,28 116,52 95,64 74,52 74,28" fill="#083344" stroke="#67e8f9" stroke-width="1.4"/>
+    <path d="M 95 27 L 106 33 L 106 44 C 106 50 95 54 95 54 C 95 54 84 50 84 44 L 84 33 Z" fill="none" stroke="#67e8f9" stroke-width="1.6"/>
+    <circle cx="95" cy="40" r="3" fill="#ffffff" class="tw" style="animation-delay:0.8s"/>
+    <text x="95" y="84" text-anchor="middle" class="t-rank" fill="#67e8f9">A+ · RING 0</text>
+    <text x="95" y="100" text-anchor="middle" class="t-title">Kernel Guardian</text>
+    <text x="95" y="114" text-anchor="middle" class="t-sub">eBPF · Linux 6.x</text>
+  </g>
+
+  <!-- Badge 4: AI ARCHITECT -->
+  <g transform="translate(604, 8)">
+    <g clip-path="url(#tc3)">
+      <rect width="190" height="122" fill="url(#tr-bg)"/>
+      <rect x="0" y="0" width="52" height="122" fill="url(#tr-sheen)" class="sw" style="animation-delay:1.5s"/>
+    </g>
+    <rect x="0.75" y="0.75" width="188.5" height="120.5" rx="13.5" fill="none" stroke="#10b981" stroke-width="1.3" class="bp" style="animation-delay:1.2s"/>
+    <polygon points="95,16 116,28 116,52 95,64 74,52 74,28" fill="#022c22" stroke="#6ee7b7" stroke-width="1.4"/>
+    <ellipse cx="95" cy="40" rx="12" ry="6" fill="none" stroke="#6ee7b7" stroke-width="1.3" transform="rotate(-20 95 40)"/>
+    <ellipse cx="95" cy="40" rx="12" ry="6" fill="none" stroke="#6ee7b7" stroke-width="1.3" transform="rotate(20 95 40)"/>
+    <circle cx="95" cy="40" r="3" fill="#ffffff" class="tw" style="animation-delay:1.2s"/>
+    <text x="95" y="84" text-anchor="middle" class="t-rank" fill="#6ee7b7">A+ · NEURAL</text>
+    <text x="95" y="100" text-anchor="middle" class="t-title">AI Agent Builder</text>
+    <text x="95" y="114" text-anchor="middle" class="t-sub">Multimodal · MCP</text>
+  </g>
+
+  <!-- Badge 5: CTF & SRC -->
+  <g transform="translate(804, 8)">
+    <g clip-path="url(#tc4)">
+      <rect width="190" height="122" fill="url(#tr-bg)"/>
+      <rect x="0" y="0" width="52" height="122" fill="url(#tr-sheen)" class="sw" style="animation-delay:2.0s"/>
+    </g>
+    <rect x="0.75" y="0.75" width="188.5" height="120.5" rx="13.5" fill="none" stroke="#f59e0b" stroke-width="1.3" class="bp" style="animation-delay:1.6s"/>
+    <polygon points="95,16 116,28 116,52 95,64 74,52 74,28" fill="#451a03" stroke="#fcd34d" stroke-width="1.4"/>
+    <circle cx="95" cy="40" r="9" fill="none" stroke="#fcd34d" stroke-width="1.4"/>
+    <line x1="95" y1="27" x2="95" y2="53" stroke="#fcd34d" stroke-width="1.1"/>
+    <line x1="82" y1="40" x2="108" y2="40" stroke="#fcd34d" stroke-width="1.1"/>
+    <circle cx="95" cy="40" r="2.8" fill="#ffffff" class="tw" style="animation-delay:1.6s"/>
+    <text x="95" y="84" text-anchor="middle" class="t-rank" fill="#fcd34d">A · OFFENSIVE</text>
+    <text x="95" y="100" text-anchor="middle" class="t-title">CTF &amp; SRC Player</text>
+    <text x="95" y="114" text-anchor="middle" class="t-sub">RealWorld · BugHunt</text>
+  </g>
+</svg>

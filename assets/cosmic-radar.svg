@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" width="1000" height="290">
+  <defs>
+    <linearGradient id="cr-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0d13"/><stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <linearGradient id="radar-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#a855f7" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="sweep-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rail-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="50%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <style>
+      .hdr { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11px; letter-spacing:2px; fill:#fb7185; font-weight:700; }
+      .ax { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10px; fill:#d4d4d8; font-weight:600; }
+      .mt { font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size:13px; fill:#fafafa; font-weight:600; }
+      .ms { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10.5px; fill:#a1a1aa; }
+      .my { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10px; fill:#fda4af; font-weight:700; }
+      .r-spin { transform-origin: 245px 164px; animation: rsp 7s linear infinite; }
+      @keyframes rsp { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      .tw { animation: tw 2.5s ease-in-out infinite; }
+      @keyframes tw { 0%,100% { opacity:1; } 50% { opacity:.25; } }
+      .rflow { stroke-dasharray: 26 200; stroke-dashoffset: 226; animation: rf 3.8s ease-in-out infinite; }
+      @keyframes rf { 0% { stroke-dashoffset:226; opacity:0; } 15% { opacity:1; } 85% { opacity:1; } 100% { stroke-dashoffset:-26; opacity:0; } }
+    </style>
+  </defs>
+
+  <!-- Left Card: 6-Axis Celestial Capability Radar -->
+  <rect x="0.5" y="0.5" width="490" height="289" rx="14" fill="url(#cr-bg)" stroke="#27272a"/>
+  <circle cx="24" cy="30" r="3.4" fill="#f43f5e" class="tw"/>
+  <text x="36" y="34" class="hdr">CELESTIAL CAPABILITY RADAR · ♏</text>
+  <line x1="20" y1="48" x2="470" y2="48" stroke="#18181b"/>
+
+  <!-- Radar Rings & Axes centered at (245, 164) -->
+  <g transform="translate(245, 164)">
+    <circle r="86" fill="none" stroke="#27272a" stroke-width="1" stroke-dasharray="3 5"/>
+    <circle r="64" fill="none" stroke="#1f1f27" stroke-width="1"/>
+    <circle r="42" fill="none" stroke="#1f1f27" stroke-width="1"/>
+    <circle r="20" fill="none" stroke="#18181b" stroke-width="1"/>
+    <!-- 6 Spokes -->
+    <line x1="0" y1="-86" x2="0" y2="86" stroke="#27272a" stroke-width="0.9"/>
+    <line x1="-74.5" y1="-43" x2="74.5" y2="43" stroke="#27272a" stroke-width="0.9"/>
+    <line x1="-74.5" y1="43" x2="74.5" y2="-43" stroke="#27272a" stroke-width="0.9"/>
+  </g>
+
+  <!-- Rotating Radar Sweep Wedge -->
+  <g class="r-spin">
+    <path d="M 245 164 L 245 78 A 86 86 0 0 1 306 103 Z" fill="url(#sweep-grad)"/>
+    <line x1="245" y1="164" x2="245" y2="78" stroke="#fb7185" stroke-opacity="0.7" stroke-width="1.3"/>
+  </g>
+
+  <!-- Capability Star Polygon (eBPF 92%, AI Agents 90%, OSS 95%, Full-Stack 86%, CTF/SRC 91%, Reverse 82%) -->
+  <g transform="translate(245, 164)">
+    <polygon points="0,-79 67,-39 71,41 0,74 -68,39 -61,-35" fill="url(#radar-fill)" stroke="#fda4af" stroke-width="1.8"/>
+    <circle cx="0" cy="-79" r="3.6" fill="#ffffff" class="tw"/>
+    <circle cx="67" cy="-39" r="3.4" fill="#d8b4fe" class="tw" style="animation-delay:0.4s"/>
+    <circle cx="71" cy="41" r="3.8" fill="#fda4af" class="tw" style="animation-delay:0.8s"/>
+    <circle cx="0" cy="74" r="3.2" fill="#67e8f9" class="tw" style="animation-delay:1.2s"/>
+    <circle cx="-68" cy="39" r="3.5" fill="#fcd34d" class="tw" style="animation-delay:1.6s"/>
+    <circle cx="-61" cy="-35" r="3.2" fill="#6ee7b7" class="tw" style="animation-delay:2.0s"/>
+    <circle r="3" fill="#ffffff"/>
+
+    <!-- Axis Labels -->
+    <text x="0" y="-94" text-anchor="middle" class="ax">eBPF · KERNEL</text>
+    <text x="86" y="-44" text-anchor="start" class="ax">AI AGENTS</text>
+    <text x="86" y="48" text-anchor="start" class="ax">OPEN SOURCE</text>
+    <text x="0" y="102" text-anchor="middle" class="ax">FULL-STACK</text>
+    <text x="-86" y="48" text-anchor="end" class="ax">SRC · CTF</text>
+    <text x="-86" y="-44" text-anchor="end" class="ax">REVERSE</text>
+  </g>
+
+  <!-- Right Card: Starlight Milestones Timeline -->
+  <rect x="509.5" y="0.5" width="490" height="289" rx="14" fill="url(#cr-bg)" stroke="#27272a"/>
+  <circle cx="536" cy="30" r="3.4" fill="#a855f7" class="tw" style="animation-delay:0.5s"/>
+  <text x="548" y="34" class="hdr">CONSTELLATION MILESTONES</text>
+  <line x1="528" y1="48" x2="978" y2="48" stroke="#18181b"/>
+
+  <!-- Glowing Vertical Star Rail -->
+  <line x1="552" y1="74" x2="552" y2="254" stroke="url(#rail-grad)" stroke-width="2" stroke-opacity="0.55"/>
+  <line x1="552" y1="74" x2="552" y2="254" stroke="#ffffff" stroke-width="2.4" class="rflow"/>
+
+  <!-- Milestone Nodes -->
+  <g>
+    <circle cx="552" cy="78" r="5" fill="#f43f5e" class="tw"/><circle cx="552" cy="78" r="2.2" fill="#ffffff"/>
+    <text x="572" y="76" class="mt">115+ Merged PRs Across 16 OSS Projects</text>
+    <text x="572" y="92" class="ms">claude-mem (122k★) · dsh-our-free-model (97k★) · last30days</text>
+
+    <circle cx="552" cy="122" r="5" fill="#a855f7" class="tw" style="animation-delay:0.4s"/><circle cx="552" cy="122" r="2.2" fill="#ffffff"/>
+    <text x="572" y="120" class="mt">KubeVigil · eBPF Kubernetes Runtime Shield</text>
+    <text x="572" y="136" class="ms">Kernel-level syscall tracing, container escape &amp; C2 defense</text>
+
+    <circle cx="552" cy="166" r="5" fill="#06b6d4" class="tw" style="animation-delay:0.8s"/><circle cx="552" cy="166" r="2.2" fill="#ffffff"/>
+    <text x="572" y="164" class="mt">Argus &amp; Autonomous SRC Security Skills</text>
+    <text x="572" y="180" class="ms">Local-first security workbench + 100+ automated audit skills</text>
+
+    <circle cx="552" cy="210" r="5" fill="#10b981" class="tw" style="animation-delay:1.2s"/><circle cx="552" cy="210" r="2.2" fill="#ffffff"/>
+    <text x="572" y="208" class="mt">Sentio-AI · Multimodal Voice &amp; Vision Agent</text>
+    <text x="572" y="224" class="ms">Edge-cloud real-time perception, Vocalendar &amp; OmniSync</text>
+
+    <circle cx="552" cy="254" r="5" fill="#f59e0b" class="tw" style="animation-delay:1.6s"/><circle cx="552" cy="254" r="2.2" fill="#ffffff"/>
+    <text x="572" y="252" class="mt">shu-Linux (Kernel 6.7.4) &amp; RealWorld CTF</text>
+    <text x="572" y="268" class="ms">Custom Linux OS · Cyber Arena MCP Agent · macOS Reverse</text>
+  </g>
+</svg>
