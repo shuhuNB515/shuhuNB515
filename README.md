@@ -140,11 +140,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.12.10` · `PR OPENED` — **[thedotmack/claude-mem#7002](https://github.com/thedotmack/claude-mem/pull/7002)**
-- `2026.12.09` · `CREATE` — **[shuhuNB515/dsh-desktop](https://github.com/shuhuNB515/dsh-desktop)** (`fix/dialog-follows-focused-display`)
-- `2026.12.10` · `PR OPENED` — **[thedotmack/claude-mem#7001](https://github.com/thedotmack/claude-mem/pull/7001)**
-- `2026.12.09` · `CREATE` — **[shuhuNB515/dsh-our-free-model](https://github.com/shuhuNB515/dsh-our-free-model)** (`fix/eac-cancel-unbound-link`)
-- `2026.12.09` · `CREATE` — **[shuhuNB515/claude-mem](https://github.com/shuhuNB515/claude-mem)** (`fix/audit-input-byte-cap-again`)
+- `2026.12.09` · `CREATE` — **[shuhuNB515/claude-mem](https://github.com/shuhuNB515/claude-mem)** (`fix/protocol-payload-cap-bytes`)
+- `2026.12.09` · `CREATE` — **[shuhuNB515/dsh-desktop](https://github.com/shuhuNB515/dsh-desktop)** (`docs/i18n-records-for-docs-pairs`)
+- `2026.12.09` · `CREATE` — **[shuhuNB515/claude-mem](https://github.com/shuhuNB515/claude-mem)** (`fix/my-rules-quote-code-points`)
+- `2026.12.11` · `PR MERGED` — **[mvanhorn/last30days-skill#1671](https://github.com/mvanhorn/last30days-skill/pull/1671)**
+- `2026.12.11` · `PR MERGED` — **[mvanhorn/last30days-skill#1681](https://github.com/mvanhorn/last30days-skill/pull/1681)**
 <!-- END_SECTION:activity -->
 
 </td>
