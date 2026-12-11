@@ -34,7 +34,7 @@
 ### 01 · Focus & Stack
 
 <div align="center">
-  <img src="./assets/stack-matrix.svg" alt="Security, AI and Full-Stack Matrix" width="100%" />
+  <img src="./assets/stack-matrix.svg?v=2" alt="Security, AI and Full-Stack Matrix" width="100%" />
 </div>
 
 <img src="./assets/divider.svg?v=4" alt="" width="100%" />

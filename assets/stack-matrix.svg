@@ -1,85 +1,162 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 202" width="1000" height="202">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 256" width="1000" height="256">
   <defs>
     <linearGradient id="sm-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d0d12"/>
+      <stop offset="0%" stop-color="#0e0e14"/>
       <stop offset="100%" stop-color="#050508"/>
     </linearGradient>
-    <linearGradient id="sm-top-1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
+    <linearGradient id="sm-top-1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="322" y2="0">
       <stop offset="0%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#fda4af"/>
     </linearGradient>
-    <linearGradient id="sm-top-2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
-      <stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#d8b4fe"/>
+    <linearGradient id="sm-top-2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="322" y2="0">
+      <stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#e879f9"/>
     </linearGradient>
-    <linearGradient id="sm-top-3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
+    <linearGradient id="sm-top-3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="322" y2="0">
       <stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#67e8f9"/>
     </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="foot-scan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="c1"><rect width="322" height="204" rx="14"/></clipPath>
+    <clipPath id="c2"><rect width="322" height="204" rx="14"/></clipPath>
+    <clipPath id="c3"><rect width="322" height="204" rx="14"/></clipPath>
+    <clipPath id="cf"><rect width="1000" height="36" rx="10"/></clipPath>
     <style>
       .hdr { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; letter-spacing: 2px; font-weight: 700; }
-      .pill-bg { fill: #121218; stroke: #27272a; stroke-width: 1; }
-      .pill-txt { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; fill: #e4e4e7; }
-      .dot { animation: dp 2.6s ease-in-out infinite; }
-      @keyframes dp { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+      .idx { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 10px; fill: #52525b; font-weight: 700; }
+      .pill { fill: #12121a; stroke: #27272a; stroke-width: 1; }
+      .ptxt { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; fill: #f4f4f5; font-weight: 500; }
+      .meta { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 9.5px; letter-spacing: 1.4px; fill: #71717a; }
+      .foot-txt { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 10.5px; letter-spacing: 1.2px; fill: #a1a1aa; }
+      .foot-hi { fill: #fda4af; font-weight: 700; }
+      .b-pulse { animation: bp 3.4s ease-in-out infinite; }
+      @keyframes bp { 0%,100% { stroke-opacity: .32; } 50% { stroke-opacity: .92; } }
+      .dot { animation: dp 2.4s ease-in-out infinite; }
+      @keyframes dp { 0%,100% { opacity: 1; } 50% { opacity: .28; } }
+      .sweep { animation: sw 5.2s ease-in-out infinite; }
+      @keyframes sw { 0% { transform: translateX(-90px); } 55%,100% { transform: translateX(410px); } }
+      .fbeam { animation: fb 6s ease-in-out infinite; }
+      @keyframes fb { 0% { transform: translateX(-220px); } 100% { transform: translateX(1040px); } }
     </style>
   </defs>
 
   <!-- Card 1: Security & Kernel -->
   <g transform="translate(0, 0)">
-    <rect x="0.5" y="0.5" width="322" height="201" rx="14" fill="url(#sm-bg)" stroke="#f43f5e" stroke-opacity="0.38"/>
-    <rect x="14" y="1" width="294" height="3" rx="1.5" fill="url(#sm-top-1)"/>
-    <circle cx="24" cy="30" r="3.5" fill="#f43f5e" class="dot"/>
-    <text x="36" y="34" class="hdr" fill="#fda4af">SECURITY &amp; KERNEL</text>
+    <g clip-path="url(#c1)">
+      <rect width="322" height="204" fill="url(#sm-bg)"/>
+      <rect width="322" height="3.5" fill="url(#sm-top-1)"/>
+      <rect x="0" y="0" width="76" height="204" fill="url(#sheen)" class="sweep"/>
+    </g>
+    <rect x="0.75" y="0.75" width="320.5" height="202.5" rx="13.5" fill="none" stroke="#f43f5e" stroke-width="1.3" class="b-pulse"/>
+    <circle cx="22" cy="30" r="3.8" fill="#f43f5e" class="dot"/>
+    <text x="34" y="34" class="hdr" fill="#fda4af">SECURITY &amp; KERNEL</text>
+    <text x="304" y="34" text-anchor="end" class="idx">01</text>
     <line x1="18" y1="48" x2="304" y2="48" stroke="#18181b"/>
 
-    <rect x="18" y="64" width="64" height="26" rx="6" class="pill-bg"/><text x="50" y="81" text-anchor="middle" class="pill-txt">eBPF</text>
-    <rect x="90" y="64" width="106" height="26" rx="6" class="pill-bg"/><text x="143" y="81" text-anchor="middle" class="pill-txt">Kubernetes</text>
-    <rect x="204" y="64" width="100" height="26" rx="6" class="pill-bg"/><text x="254" y="81" text-anchor="middle" class="pill-txt">Linux 6.x</text>
+    <!-- Row 1 -->
+    <rect x="18" y="60" width="72" height="26" rx="7" class="pill"/><circle cx="30" cy="73" r="3.2" fill="#f43f5e"/><text x="40" y="77" class="ptxt">eBPF</text>
+    <rect x="98" y="60" width="110" height="26" rx="7" class="pill"/><circle cx="110" cy="73" r="3.2" fill="#326ce5"/><text x="120" y="77" class="ptxt">Kubernetes</text>
+    <rect x="216" y="60" width="88" height="26" rx="7" class="pill"/><circle cx="228" cy="73" r="3.2" fill="#fbbf24"/><text x="238" y="77" class="ptxt">Linux</text>
 
-    <rect x="18" y="100" width="52" height="26" rx="6" class="pill-bg"/><text x="44" y="117" text-anchor="middle" class="pill-txt">Go</text>
-    <rect x="78" y="100" width="76" height="26" rx="6" class="pill-bg"/><text x="116" y="117" text-anchor="middle" class="pill-txt">C / C++</text>
-    <rect x="162" y="100" width="142" height="26" rx="6" class="pill-bg"/><text x="233" y="117" text-anchor="middle" class="pill-txt">SRC / Pentest</text>
+    <!-- Row 2 -->
+    <rect x="18" y="94" width="60" height="26" rx="7" class="pill"/><circle cx="30" cy="107" r="3.2" fill="#00ADD8"/><text x="40" y="111" class="ptxt">Go</text>
+    <rect x="86" y="94" width="86" height="26" rx="7" class="pill"/><circle cx="98" cy="107" r="3.2" fill="#9ca3af"/><text x="108" y="111" class="ptxt">C / C++</text>
+    <rect x="180" y="94" width="124" height="26" rx="7" class="pill"/><circle cx="192" cy="107" r="3.2" fill="#fb7185"/><text x="202" y="111" class="ptxt">SRC / Pentest</text>
 
-    <rect x="18" y="136" width="134" height="26" rx="6" class="pill-bg"/><text x="85" y="153" text-anchor="middle" class="pill-txt">CTF · Pwn/Crypto</text>
-    <rect x="160" y="136" width="144" height="26" rx="6" class="pill-bg"/><text x="232" y="153" text-anchor="middle" class="pill-txt">macOS Reverse</text>
+    <!-- Row 3 -->
+    <rect x="18" y="128" width="138" height="26" rx="7" class="pill"/><circle cx="30" cy="141" r="3.2" fill="#f97316"/><text x="40" y="145" class="ptxt">CTF · Pwn/Crypto</text>
+    <rect x="164" y="128" width="140" height="26" rx="7" class="pill"/><circle cx="176" cy="141" r="3.2" fill="#e4e4e7"/><text x="186" y="145" class="ptxt">macOS Reverse</text>
+
+    <!-- Domain Power Bar -->
+    <text x="18" y="176" class="meta">PRIMARY FOCUS</text>
+    <text x="304" y="176" text-anchor="end" class="meta" fill="#fda4af">RING 0 · RUNTIME</text>
+    <rect x="18" y="184" width="286" height="5" rx="2.5" fill="#18181b"/>
+    <rect x="18" y="184" width="268" height="5" rx="2.5" fill="url(#sm-top-1)"/>
   </g>
 
-  <!-- Card 2: AI & Agents -->
+  <!-- Card 2: AI & Agent Systems -->
   <g transform="translate(339, 0)">
-    <rect x="0.5" y="0.5" width="322" height="201" rx="14" fill="url(#sm-bg)" stroke="#a855f7" stroke-opacity="0.38"/>
-    <rect x="14" y="1" width="294" height="3" rx="1.5" fill="url(#sm-top-2)"/>
-    <circle cx="24" cy="30" r="3.5" fill="#a855f7" class="dot" style="animation-delay:0.4s"/>
-    <text x="36" y="34" class="hdr" fill="#d8b4fe">AI &amp; AGENT SYSTEMS</text>
+    <g clip-path="url(#c2)">
+      <rect width="322" height="204" fill="url(#sm-bg)"/>
+      <rect width="322" height="3.5" fill="url(#sm-top-2)"/>
+      <rect x="0" y="0" width="76" height="204" fill="url(#sheen)" class="sweep" style="animation-delay:0.8s"/>
+    </g>
+    <rect x="0.75" y="0.75" width="320.5" height="202.5" rx="13.5" fill="none" stroke="#a855f7" stroke-width="1.3" class="b-pulse" style="animation-delay:0.5s"/>
+    <circle cx="22" cy="30" r="3.8" fill="#a855f7" class="dot" style="animation-delay:0.4s"/>
+    <text x="34" y="34" class="hdr" fill="#d8b4fe">AI &amp; AGENT SYSTEMS</text>
+    <text x="304" y="34" text-anchor="end" class="idx">02</text>
     <line x1="18" y1="48" x2="304" y2="48" stroke="#18181b"/>
 
-    <rect x="18" y="64" width="124" height="26" rx="6" class="pill-bg"/><text x="80" y="81" text-anchor="middle" class="pill-txt">Multimodal AI</text>
-    <rect x="150" y="64" width="154" height="26" rx="6" class="pill-bg"/><text x="227" y="81" text-anchor="middle" class="pill-txt">Claude Code Skills</text>
+    <!-- Row 1 -->
+    <rect x="18" y="60" width="132" height="26" rx="7" class="pill"/><circle cx="30" cy="73" r="3.2" fill="#c084fc"/><text x="40" y="77" class="ptxt">Multimodal AI</text>
+    <rect x="158" y="60" width="146" height="26" rx="7" class="pill"/><circle cx="170" cy="73" r="3.2" fill="#f472b6"/><text x="180" y="77" class="ptxt">Agent Skills</text>
 
-    <rect x="18" y="100" width="60" height="26" rx="6" class="pill-bg"/><text x="48" y="117" text-anchor="middle" class="pill-txt">MCP</text>
-    <rect x="86" y="100" width="76" height="26" rx="6" class="pill-bg"/><text x="124" y="117" text-anchor="middle" class="pill-txt">Python</text>
-    <rect x="170" y="100" width="134" height="26" rx="6" class="pill-bg"/><text x="237" y="117" text-anchor="middle" class="pill-txt">NLP · ASR / TTS</text>
+    <!-- Row 2 -->
+    <rect x="18" y="94" width="68" height="26" rx="7" class="pill"/><circle cx="30" cy="107" r="3.2" fill="#a855f7"/><text x="40" y="111" class="ptxt">MCP</text>
+    <rect x="94" y="94" width="84" height="26" rx="7" class="pill"/><circle cx="106" cy="107" r="3.2" fill="#3572A5"/><text x="116" y="111" class="ptxt">Python</text>
+    <rect x="186" y="94" width="118" height="26" rx="7" class="pill"/><circle cx="198" cy="107" r="3.2" fill="#38bdf8"/><text x="208" y="111" class="ptxt">NLP · ASR</text>
 
-    <rect x="18" y="136" width="84" height="26" rx="6" class="pill-bg"/><text x="60" y="153" text-anchor="middle" class="pill-txt">Flask</text>
-    <rect x="110" y="136" width="82" height="26" rx="6" class="pill-bg"/><text x="151" y="153" text-anchor="middle" class="pill-txt">Django</text>
-    <rect x="200" y="136" width="104" height="26" rx="6" class="pill-bg"/><text x="252" y="153" text-anchor="middle" class="pill-txt">PostgreSQL</text>
+    <!-- Row 3 -->
+    <rect x="18" y="128" width="82" height="26" rx="7" class="pill"/><circle cx="30" cy="141" r="3.2" fill="#e4e4e7"/><text x="40" y="145" class="ptxt">Flask</text>
+    <rect x="108" y="128" width="88" height="26" rx="7" class="pill"/><circle cx="120" cy="141" r="3.2" fill="#10b981"/><text x="130" y="145" class="ptxt">Django</text>
+    <rect x="204" y="128" width="100" height="26" rx="7" class="pill"/><circle cx="216" cy="141" r="3.2" fill="#60a5fa"/><text x="226" y="145" class="ptxt">Postgres</text>
+
+    <!-- Domain Power Bar -->
+    <text x="18" y="176" class="meta">AUTONOMOUS STACK</text>
+    <text x="304" y="176" text-anchor="end" class="meta" fill="#d8b4fe">SKILLS · TOOLS</text>
+    <rect x="18" y="184" width="286" height="5" rx="2.5" fill="#18181b"/>
+    <rect x="18" y="184" width="256" height="5" rx="2.5" fill="url(#sm-top-2)"/>
   </g>
 
   <!-- Card 3: Full-Stack & Tooling -->
   <g transform="translate(678, 0)">
-    <rect x="0.5" y="0.5" width="322" height="201" rx="14" fill="url(#sm-bg)" stroke="#06b6d4" stroke-opacity="0.38"/>
-    <rect x="14" y="1" width="294" height="3" rx="1.5" fill="url(#sm-top-3)"/>
-    <circle cx="24" cy="30" r="3.5" fill="#06b6d4" class="dot" style="animation-delay:0.8s"/>
-    <text x="36" y="34" class="hdr" fill="#67e8f9">FULL-STACK &amp; TOOLING</text>
+    <g clip-path="url(#c3)">
+      <rect width="322" height="204" fill="url(#sm-bg)"/>
+      <rect width="322" height="3.5" fill="url(#sm-top-3)"/>
+      <rect x="0" y="0" width="76" height="204" fill="url(#sheen)" class="sweep" style="animation-delay:1.6s"/>
+    </g>
+    <rect x="0.75" y="0.75" width="320.5" height="202.5" rx="13.5" fill="none" stroke="#06b6d4" stroke-width="1.3" class="b-pulse" style="animation-delay:1.0s"/>
+    <circle cx="22" cy="30" r="3.8" fill="#06b6d4" class="dot" style="animation-delay:0.8s"/>
+    <text x="34" y="34" class="hdr" fill="#67e8f9">FULL-STACK &amp; TOOLING</text>
+    <text x="304" y="34" text-anchor="end" class="idx">03</text>
     <line x1="18" y1="48" x2="304" y2="48" stroke="#18181b"/>
 
-    <rect x="18" y="64" width="70" height="26" rx="6" class="pill-bg"/><text x="53" y="81" text-anchor="middle" class="pill-txt">Vue 3</text>
-    <rect x="96" y="64" width="104" height="26" rx="6" class="pill-bg"/><text x="148" y="81" text-anchor="middle" class="pill-txt">TypeScript</text>
-    <rect x="208" y="64" width="96" height="26" rx="6" class="pill-bg"/><text x="256" y="81" text-anchor="middle" class="pill-txt">Node.js</text>
+    <!-- Row 1 -->
+    <rect x="18" y="60" width="76" height="26" rx="7" class="pill"/><circle cx="30" cy="73" r="3.2" fill="#41b883"/><text x="40" y="77" class="ptxt">Vue 3</text>
+    <rect x="102" y="60" width="108" height="26" rx="7" class="pill"/><circle cx="114" cy="73" r="3.2" fill="#3178c6"/><text x="124" y="77" class="ptxt">TypeScript</text>
+    <rect x="218" y="60" width="86" height="26" rx="7" class="pill"/><circle cx="230" cy="73" r="3.2" fill="#68a063"/><text x="240" y="77" class="ptxt">Node</text>
 
-    <rect x="18" y="100" width="76" height="26" rx="6" class="pill-bg"/><text x="56" y="117" text-anchor="middle" class="pill-txt">Tauri</text>
-    <rect x="102" y="100" width="100" height="26" rx="6" class="pill-bg"/><text x="152" y="117" text-anchor="middle" class="pill-txt">Tailwind</text>
-    <rect x="210" y="100" width="94" height="26" rx="6" class="pill-bg"/><text x="257" y="117" text-anchor="middle" class="pill-txt">Express</text>
+    <!-- Row 2 -->
+    <rect x="18" y="94" width="80" height="26" rx="7" class="pill"/><circle cx="30" cy="107" r="3.2" fill="#24c8db"/><text x="40" y="111" class="ptxt">Tauri</text>
+    <rect x="106" y="94" width="98" height="26" rx="7" class="pill"/><circle cx="118" cy="107" r="3.2" fill="#38bdf8"/><text x="128" y="111" class="ptxt">Tailwind</text>
+    <rect x="212" y="94" width="92" height="26" rx="7" class="pill"/><circle cx="224" cy="107" r="3.2" fill="#f1e05a"/><text x="234" y="111" class="ptxt">Vite</text>
 
-    <rect x="18" y="136" width="84" height="26" rx="6" class="pill-bg"/><text x="60" y="153" text-anchor="middle" class="pill-txt">Docker</text>
-    <rect x="110" y="136" width="96" height="26" rx="6" class="pill-bg"/><text x="158" y="153" text-anchor="middle" class="pill-txt">Puppeteer</text>
-    <rect x="214" y="136" width="90" height="26" rx="6" class="pill-bg"/><text x="259" y="153" text-anchor="middle" class="pill-txt">Actions</text>
+    <!-- Row 3 -->
+    <rect x="18" y="128" width="86" height="26" rx="7" class="pill"/><circle cx="30" cy="141" r="3.2" fill="#2496ed"/><text x="40" y="145" class="ptxt">Docker</text>
+    <rect x="112" y="128" width="98" height="26" rx="7" class="pill"/><circle cx="124" cy="141" r="3.2" fill="#00d8a2"/><text x="134" y="145" class="ptxt">Puppeteer</text>
+    <rect x="218" y="128" width="86" height="26" rx="7" class="pill"/><circle cx="230" cy="141" r="3.2" fill="#fb7185"/><text x="240" y="145" class="ptxt">CI/CD</text>
+
+    <!-- Domain Power Bar -->
+    <text x="18" y="176" class="meta">PRODUCT CRAFT</text>
+    <text x="304" y="176" text-anchor="end" class="meta" fill="#67e8f9">WEB · DESKTOP</text>
+    <rect x="18" y="184" width="286" height="5" rx="2.5" fill="#18181b"/>
+    <rect x="18" y="184" width="244" height="5" rx="2.5" fill="url(#sm-top-3)"/>
+  </g>
+
+  <!-- Animated Bottom Environment Strip -->
+  <g transform="translate(0, 220)">
+    <g clip-path="url(#cf)">
+      <rect width="1000" height="36" fill="url(#sm-bg)"/>
+      <rect x="0" y="0" width="200" height="36" fill="url(#foot-scan)" class="fbeam"/>
+    </g>
+    <rect x="0.5" y="0.5" width="999" height="35" rx="9.5" fill="none" stroke="#27272a"/>
+    <circle cx="22" cy="18" r="3" fill="#10b981" class="dot"/>
+    <text x="34" y="22" class="foot-txt"><tspan class="foot-hi">DAILY DRIVER</tspan> · macOS Apple Silicon  ·  Linux 6.x  ·  Neovim / VS Code  ·  Claude Code / Hermes / OpenCode  ·  Docker / K8s</text>
   </g>
 </svg>
