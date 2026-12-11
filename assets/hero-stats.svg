@@ -9,6 +9,8 @@
       .sub { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 10px; fill: #71717a; letter-spacing: 1px; }
       .pulse { animation: pulse 3.2s ease-in-out infinite; }
       @keyframes pulse { 0%,100% { stroke-opacity: .25; } 50% { stroke-opacity: .9; } }
+      .tw { animation: tw 2.8s ease-in-out infinite; }
+      @keyframes tw { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
       .sweep { animation: sweep 4.5s ease-in-out infinite; }
       @keyframes sweep { 0% { transform: translateX(0); } 55%,100% { transform: translateX(360px); } }
     </style>
@@ -17,6 +19,17 @@
   <g transform="translate(8,8)">
     <rect width="236" height="132" rx="14" fill="url(#card-bg)" stroke="#f43f5e" stroke-opacity="0.45" class="pulse" style="animation-delay:0.00s"/>
     <rect x="1" y="1" width="234" height="130" rx="13" fill="none" stroke="url(#g0)" stroke-opacity="0.55"/>
+    <g opacity="0.6">
+      <line x1="18" y1="22" x2="42" y2="16" stroke="#fda4af" stroke-opacity="0.45" stroke-width="0.9"/>
+      <line x1="42" y1="16" x2="54" y2="30" stroke="#f43f5e" stroke-opacity="0.4" stroke-width="0.9"/>
+      <circle cx="18" cy="22" r="1.8" fill="#fda4af" class="tw"/>
+      <circle cx="42" cy="16" r="1.5" fill="#ffffff" class="tw" style="animation-delay:0.7s"/>
+      <circle cx="54" cy="30" r="1.6" fill="#f43f5e" class="tw" style="animation-delay:1.3s"/>
+      <path d="M 212 14 L 213 20 L 219 21 L 213 22 L 212 28 L 211 22 L 205 21 L 211 20 Z" fill="#fda4af" class="tw" style="animation-delay:0.00s"/>
+      <circle cx="196" cy="112" r="1.4" fill="#fda4af" class="tw" style="animation-delay:0.9s"/>
+      <circle cx="216" cy="102" r="1.8" fill="#ffffff" class="tw" style="animation-delay:1.5s"/>
+      <line x1="196" y1="112" x2="216" y2="102" stroke="#f43f5e" stroke-opacity="0.35" stroke-width="0.8"/>
+    </g>
     <text x="118" y="68" text-anchor="middle" class="big" fill="url(#g0)" filter="url(#glow0)">115</text>
     <text x="118" y="96" text-anchor="middle" class="lbl" fill="#fda4af">MERGED PRs</text>
     <text x="118" y="114" text-anchor="middle" class="sub">in other people's projects</text>
@@ -26,6 +39,17 @@
   <g transform="translate(256,8)">
     <rect width="236" height="132" rx="14" fill="url(#card-bg)" stroke="#a855f7" stroke-opacity="0.45" class="pulse" style="animation-delay:0.35s"/>
     <rect x="1" y="1" width="234" height="130" rx="13" fill="none" stroke="url(#g1)" stroke-opacity="0.55"/>
+    <g opacity="0.6">
+      <line x1="18" y1="22" x2="42" y2="16" stroke="#d8b4fe" stroke-opacity="0.45" stroke-width="0.9"/>
+      <line x1="42" y1="16" x2="54" y2="30" stroke="#a855f7" stroke-opacity="0.4" stroke-width="0.9"/>
+      <circle cx="18" cy="22" r="1.8" fill="#d8b4fe" class="tw"/>
+      <circle cx="42" cy="16" r="1.5" fill="#ffffff" class="tw" style="animation-delay:0.7s"/>
+      <circle cx="54" cy="30" r="1.6" fill="#a855f7" class="tw" style="animation-delay:1.3s"/>
+      <path d="M 212 14 L 213 20 L 219 21 L 213 22 L 212 28 L 211 22 L 205 21 L 211 20 Z" fill="#d8b4fe" class="tw" style="animation-delay:0.35s"/>
+      <circle cx="196" cy="112" r="1.4" fill="#d8b4fe" class="tw" style="animation-delay:0.9s"/>
+      <circle cx="216" cy="102" r="1.8" fill="#ffffff" class="tw" style="animation-delay:1.5s"/>
+      <line x1="196" y1="112" x2="216" y2="102" stroke="#a855f7" stroke-opacity="0.35" stroke-width="0.8"/>
+    </g>
     <text x="118" y="68" text-anchor="middle" class="big" fill="url(#g1)" filter="url(#glow1)">16</text>
     <text x="118" y="96" text-anchor="middle" class="lbl" fill="#d8b4fe">OSS PROJECTS</text>
     <text x="118" y="114" text-anchor="middle" class="sub">contributed to</text>
@@ -35,6 +59,17 @@
   <g transform="translate(504,8)">
     <rect width="236" height="132" rx="14" fill="url(#card-bg)" stroke="#06b6d4" stroke-opacity="0.45" class="pulse" style="animation-delay:0.70s"/>
     <rect x="1" y="1" width="234" height="130" rx="13" fill="none" stroke="url(#g2)" stroke-opacity="0.55"/>
+    <g opacity="0.6">
+      <line x1="18" y1="22" x2="42" y2="16" stroke="#67e8f9" stroke-opacity="0.45" stroke-width="0.9"/>
+      <line x1="42" y1="16" x2="54" y2="30" stroke="#06b6d4" stroke-opacity="0.4" stroke-width="0.9"/>
+      <circle cx="18" cy="22" r="1.8" fill="#67e8f9" class="tw"/>
+      <circle cx="42" cy="16" r="1.5" fill="#ffffff" class="tw" style="animation-delay:0.7s"/>
+      <circle cx="54" cy="30" r="1.6" fill="#06b6d4" class="tw" style="animation-delay:1.3s"/>
+      <path d="M 212 14 L 213 20 L 219 21 L 213 22 L 212 28 L 211 22 L 205 21 L 211 20 Z" fill="#67e8f9" class="tw" style="animation-delay:0.70s"/>
+      <circle cx="196" cy="112" r="1.4" fill="#67e8f9" class="tw" style="animation-delay:0.9s"/>
+      <circle cx="216" cy="102" r="1.8" fill="#ffffff" class="tw" style="animation-delay:1.5s"/>
+      <line x1="196" y1="112" x2="216" y2="102" stroke="#06b6d4" stroke-opacity="0.35" stroke-width="0.8"/>
+    </g>
     <text x="118" y="68" text-anchor="middle" class="big" fill="url(#g2)" filter="url(#glow2)">77</text>
     <text x="118" y="96" text-anchor="middle" class="lbl" fill="#67e8f9">REPOSITORIES</text>
     <text x="118" y="114" text-anchor="middle" class="sub">built &amp; shipped</text>
@@ -44,6 +79,17 @@
   <g transform="translate(752,8)">
     <rect width="236" height="132" rx="14" fill="url(#card-bg)" stroke="#f59e0b" stroke-opacity="0.45" class="pulse" style="animation-delay:1.05s"/>
     <rect x="1" y="1" width="234" height="130" rx="13" fill="none" stroke="url(#g3)" stroke-opacity="0.55"/>
+    <g opacity="0.6">
+      <line x1="18" y1="22" x2="42" y2="16" stroke="#fcd34d" stroke-opacity="0.45" stroke-width="0.9"/>
+      <line x1="42" y1="16" x2="54" y2="30" stroke="#f59e0b" stroke-opacity="0.4" stroke-width="0.9"/>
+      <circle cx="18" cy="22" r="1.8" fill="#fcd34d" class="tw"/>
+      <circle cx="42" cy="16" r="1.5" fill="#ffffff" class="tw" style="animation-delay:0.7s"/>
+      <circle cx="54" cy="30" r="1.6" fill="#f59e0b" class="tw" style="animation-delay:1.3s"/>
+      <path d="M 212 14 L 213 20 L 219 21 L 213 22 L 212 28 L 211 22 L 205 21 L 211 20 Z" fill="#fcd34d" class="tw" style="animation-delay:1.05s"/>
+      <circle cx="196" cy="112" r="1.4" fill="#fcd34d" class="tw" style="animation-delay:0.9s"/>
+      <circle cx="216" cy="102" r="1.8" fill="#ffffff" class="tw" style="animation-delay:1.5s"/>
+      <line x1="196" y1="112" x2="216" y2="102" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="0.8"/>
+    </g>
     <text x="118" y="68" text-anchor="middle" class="big" fill="url(#g3)" filter="url(#glow3)">198</text>
     <text x="118" y="96" text-anchor="middle" class="lbl" fill="#fcd34d">STARS</text>
     <text x="118" y="114" text-anchor="middle" class="sub">across all your repos</text>

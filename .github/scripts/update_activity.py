@@ -622,15 +622,22 @@ def generate_github_telemetry_svg():
     <text x="278" y="112" text-anchor="end" class="m-val">{total_issues} · {owned_repos}</text>
   </g>
 
-  <!-- Animated Activity Ring -->
+  <!-- Animated Celestial Activity Ring -->
+  <g class="ring-orbit">
+    <circle cx="416" cy="128" r="56" fill="none" stroke="#a855f7" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 7"/>
+    <circle cx="416" cy="72" r="2.6" fill="#fda4af"/>
+    <circle cx="472" cy="128" r="2.2" fill="#67e8f9"/>
+    <circle cx="360" cy="128" r="2.0" fill="#d8b4fe"/>
+  </g>
   <circle cx="416" cy="128" r="52" fill="none" stroke="#fb7185" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 6" class="ring-orbit"/>
   <circle cx="416" cy="128" r="42" fill="none" stroke="#27272a" stroke-width="6"/>
   <circle cx="416" cy="128" r="42" fill="none" stroke="#f43f5e" stroke-opacity="0.28" stroke-width="10" stroke-linecap="round"
           stroke-dasharray="{dash_filled} {dash_gap}" transform="rotate(-90 416 128)" class="ring-glow"/>
   <circle cx="416" cy="128" r="42" fill="none" stroke="#fb7185" stroke-width="5.5" stroke-linecap="round"
           stroke-dasharray="{dash_filled} {dash_gap}" transform="rotate(-90 416 128)"/>
+  <path d="M 456 82 L 457 87 L 462 88 L 457 89 L 456 94 L 455 89 L 450 88 L 455 87 Z" fill="#ffffff" class="live-dot"/>
   <text x="416" y="133" text-anchor="middle" class="grade-txt">{grade}</text>
-  <text x="416" y="150" text-anchor="middle" class="grade-sub">LIVE</text>
+  <text x="416" y="150" text-anchor="middle" class="grade-sub">LIVE · ♏</text>
 
   <!-- Right Card: Language Matrix -->
   <rect x="509.5" y="0.5" width="490" height="225" rx="12" fill="url(#tel-bg)" stroke="#27272a" stroke-width="1"/>
@@ -708,7 +715,7 @@ def generate_oss_contributions_svg():
         )
 
     height = 96 + len(top) * 26 + 8
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {height}" width="100%" height="100%">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {height}" width="1000" height="{height}">
   <defs>
     <linearGradient id="oss-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#09090b"/><stop offset="100%" stop-color="#050508"/>
@@ -716,17 +723,31 @@ def generate_oss_contributions_svg():
     <linearGradient id="oss-bar" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#a855f7"/><stop offset="55%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#fda4af"/>
     </linearGradient>
+    <radialGradient id="oss-neb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.22"/><stop offset="55%" stop-color="#a855f7" stop-opacity="0.08"/><stop offset="100%" stop-color="#050508" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="oss-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#fda4af" stop-opacity="0.8"/><stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
     <style>
       .hdr {{ font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; letter-spacing: 2px; fill: #fb7185; font-weight: 600; }}
       .sum {{ font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; fill: #a1a1aa; }}
-      .sum b {{ fill: #fafafa; }}
       .repo {{ font-family: 'Inter',-apple-system,sans-serif; font-size: 13px; fill: #e4e4e7; font-weight: 500; }}
       .star {{ font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; fill: #fbbf24; }}
       .num {{ font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 13px; fill: #fda4af; font-weight: 700; }}
+      .c-sub {{ font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 9px; letter-spacing: 1.5px; fill: #fda4af; }}
       .grow {{ transform-box: fill-box; transform-origin: left center; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) both; }}
       @keyframes grow {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
       .live {{ animation: blink 1.8s ease-in-out infinite; }}
       @keyframes blink {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: .25; }} }}
+      .spin1 {{ animation: sp1 26s linear infinite; }}
+      .spin2 {{ animation: sp2 36s linear infinite; }}
+      @keyframes sp1 {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
+      @keyframes sp2 {{ from {{ transform: rotate(360deg); }} to {{ transform: rotate(0deg); }} }}
+      .cflow {{ stroke-dasharray: 32 260; stroke-dashoffset: 292; animation: cf 4.6s ease-in-out infinite; }}
+      @keyframes cf {{ 0% {{ stroke-dashoffset: 292; opacity: 0; }} 15% {{ opacity: 1; }} 85% {{ opacity: .9; }} 100% {{ stroke-dashoffset: -32; opacity: 0; }} }}
+      .tw1 {{ animation: blink 2.6s ease-in-out infinite; }}
+      .tw2 {{ animation: blink 3.4s ease-in-out 1s infinite; }}
     </style>
   </defs>
   <rect x="0.5" y="0.5" width="999" height="{height - 1}" rx="12" fill="url(#oss-bg)" stroke="#27272a"/>
@@ -738,6 +759,25 @@ def generate_oss_contributions_svg():
   <text x="330" y="72" class="sum">STARS</text>
   <text x="400" y="72" class="sum">MERGED PRs</text>
   {"".join(rows)}
+
+  <!-- Right-side Animated Celestial Astrolabe & Scorpius Star Cluster -->
+  <g transform="translate(868, {int(height * 0.57)})">
+    <circle r="68" fill="url(#oss-neb)"/>
+    <circle r="58" fill="none" stroke="#a855f7" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 6" class="spin1"/>
+    <circle r="40" fill="none" stroke="#f43f5e" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2 5" class="spin2"/>
+    <path d="M -46 -26 L -20 -16 L -4 -4 L 12 22 L 34 28 L 46 8 L 34 -8" fill="none" stroke="#fda4af" stroke-opacity="0.65" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -46 -26 L -20 -16 L -4 -4 L 12 22 L 34 28 L 46 8 L 34 -8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cflow"/>
+    <circle cx="-46" cy="-26" r="2.6" fill="#ffffff" class="tw1"/>
+    <circle cx="-20" cy="-16" r="2.3" fill="#d8b4fe" class="tw2"/>
+    <circle cx="12" cy="22" r="2.5" fill="#fda4af" class="tw1"/>
+    <circle cx="34" cy="28" r="2.6" fill="#ffffff" class="tw2"/>
+    <circle cx="46" cy="8" r="2.4" fill="#fb7185" class="tw1"/>
+    <circle cx="34" cy="-8" r="2.8" fill="#ffffff" class="tw2"/>
+    <circle cx="-4" cy="-4" r="14" fill="url(#oss-core)" class="tw1"/>
+    <path d="M -4 -15 L -2.6 -5.4 L 7 -4 L -2.6 -2.6 L -4 7 L -5.4 -2.6 L -15 -4 L -5.4 -5.4 Z" fill="#ffffff" fill-opacity="0.92"/>
+    <circle cx="-4" cy="-4" r="3.2" fill="#ffffff"/>
+    <text x="0" y="54" text-anchor="middle" class="c-sub">OSS CONSTELLATION · ♏</text>
+  </g>
 </svg>
 """
     os.makedirs(os.path.dirname(OSS_SVG_PATH), exist_ok=True)
@@ -775,6 +815,17 @@ def generate_hero_stats_svg(oss):
   <g transform="translate({x},8)">
     <rect width="236" height="132" rx="14" fill="url(#card-bg)" stroke="{c1}" stroke-opacity="0.45" class="pulse" style="animation-delay:{delay}"/>
     <rect x="1" y="1" width="234" height="130" rx="13" fill="none" stroke="url(#g{i})" stroke-opacity="0.55"/>
+    <g opacity="0.6">
+      <line x1="18" y1="22" x2="42" y2="16" stroke="{c2}" stroke-opacity="0.45" stroke-width="0.9"/>
+      <line x1="42" y1="16" x2="54" y2="30" stroke="{c1}" stroke-opacity="0.4" stroke-width="0.9"/>
+      <circle cx="18" cy="22" r="1.8" fill="{c2}" class="tw"/>
+      <circle cx="42" cy="16" r="1.5" fill="#ffffff" class="tw" style="animation-delay:0.7s"/>
+      <circle cx="54" cy="30" r="1.6" fill="{c1}" class="tw" style="animation-delay:1.3s"/>
+      <path d="M 212 14 L 213 20 L 219 21 L 213 22 L 212 28 L 211 22 L 205 21 L 211 20 Z" fill="{c2}" class="tw" style="animation-delay:{delay}"/>
+      <circle cx="196" cy="112" r="1.4" fill="{c2}" class="tw" style="animation-delay:0.9s"/>
+      <circle cx="216" cy="102" r="1.8" fill="#ffffff" class="tw" style="animation-delay:1.5s"/>
+      <line x1="196" y1="112" x2="216" y2="102" stroke="{c1}" stroke-opacity="0.35" stroke-width="0.8"/>
+    </g>
     <text x="118" y="68" text-anchor="middle" class="big" fill="url(#g{i})" filter="url(#glow{i})">{val}</text>
     <text x="118" y="96" text-anchor="middle" class="lbl" fill="{c2}">{label}</text>
     <text x="118" y="114" text-anchor="middle" class="sub">{sub}</text>
@@ -798,6 +849,8 @@ def generate_hero_stats_svg(oss):
       .sub {{ font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 10px; fill: #71717a; letter-spacing: 1px; }}
       .pulse {{ animation: pulse 3.2s ease-in-out infinite; }}
       @keyframes pulse {{ 0%,100% {{ stroke-opacity: .25; }} 50% {{ stroke-opacity: .9; }} }}
+      .tw {{ animation: tw 2.8s ease-in-out infinite; }}
+      @keyframes tw {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: .2; }} }}
       .sweep {{ animation: sweep 4.5s ease-in-out infinite; }}
       @keyframes sweep {{ 0% {{ transform: translateX(0); }} 55%,100% {{ transform: translateX(360px); }} }}
     </style>
@@ -1143,6 +1196,13 @@ def generate_activity_now_svg(events_data):
   <rect x="0.5" y="0.5" width="490" height="225" rx="14" fill="url(#an-bg)" stroke="#27272a"/>
   <circle cx="24" cy="30" r="3.2" fill="#06b6d4" class="dot"/>
   <text x="36" y="34" class="hdr">RECENT ACTIVITY</text>
+  <g opacity="0.7">
+    <line x1="424" y1="24" x2="444" y2="32" stroke="#06b6d4" stroke-opacity="0.45" stroke-width="1"/>
+    <line x1="444" y1="32" x2="462" y2="22" stroke="#fb7185" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="424" cy="24" r="1.8" fill="#67e8f9" class="dot"/>
+    <circle cx="444" cy="32" r="2.2" fill="#ffffff" class="dot" style="animation-delay:0.5s"/>
+    <circle cx="462" cy="22" r="1.8" fill="#fda4af" class="dot" style="animation-delay:1s"/>
+  </g>
   <line x1="20" y1="48" x2="470" y2="48" stroke="#18181b"/>
   {"".join(act_rows)}
 
@@ -1150,6 +1210,11 @@ def generate_activity_now_svg(events_data):
   <rect x="509.5" y="0.5" width="490" height="225" rx="14" fill="url(#an-bg)" stroke="#27272a"/>
   <circle cx="536" cy="30" r="3.2" fill="#a855f7" class="dot" style="animation-delay:0.6s"/>
   <text x="548" y="34" class="hdr">NOW &amp; PHILOSOPHY</text>
+  <g opacity="0.75">
+    <path d="M 962 18 L 963.2 24.8 L 970 26 L 963.2 27.2 L 962 34 L 960.8 27.2 L 954 26 L 960.8 24.8 Z" fill="#d8b4fe" class="dot"/>
+    <circle cx="942" cy="30" r="1.8" fill="#fda4af" class="dot" style="animation-delay:0.8s"/>
+    <line x1="942" y1="30" x2="962" y2="26" stroke="#a855f7" stroke-opacity="0.45" stroke-width="1"/>
+  </g>
   <line x1="528" y1="48" x2="978" y2="48" stroke="#18181b"/>
   {"".join(now_rows)}
 </svg>

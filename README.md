@@ -25,7 +25,7 @@
 
 <img src="./assets/telemetry-bar.svg" alt="Telemetry Status Bar" width="100%" />
 
-<img src="./assets/hero-stats.svg" alt="Open source impact: merged PRs, projects, repositories, stars" width="100%" />
+<img src="./assets/hero-stats.svg?v=2" alt="Open source impact: merged PRs, projects, repositories, stars" width="100%" />
 
 </div>
 
@@ -78,7 +78,7 @@
 
 <div align="center">
   <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AshuhuNB515+-user%3AshuhuNB515">
-    <img src="./assets/oss-contributions.svg" alt="Merged pull requests in other people's open source projects" width="100%" />
+    <img src="./assets/oss-contributions.svg?v=2" alt="Merged pull requests in other people's open source projects" width="100%" />
   </a>
 </div>
 
@@ -88,13 +88,13 @@
 
 <div align="center">
   <a href="https://github.com/shuhuNB515">
-    <img src="./assets/github-telemetry.svg" alt="GitHub Live Telemetry & Language Matrix" width="100%" />
+    <img src="./assets/github-telemetry.svg?v=2" alt="GitHub Live Telemetry & Language Matrix" width="100%" />
   </a>
 </div>
 
 <div align="center">
   <a href="https://github.com/shuhuNB515">
-    <img src="./assets/activity-now.svg" alt="Recent Activity and Now" width="100%" />
+    <img src="./assets/activity-now.svg?v=2" alt="Recent Activity and Now" width="100%" />
   </a>
 </div>
 
