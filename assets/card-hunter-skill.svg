@@ -1,31 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 152" width="410" height="152">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" width="440" height="160">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d0d12"/><stop offset="100%" stop-color="#050508"/></linearGradient>
-    <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="410" y2="0"><stop offset="0%" stop-color="#4F5D95"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient>
-    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity="0.09"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <clipPath id="c"><rect width="410" height="152" rx="14"/></clipPath>
+    <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="0"><stop offset="0%" stop-color="#4F5D95"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity="0.08"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="neb" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4F5D95" stop-opacity="0.22"/><stop offset="60%" stop-color="#f43f5e" stop-opacity="0.06"/><stop offset="100%" stop-color="#050508" stop-opacity="0"/></radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="35%" stop-color="#4F5D95" stop-opacity="0.7"/><stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/></radialGradient>
+    <clipPath id="c"><rect width="440" height="160" rx="14"/></clipPath>
     <style>
-      .n { font-family:'Inter',-apple-system,sans-serif; font-size:17px; font-weight:700; fill:#fafafa; }
-      .d { font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size:13px; fill:#a1a1aa; }
+      .n { font-family:'Inter',-apple-system,sans-serif; font-size:18px; font-weight:700; fill:#fafafa; }
+      .d { font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size:12.5px; fill:#a1a1aa; }
       .m { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11px; fill:#d4d4d8; }
       .b { animation: p 3.4s ease-in-out infinite; }
-      @keyframes p { 0%,100% { stroke-opacity:.3; } 50% { stroke-opacity:.95; } }
-      .s { animation: sw 5s ease-in-out infinite; }
-      @keyframes sw { 0% { transform:translateX(-80px); } 60%,100% { transform:translateX(480px); } }
+      @keyframes p { 0%,100% { stroke-opacity:.32; } 50% { stroke-opacity:.95; } }
+      .s { animation: sw 5.5s ease-in-out infinite; }
+      @keyframes sw { 0% { transform:translateX(-80px); } 60%,100% { transform:translateX(520px); } }
       .dot { animation: dp 2.6s ease-in-out infinite; }
       @keyframes dp { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+      .spin-cw { animation: scw 22s linear infinite; }
+      .spin-ccw { animation: sccw 30s linear infinite; }
+      @keyframes scw { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+      @keyframes sccw { from { transform:rotate(360deg); } to { transform:rotate(0deg); } }
+      .const-flow { stroke-dasharray: 28 220; stroke-dashoffset: 248; animation: cflow 4.2s ease-in-out infinite; }
+      @keyframes cflow { 0% { stroke-dashoffset: 248; opacity: 0; } 15% { opacity: 0.95; } 85% { opacity: 0.9; } 100% { stroke-dashoffset: -28; opacity: 0; } }
+      .core-pulse { animation: cp 3.2s ease-in-out infinite; }
+      @keyframes cp { 0%,100% { opacity: 0.95; } 50% { opacity: 0.4; } }
+      .tw1 { animation: tw 2.6s ease-in-out infinite; }
+      .tw2 { animation: tw 3.4s ease-in-out 0.9s infinite; }
+      .tw3 { animation: tw 3.0s ease-in-out 1.7s infinite; }
+      @keyframes tw { 0%,100% { opacity: 1; } 50% { opacity: 0.28; } }
     </style>
   </defs>
   <g clip-path="url(#c)">
-    <rect width="410" height="152" fill="url(#bg)"/>
-    <rect width="410" height="4" fill="url(#bar)"/>
-    <rect x="0" y="0" width="70" height="152" fill="url(#sheen)" class="s"/>
+    <rect width="440" height="160" fill="url(#bg)"/>
+    <rect width="440" height="3.5" fill="url(#bar)"/>
+    <rect x="0" y="0" width="70" height="160" fill="url(#sheen)" class="s"/>
+    
+  <g transform="translate(366, 84)">
+    <circle r="54" fill="url(#neb)"/>
+    <circle r="44" fill="none" stroke="#f43f5e" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 5" class="spin-cw"/>
+    <circle r="26" fill="none" stroke="#4F5D95" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2 4" class="spin-ccw"/>
+    <path d="M -36 -24 L -14 -14 L 0 -4 L 10 18 L 28 24 L 38 6 L 26 -6" fill="none" stroke="#fda4af" stroke-opacity="0.72" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -36 -24 L -14 -14 L 0 -4 L 10 18 L 28 24 L 38 6 L 26 -6" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="const-flow"/>
+    <circle cx="-36" cy="-24" r="2.5" fill="#ffffff" class="tw1"/>
+    <circle cx="-14" cy="-14" r="2.2" fill="#d8b4fe" class="tw2"/>
+    <circle cx="10" cy="18" r="2.4" fill="#fda4af" class="tw3"/>
+    <circle cx="28" cy="24" r="2.5" fill="#ffffff" class="tw1"/>
+    <circle cx="38" cy="6" r="2.3" fill="#fb7185" class="tw2"/>
+    <circle cx="26" cy="-6" r="2.8" fill="#ffffff" class="tw3"/>
+    <circle cx="0" cy="-4" r="13" fill="url(#core)" class="core-pulse"/>
+    <path d="M 0 -14 L 1.2 -5.2 L 10 -4 L 1.2 -2.8 L 0 6 L -1.2 -2.8 L -10 -4 L -1.2 -5.2 Z" fill="#ffffff" fill-opacity="0.9"/>
+    <circle cx="0" cy="-4" r="3.2" fill="#ffffff"/>
   </g>
-  <rect x="0.75" y="0.75" width="408.5" height="150.5" rx="13.5" fill="none" stroke="#4F5D95" stroke-width="1.5" class="b"/>
-  <text x="24" y="40" class="n">hunter-skill</text>
-  <text x="24" y="66" class="d">通用授权 SRC / Bug Bounty 攻击者思维挖洞 AI Skill</text><text x="24" y="86" class="d">（阶段 0-9 主流水线 + 106 个专项子技能 + 实战报告</text><text x="24" y="106" class="d">参考）</text>
-  <circle cx="30" cy="132" r="5" fill="#4F5D95" class="dot"/>
-  <text x="42" y="136" class="m">PHP</text>
-  <text x="150" y="136" class="m" fill="#fbbf24" style="fill:#fbbf24">★ 1</text>
-  <text x="210" y="136" class="m">⑂ 0</text>
+  </g>
+  <rect x="0.75" y="0.75" width="438.5" height="158.5" rx="13.5" fill="none" stroke="#4F5D95" stroke-width="1.4" class="b"/>
+  <text x="22" y="40" class="n">hunter-skill</text>
+  <text x="22" y="66" class="d">通用授权 SRC / Bug Bounty 攻击者思维</text><text x="22" y="86" class="d">挖洞 AI Skill（阶段 0-9 主流水线 + 1</text><text x="22" y="106" class="d">06 个专项子技能 + 实战报告参考）</text>
+  <circle cx="28" cy="138" r="4.8" fill="#4F5D95" class="dot"/>
+  <text x="40" y="142" class="m">PHP</text>
+  <text x="132" y="142" class="m" fill="#fbbf24" style="fill:#fbbf24">★ 1</text>
+  <text x="190" y="142" class="m">⑂ 0</text>
 </svg>

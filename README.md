@@ -58,12 +58,12 @@
 ### 03 · Selected Works
 
 <p align="center">
-  <a href="https://github.com/shuhuNB515/KubeVigil"><img src="./assets/card-KubeVigil.svg?v=4" alt="KubeVigil" width="49%" /></a>
-  <a href="https://github.com/shuhuNB515/Sentio-AI"><img src="./assets/card-Sentio-AI.svg?v=4" alt="Sentio-AI" width="49%" /></a>
+  <a href="https://github.com/shuhuNB515/KubeVigil"><img src="./assets/card-KubeVigil.svg?v=5" alt="KubeVigil" width="49%" /></a>
+  <a href="https://github.com/shuhuNB515/Sentio-AI"><img src="./assets/card-Sentio-AI.svg?v=5" alt="Sentio-AI" width="49%" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/shuhuNB515/Argus"><img src="./assets/card-Argus.svg?v=4" alt="Argus" width="49%" /></a>
-  <a href="https://github.com/shuhuNB515/hunter-skill"><img src="./assets/card-hunter-skill.svg?v=4" alt="hunter-skill" width="49%" /></a>
+  <a href="https://github.com/shuhuNB515/Argus"><img src="./assets/card-Argus.svg?v=5" alt="Argus" width="49%" /></a>
+  <a href="https://github.com/shuhuNB515/hunter-skill"><img src="./assets/card-hunter-skill.svg?v=5" alt="hunter-skill" width="49%" /></a>
 </p>
 
 <div align="center">

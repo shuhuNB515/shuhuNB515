@@ -1,31 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 152" width="410" height="152">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" width="440" height="160">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d0d12"/><stop offset="100%" stop-color="#050508"/></linearGradient>
-    <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="410" y2="0"><stop offset="0%" stop-color="#41b883"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient>
-    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity="0.09"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <clipPath id="c"><rect width="410" height="152" rx="14"/></clipPath>
+    <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="0"><stop offset="0%" stop-color="#41b883"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity="0.08"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="neb" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#41b883" stop-opacity="0.22"/><stop offset="60%" stop-color="#f43f5e" stop-opacity="0.06"/><stop offset="100%" stop-color="#050508" stop-opacity="0"/></radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="35%" stop-color="#41b883" stop-opacity="0.7"/><stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/></radialGradient>
+    <clipPath id="c"><rect width="440" height="160" rx="14"/></clipPath>
     <style>
-      .n { font-family:'Inter',-apple-system,sans-serif; font-size:17px; font-weight:700; fill:#fafafa; }
-      .d { font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size:13px; fill:#a1a1aa; }
+      .n { font-family:'Inter',-apple-system,sans-serif; font-size:18px; font-weight:700; fill:#fafafa; }
+      .d { font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size:12.5px; fill:#a1a1aa; }
       .m { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11px; fill:#d4d4d8; }
       .b { animation: p 3.4s ease-in-out infinite; }
-      @keyframes p { 0%,100% { stroke-opacity:.3; } 50% { stroke-opacity:.95; } }
-      .s { animation: sw 5s ease-in-out infinite; }
-      @keyframes sw { 0% { transform:translateX(-80px); } 60%,100% { transform:translateX(480px); } }
+      @keyframes p { 0%,100% { stroke-opacity:.32; } 50% { stroke-opacity:.95; } }
+      .s { animation: sw 5.5s ease-in-out infinite; }
+      @keyframes sw { 0% { transform:translateX(-80px); } 60%,100% { transform:translateX(520px); } }
       .dot { animation: dp 2.6s ease-in-out infinite; }
       @keyframes dp { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+      .spin-cw { animation: scw 22s linear infinite; }
+      .spin-ccw { animation: sccw 30s linear infinite; }
+      @keyframes scw { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+      @keyframes sccw { from { transform:rotate(360deg); } to { transform:rotate(0deg); } }
+      .const-flow { stroke-dasharray: 28 220; stroke-dashoffset: 248; animation: cflow 4.2s ease-in-out infinite; }
+      @keyframes cflow { 0% { stroke-dashoffset: 248; opacity: 0; } 15% { opacity: 0.95; } 85% { opacity: 0.9; } 100% { stroke-dashoffset: -28; opacity: 0; } }
+      .core-pulse { animation: cp 3.2s ease-in-out infinite; }
+      @keyframes cp { 0%,100% { opacity: 0.95; } 50% { opacity: 0.4; } }
+      .tw1 { animation: tw 2.6s ease-in-out infinite; }
+      .tw2 { animation: tw 3.4s ease-in-out 0.9s infinite; }
+      .tw3 { animation: tw 3.0s ease-in-out 1.7s infinite; }
+      @keyframes tw { 0%,100% { opacity: 1; } 50% { opacity: 0.28; } }
     </style>
   </defs>
   <g clip-path="url(#c)">
-    <rect width="410" height="152" fill="url(#bg)"/>
-    <rect width="410" height="4" fill="url(#bar)"/>
-    <rect x="0" y="0" width="70" height="152" fill="url(#sheen)" class="s"/>
+    <rect width="440" height="160" fill="url(#bg)"/>
+    <rect width="440" height="3.5" fill="url(#bar)"/>
+    <rect x="0" y="0" width="70" height="160" fill="url(#sheen)" class="s"/>
+    
+  <g transform="translate(366, 84)">
+    <circle r="54" fill="url(#neb)"/>
+    <circle r="46" fill="none" stroke="#41b883" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6" class="spin-cw"/>
+    <ellipse rx="42" ry="18" fill="none" stroke="#41b883" stroke-opacity="0.5" stroke-width="1.2" transform="rotate(-18)"/>
+    <ellipse rx="42" ry="18" fill="none" stroke="#f43f5e" stroke-opacity="0.4" stroke-width="1.1" transform="rotate(18)"/>
+    <path d="M -38 0 Q -18 -26 0 -16 T 38 0 Q 18 26 0 16 T -38 0" fill="none" stroke="#ffffff" stroke-width="1.6" class="const-flow"/>
+    <circle cx="-38" cy="0" r="2.6" fill="#a7f3d0" class="tw1"/>
+    <circle cx="38" cy="0" r="2.6" fill="#fda4af" class="tw2"/>
+    <circle cx="0" cy="-22" r="2.3" fill="#ffffff" class="tw3"/>
+    <circle cx="0" cy="22" r="2.3" fill="#67e8f9" class="tw1"/>
+    <circle cx="-22" cy="-14" r="2" fill="#ffffff" class="tw2"/>
+    <circle cx="22" cy="14" r="2" fill="#a7f3d0" class="tw3"/>
+    <circle r="14" fill="url(#core)" class="core-pulse"/>
+    <path d="M 0 -11 L 1.3 -1.3 L 11 0 L 1.3 1.3 L 0 11 L -1.3 1.3 L -11 0 L -1.3 -1.3 Z" fill="#ffffff" fill-opacity="0.92"/>
+    <circle r="3.2" fill="#ffffff"/>
   </g>
-  <rect x="0.75" y="0.75" width="408.5" height="150.5" rx="13.5" fill="none" stroke="#41b883" stroke-width="1.5" class="b"/>
-  <text x="24" y="40" class="n">Sentio-AI</text>
-  <text x="24" y="66" class="d">一款基于端云协同架构的多模态 AI 助手，能够通过摄像</text><text x="24" y="86" class="d">头与麦克风实时感知周遭环境，并以极低的延迟与用户进</text><text x="24" y="106" class="d">行自然的语音交互。</text>
-  <circle cx="30" cy="132" r="5" fill="#41b883" class="dot"/>
-  <text x="42" y="136" class="m">Vue</text>
-  <text x="150" y="136" class="m" fill="#fbbf24" style="fill:#fbbf24">★ 9</text>
-  <text x="210" y="136" class="m">⑂ 0</text>
+  </g>
+  <rect x="0.75" y="0.75" width="438.5" height="158.5" rx="13.5" fill="none" stroke="#41b883" stroke-width="1.4" class="b"/>
+  <text x="22" y="40" class="n">Sentio-AI</text>
+  <text x="22" y="66" class="d">一款基于端云协同架构的多模态 AI 助手</text><text x="22" y="86" class="d">，能够通过摄像头与麦克风实时感知周遭</text><text x="22" y="106" class="d">环境，并以极低的延迟与用户进行自然…</text>
+  <circle cx="28" cy="138" r="4.8" fill="#41b883" class="dot"/>
+  <text x="40" y="142" class="m">Vue</text>
+  <text x="132" y="142" class="m" fill="#fbbf24" style="fill:#fbbf24">★ 9</text>
+  <text x="190" y="142" class="m">⑂ 0</text>
 </svg>

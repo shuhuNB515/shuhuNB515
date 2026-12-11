@@ -836,6 +836,86 @@ def _wrap_text(text, max_units=56, max_lines=2):
     return lines[:max_lines]
 
 
+def _card_constellation(name, col):
+    """Return unique animated cosmic constellation SVG markup for the right side of each project card (x=315..428, y=20..146)."""
+    if name == "KubeVigil":
+        # Hexagonal eBPF Kernel Shield Constellation
+        return f"""
+  <g transform="translate(366, 84)">
+    <circle r="54" fill="url(#neb)"/>
+    <circle r="44" fill="none" stroke="{col}" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 5" class="spin-cw"/>
+    <circle r="30" fill="none" stroke="#f43f5e" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="2 4" class="spin-ccw"/>
+    <polygon points="0,-34 29,-17 29,17 0,34 -29,17 -29,-17" fill="none" stroke="{col}" stroke-opacity="0.65" stroke-width="1.2"/>
+    <polygon points="0,-34 29,-17 29,17 0,34 -29,17 -29,-17" fill="none" stroke="#ffffff" stroke-width="1.8" class="const-flow"/>
+    <line x1="0" y1="-34" x2="0" y2="34" stroke="{col}" stroke-opacity="0.22" stroke-dasharray="2 3"/>
+    <line x1="-29" y1="-17" x2="29" y2="17" stroke="{col}" stroke-opacity="0.22" stroke-dasharray="2 3"/>
+    <circle cx="0" cy="-34" r="2.6" fill="#ffffff" class="tw1"/>
+    <circle cx="29" cy="-17" r="2.2" fill="#67e8f9" class="tw2"/>
+    <circle cx="29" cy="17" r="2.6" fill="#fda4af" class="tw3"/>
+    <circle cx="0" cy="34" r="2.2" fill="#ffffff" class="tw1"/>
+    <circle cx="-29" cy="17" r="2.5" fill="#67e8f9" class="tw2"/>
+    <circle cx="-29" cy="-17" r="2.2" fill="#fda4af" class="tw3"/>
+    <circle r="13" fill="url(#core)" class="core-pulse"/>
+    <path d="M 0 -10 L 1.2 -1.2 L 10 0 L 1.2 1.2 L 0 10 L -1.2 1.2 L -10 0 L -1.2 -1.2 Z" fill="#ffffff" fill-opacity="0.9"/>
+    <circle r="3" fill="#ffffff"/>
+  </g>"""
+    if name == "Sentio-AI":
+        # Multimodal Neural Iris & Voice Wave Constellation
+        return f"""
+  <g transform="translate(366, 84)">
+    <circle r="54" fill="url(#neb)"/>
+    <circle r="46" fill="none" stroke="{col}" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6" class="spin-cw"/>
+    <ellipse rx="42" ry="18" fill="none" stroke="{col}" stroke-opacity="0.5" stroke-width="1.2" transform="rotate(-18)"/>
+    <ellipse rx="42" ry="18" fill="none" stroke="#f43f5e" stroke-opacity="0.4" stroke-width="1.1" transform="rotate(18)"/>
+    <path d="M -38 0 Q -18 -26 0 -16 T 38 0 Q 18 26 0 16 T -38 0" fill="none" stroke="#ffffff" stroke-width="1.6" class="const-flow"/>
+    <circle cx="-38" cy="0" r="2.6" fill="#a7f3d0" class="tw1"/>
+    <circle cx="38" cy="0" r="2.6" fill="#fda4af" class="tw2"/>
+    <circle cx="0" cy="-22" r="2.3" fill="#ffffff" class="tw3"/>
+    <circle cx="0" cy="22" r="2.3" fill="#67e8f9" class="tw1"/>
+    <circle cx="-22" cy="-14" r="2" fill="#ffffff" class="tw2"/>
+    <circle cx="22" cy="14" r="2" fill="#a7f3d0" class="tw3"/>
+    <circle r="14" fill="url(#core)" class="core-pulse"/>
+    <path d="M 0 -11 L 1.3 -1.3 L 11 0 L 1.3 1.3 L 0 11 L -1.3 1.3 L -11 0 L -1.3 -1.3 Z" fill="#ffffff" fill-opacity="0.92"/>
+    <circle r="3.2" fill="#ffffff"/>
+  </g>"""
+    if name == "Argus":
+        # All-Seeing Orbital Constellation & Crosshair
+        return f"""
+  <g transform="translate(366, 84)">
+    <circle r="54" fill="url(#neb)"/>
+    <circle r="45" fill="none" stroke="{col}" stroke-opacity="0.26" stroke-width="1" stroke-dasharray="2 5" class="spin-cw"/>
+    <circle r="28" fill="none" stroke="#a855f7" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="5 5" class="spin-ccw"/>
+    <path d="M -36 -18 L 0 -32 L 36 -10 L 20 30 L -24 26 Z" fill="none" stroke="{col}" stroke-opacity="0.6" stroke-width="1.2"/>
+    <path d="M -36 -18 L 0 -32 L 36 -10 L 20 30 L -24 26 Z" fill="none" stroke="#ffffff" stroke-width="1.7" class="const-flow"/>
+    <circle cx="-36" cy="-18" r="2.4" fill="#67e8f9" class="tw1"/>
+    <circle cx="0" cy="-32" r="2.8" fill="#ffffff" class="tw2"/>
+    <circle cx="36" cy="-10" r="2.5" fill="#d8b4fe" class="tw3"/>
+    <circle cx="20" cy="30" r="2.3" fill="#fda4af" class="tw1"/>
+    <circle cx="-24" cy="26" r="2.5" fill="#ffffff" class="tw2"/>
+    <circle r="13" fill="url(#core)" class="core-pulse"/>
+    <path d="M 0 -10 L 1.2 -1.2 L 10 0 L 1.2 1.2 L 0 10 L -1.2 1.2 L -10 0 L -1.2 -1.2 Z" fill="#ffffff" fill-opacity="0.9"/>
+    <circle r="3" fill="#ffffff"/>
+  </g>"""
+    # hunter-skill: Mini Scorpio Tail & Target Reticle Constellation
+    return f"""
+  <g transform="translate(366, 84)">
+    <circle r="54" fill="url(#neb)"/>
+    <circle r="44" fill="none" stroke="#f43f5e" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 5" class="spin-cw"/>
+    <circle r="26" fill="none" stroke="{col}" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2 4" class="spin-ccw"/>
+    <path d="M -36 -24 L -14 -14 L 0 -4 L 10 18 L 28 24 L 38 6 L 26 -6" fill="none" stroke="#fda4af" stroke-opacity="0.72" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -36 -24 L -14 -14 L 0 -4 L 10 18 L 28 24 L 38 6 L 26 -6" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="const-flow"/>
+    <circle cx="-36" cy="-24" r="2.5" fill="#ffffff" class="tw1"/>
+    <circle cx="-14" cy="-14" r="2.2" fill="#d8b4fe" class="tw2"/>
+    <circle cx="10" cy="18" r="2.4" fill="#fda4af" class="tw3"/>
+    <circle cx="28" cy="24" r="2.5" fill="#ffffff" class="tw1"/>
+    <circle cx="38" cy="6" r="2.3" fill="#fb7185" class="tw2"/>
+    <circle cx="26" cy="-6" r="2.8" fill="#ffffff" class="tw3"/>
+    <circle cx="0" cy="-4" r="13" fill="url(#core)" class="core-pulse"/>
+    <path d="M 0 -14 L 1.2 -5.2 L 10 -4 L 1.2 -2.8 L 0 6 L -1.2 -2.8 L -10 -4 L -1.2 -5.2 Z" fill="#ffffff" fill-opacity="0.9"/>
+    <circle cx="0" cy="-4" r="3.2" fill="#ffffff"/>
+  </g>"""
+
+
 def generate_project_cards():
     import html as _h
     for name in FEATURED:
@@ -844,43 +924,59 @@ def generate_project_cards():
         except Exception:
             continue
         desc = (r.get("description") or "No description yet.").strip().replace("\n", " ")
-        lines = _wrap_text(desc, max_units=50, max_lines=3)
+        lines = _wrap_text(desc, max_units=36, max_lines=3)
         lang = r.get("language") or "Code"
         col = LANG_COLORS.get(lang, "#fb7185")
         stars, forks = r.get("stargazers_count", 0), r.get("forks_count", 0)
         desc_svg = "".join(
-            f'<text x="24" y="{66 + i * 20}" class="d">{_h.escape(l)}</text>' for i, l in enumerate(lines)
+            f'<text x="22" y="{66 + i * 20}" class="d">{_h.escape(l)}</text>' for i, l in enumerate(lines)
         )
-        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 152" width="410" height="152">
+        constellation = _card_constellation(name, col)
+        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" width="440" height="160">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d0d12"/><stop offset="100%" stop-color="#050508"/></linearGradient>
-    <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="410" y2="0"><stop offset="0%" stop-color="{col}"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient>
-    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity="0.09"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <clipPath id="c"><rect width="410" height="152" rx="14"/></clipPath>
+    <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="0"><stop offset="0%" stop-color="{col}"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity="0.08"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="neb" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="{col}" stop-opacity="0.22"/><stop offset="60%" stop-color="#f43f5e" stop-opacity="0.06"/><stop offset="100%" stop-color="#050508" stop-opacity="0"/></radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="35%" stop-color="{col}" stop-opacity="0.7"/><stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/></radialGradient>
+    <clipPath id="c"><rect width="440" height="160" rx="14"/></clipPath>
     <style>
-      .n {{ font-family:'Inter',-apple-system,sans-serif; font-size:17px; font-weight:700; fill:#fafafa; }}
-      .d {{ font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size:13px; fill:#a1a1aa; }}
+      .n {{ font-family:'Inter',-apple-system,sans-serif; font-size:18px; font-weight:700; fill:#fafafa; }}
+      .d {{ font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size:12.5px; fill:#a1a1aa; }}
       .m {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11px; fill:#d4d4d8; }}
       .b {{ animation: p 3.4s ease-in-out infinite; }}
-      @keyframes p {{ 0%,100% {{ stroke-opacity:.3; }} 50% {{ stroke-opacity:.95; }} }}
-      .s {{ animation: sw 5s ease-in-out infinite; }}
-      @keyframes sw {{ 0% {{ transform:translateX(-80px); }} 60%,100% {{ transform:translateX(480px); }} }}
+      @keyframes p {{ 0%,100% {{ stroke-opacity:.32; }} 50% {{ stroke-opacity:.95; }} }}
+      .s {{ animation: sw 5.5s ease-in-out infinite; }}
+      @keyframes sw {{ 0% {{ transform:translateX(-80px); }} 60%,100% {{ transform:translateX(520px); }} }}
       .dot {{ animation: dp 2.6s ease-in-out infinite; }}
       @keyframes dp {{ 0%,100% {{ opacity:1; }} 50% {{ opacity:.35; }} }}
+      .spin-cw {{ animation: scw 22s linear infinite; }}
+      .spin-ccw {{ animation: sccw 30s linear infinite; }}
+      @keyframes scw {{ from {{ transform:rotate(0deg); }} to {{ transform:rotate(360deg); }} }}
+      @keyframes sccw {{ from {{ transform:rotate(360deg); }} to {{ transform:rotate(0deg); }} }}
+      .const-flow {{ stroke-dasharray: 28 220; stroke-dashoffset: 248; animation: cflow 4.2s ease-in-out infinite; }}
+      @keyframes cflow {{ 0% {{ stroke-dashoffset: 248; opacity: 0; }} 15% {{ opacity: 0.95; }} 85% {{ opacity: 0.9; }} 100% {{ stroke-dashoffset: -28; opacity: 0; }} }}
+      .core-pulse {{ animation: cp 3.2s ease-in-out infinite; }}
+      @keyframes cp {{ 0%,100% {{ opacity: 0.95; }} 50% {{ opacity: 0.4; }} }}
+      .tw1 {{ animation: tw 2.6s ease-in-out infinite; }}
+      .tw2 {{ animation: tw 3.4s ease-in-out 0.9s infinite; }}
+      .tw3 {{ animation: tw 3.0s ease-in-out 1.7s infinite; }}
+      @keyframes tw {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: 0.28; }} }}
     </style>
   </defs>
   <g clip-path="url(#c)">
-    <rect width="410" height="152" fill="url(#bg)"/>
-    <rect width="410" height="4" fill="url(#bar)"/>
-    <rect x="0" y="0" width="70" height="152" fill="url(#sheen)" class="s"/>
+    <rect width="440" height="160" fill="url(#bg)"/>
+    <rect width="440" height="3.5" fill="url(#bar)"/>
+    <rect x="0" y="0" width="70" height="160" fill="url(#sheen)" class="s"/>
+    {constellation}
   </g>
-  <rect x="0.75" y="0.75" width="408.5" height="150.5" rx="13.5" fill="none" stroke="{col}" stroke-width="1.5" class="b"/>
-  <text x="24" y="40" class="n">{_h.escape(name)}</text>
+  <rect x="0.75" y="0.75" width="438.5" height="158.5" rx="13.5" fill="none" stroke="{col}" stroke-width="1.4" class="b"/>
+  <text x="22" y="40" class="n">{_h.escape(name)}</text>
   {desc_svg}
-  <circle cx="30" cy="132" r="5" fill="{col}" class="dot"/>
-  <text x="42" y="136" class="m">{_h.escape(lang)}</text>
-  <text x="150" y="136" class="m" fill="#fbbf24" style="fill:#fbbf24">★ {stars}</text>
-  <text x="210" y="136" class="m">⑂ {forks}</text>
+  <circle cx="28" cy="138" r="4.8" fill="{col}" class="dot"/>
+  <text x="40" y="142" class="m">{_h.escape(lang)}</text>
+  <text x="132" y="142" class="m" fill="#fbbf24" style="fill:#fbbf24">★ {stars}</text>
+  <text x="190" y="142" class="m">⑂ {forks}</text>
 </svg>
 """
         with open(f"assets/card-{name}.svg", "w", encoding="utf-8") as f:
