@@ -20,8 +20,8 @@
       @keyframes tw { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
     </style>
   </defs>
-  <line x1="40" y1="12" x2="960" y2="12" stroke="url(#line)" stroke-width="5" filter="url(#soft)" opacity="0.55"/>
-  <line x1="40" y1="12" x2="960" y2="12" stroke="url(#line)" stroke-width="1.5"/>
+  <rect x="40" y="9.5" width="920" height="5" fill="url(#line)" filter="url(#soft)" opacity="0.55"/>
+  <rect x="40" y="11.25" width="920" height="1.5" fill="url(#line)"/>
   <g class="travel"><circle cx="500" cy="12" r="9" fill="url(#orb)"/></g>
   <path d="M500 4 L502 10 L508 12 L502 14 L500 20 L498 14 L492 12 L498 10 Z" fill="#fff" class="twinkle"/>
 </svg>

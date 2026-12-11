@@ -606,7 +606,7 @@ def generate_github_telemetry_svg():
   <line x1="20" y1="48" x2="470" y2="48" stroke="#18181b" stroke-width="1"/>
 
   <g transform="translate(26, 78)">
-    <text x="0" y="0" class="m-label">Total Stars Earned</text>
+    <text x="0" y="0" class="m-label">Stars · Original Repos</text>
     <text x="278" y="0" text-anchor="end" class="m-val">{total_stars}</text>
 
     <text x="0" y="28" class="m-label">Yearly Contributions</text>
@@ -765,7 +765,7 @@ def generate_hero_stats_svg(oss):
         (total_merged, "MERGED PRs", "in other people's projects", "#f43f5e", "#fda4af"),
         (repos_n, "OSS PROJECTS", "contributed to", "#a855f7", "#d8b4fe"),
         (public_repos, "REPOSITORIES", "built &amp; shipped", "#06b6d4", "#67e8f9"),
-        (stars, "STARS", "earned so far", "#f59e0b", "#fcd34d"),
+        (stars, "STARS", "across all your repos", "#f59e0b", "#fcd34d"),
     ]
     parts = []
     for i, (val, label, sub, c1, c2) in enumerate(cards):
@@ -844,43 +844,43 @@ def generate_project_cards():
         except Exception:
             continue
         desc = (r.get("description") or "No description yet.").strip().replace("\n", " ")
-        lines = _wrap_text(desc)
+        lines = _wrap_text(desc, max_units=50, max_lines=3)
         lang = r.get("language") or "Code"
         col = LANG_COLORS.get(lang, "#fb7185")
         stars, forks = r.get("stargazers_count", 0), r.get("forks_count", 0)
         desc_svg = "".join(
-            f'<text x="24" y="{66 + i * 19}" class="d">{_h.escape(l)}</text>' for i, l in enumerate(lines)
+            f'<text x="24" y="{66 + i * 20}" class="d">{_h.escape(l)}</text>' for i, l in enumerate(lines)
         )
-        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 136" width="100%" height="100%">
+        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 152" width="410" height="152">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d0d12"/><stop offset="100%" stop-color="#050508"/></linearGradient>
-    <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="492" y2="0"><stop offset="0%" stop-color="{col}"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient>
+    <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="410" y2="0"><stop offset="0%" stop-color="{col}"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient>
     <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity="0.09"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <clipPath id="c"><rect width="492" height="136" rx="14"/></clipPath>
+    <clipPath id="c"><rect width="410" height="152" rx="14"/></clipPath>
     <style>
       .n {{ font-family:'Inter',-apple-system,sans-serif; font-size:17px; font-weight:700; fill:#fafafa; }}
-      .d {{ font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size:12px; fill:#a1a1aa; }}
+      .d {{ font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size:13px; fill:#a1a1aa; }}
       .m {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11px; fill:#d4d4d8; }}
       .b {{ animation: p 3.4s ease-in-out infinite; }}
       @keyframes p {{ 0%,100% {{ stroke-opacity:.3; }} 50% {{ stroke-opacity:.95; }} }}
       .s {{ animation: sw 5s ease-in-out infinite; }}
-      @keyframes sw {{ 0% {{ transform:translateX(-80px); }} 60%,100% {{ transform:translateX(560px); }} }}
+      @keyframes sw {{ 0% {{ transform:translateX(-80px); }} 60%,100% {{ transform:translateX(480px); }} }}
       .dot {{ animation: dp 2.6s ease-in-out infinite; }}
       @keyframes dp {{ 0%,100% {{ opacity:1; }} 50% {{ opacity:.35; }} }}
     </style>
   </defs>
   <g clip-path="url(#c)">
-    <rect width="492" height="136" fill="url(#bg)"/>
-    <rect width="492" height="4" fill="url(#bar)"/>
-    <rect x="0" y="0" width="70" height="136" fill="url(#sheen)" class="s"/>
+    <rect width="410" height="152" fill="url(#bg)"/>
+    <rect width="410" height="4" fill="url(#bar)"/>
+    <rect x="0" y="0" width="70" height="152" fill="url(#sheen)" class="s"/>
   </g>
-  <rect x="0.75" y="0.75" width="490.5" height="134.5" rx="13.5" fill="none" stroke="{col}" stroke-width="1.5" class="b"/>
+  <rect x="0.75" y="0.75" width="408.5" height="150.5" rx="13.5" fill="none" stroke="{col}" stroke-width="1.5" class="b"/>
   <text x="24" y="40" class="n">{_h.escape(name)}</text>
   {desc_svg}
-  <circle cx="30" cy="114" r="5" fill="{col}" class="dot"/>
-  <text x="42" y="118" class="m">{_h.escape(lang)}</text>
-  <text x="150" y="118" class="m" fill="#fbbf24" style="fill:#fbbf24">★ {stars}</text>
-  <text x="210" y="118" class="m">⑂ {forks}</text>
+  <circle cx="30" cy="132" r="5" fill="{col}" class="dot"/>
+  <text x="42" y="136" class="m">{_h.escape(lang)}</text>
+  <text x="150" y="136" class="m" fill="#fbbf24" style="fill:#fbbf24">★ {stars}</text>
+  <text x="210" y="136" class="m">⑂ {forks}</text>
 </svg>
 """
         with open(f"assets/card-{name}.svg", "w", encoding="utf-8") as f:
@@ -897,8 +897,10 @@ def main():
         seen = set()
         for ev in events:
             line = format_event(ev)
-            if line and line not in seen:
+            key = (ev.get("type"), ev.get("repo", {}).get("name"))
+            if line and line not in seen and key not in seen:
                 seen.add(line)
+                seen.add(key)
                 act_lines.append(line)
             if len(act_lines) >= MAX_ACTIVITY:
                 break

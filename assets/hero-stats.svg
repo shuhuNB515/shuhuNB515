@@ -46,7 +46,7 @@
     <rect x="1" y="1" width="234" height="130" rx="13" fill="none" stroke="url(#g3)" stroke-opacity="0.55"/>
     <text x="118" y="68" text-anchor="middle" class="big" fill="url(#g3)" filter="url(#glow3)">198</text>
     <text x="118" y="96" text-anchor="middle" class="lbl" fill="#fcd34d">STARS</text>
-    <text x="118" y="114" text-anchor="middle" class="sub">earned so far</text>
+    <text x="118" y="114" text-anchor="middle" class="sub">across all your repos</text>
     <rect x="-80" y="0" width="60" height="132" fill="url(#sheen)" class="sweep" style="animation-delay:1.05s" clip-path="url(#clip3)"/>
     <clipPath id="clip3"><rect width="236" height="132" rx="14"/></clipPath>
   </g>

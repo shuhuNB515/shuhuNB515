@@ -12,15 +12,14 @@
   <a href="https://github.com/shuhuNB515/Sentio-AI">Sentio-AI</a>&nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://github.com/shuhuNB515/KubeVigil">KubeVigil</a>&nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://github.com/shuhuNB515/Argus">Argus</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/shuhuNB515/hunter-skill">hunter-skill</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/shuhuNB515/OmniSync">OmniSync</a>
+  <a href="https://github.com/shuhuNB515/hunter-skill">hunter-skill</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/shuhuNB515?tab=followers"><img src="https://img.shields.io/github/followers/shuhuNB515?style=flat-square&label=Followers&labelColor=09090b&color=18181b" alt="Followers"/></a>&nbsp;
   <a href="https://github.com/shuhuNB515?tab=repositories"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FshuhuNB515&query=%24.public_repos&label=Repos&style=flat-square&labelColor=09090b&color=18181b" alt="Repositories"/></a>&nbsp;
   <img src="https://komarev.com/ghpvc/?username=shuhuNB515&style=flat-square&label=Views&color=9f1239" alt="Profile Views"/>&nbsp;
-  <a href="https://github.com/shuhuNB515/Sentio-AI"><img src="https://img.shields.io/github/stars/shuhuNB515/Sentio-AI?style=flat-square&label=Sentio--AI%20%E2%98%85&labelColor=09090b&color=9f1239" alt="Sentio-AI stars"/></a>&nbsp;
+  <a href="https://github.com/shuhuNB515/Sentio-AI"><img src="https://img.shields.io/github/stars/shuhuNB515/Sentio-AI?style=flat-square&label=Sentio-AI%20%E2%98%85&labelColor=09090b&color=9f1239" alt="Sentio-AI stars"/></a>&nbsp;
   <a href="https://github.com/shuhuNB515/KubeVigil"><img src="https://img.shields.io/github/stars/shuhuNB515/KubeVigil?style=flat-square&label=KubeVigil%20%E2%98%85&labelColor=09090b&color=9f1239" alt="KubeVigil stars"/></a>
 </p>
 
@@ -30,11 +29,11 @@
 
 </div>
 
-<img src="./assets/divider.svg" alt="" width="100%" />
+<img src="./assets/divider.svg?v=3" alt="" width="100%" />
 
 ### 01 · Focus & Stack
 
-<p align="left">
+<p align="center">
   <a href="https://skillicons.dev">
     <img src="https://skillicons.dev/icons?i=go,py,c,cpp,ts,js,php,bash,linux,kubernetes,docker,nginx,vue,vite,tailwind,tauri,nodejs,express,flask,django,sqlite,postgres,git,githubactions&perline=12&theme=dark" alt="Tech Stack Icons" />
   </a>
@@ -44,14 +43,14 @@
 - **AI & Backend** — `Python` · `Flask` · `Django` · `Node.js` · `Express` · `Multimodal AI` · `Claude Code Skills` · `MCP` · `NLP / ASR` · `SQLite / PostgreSQL`
 - **Frontend & Tooling** — `Vue 3` · `TypeScript` · `Vite` · `Tailwind CSS` · `Tauri` · `Puppeteer` · `WebGL / Audio Viz` · `Docker` · `Nginx` · `GitHub Actions`
 
-<img src="./assets/divider.svg" alt="" width="100%" />
+<img src="./assets/divider.svg?v=3" alt="" width="100%" />
 
 ### 02 · Terminal & Latest Writing
 
 <table>
   <tr>
     <td width="54%" valign="middle" align="center">
-      <img src="./assets/neofetch-terminal.svg" alt="Shu Neofetch Terminal" width="100%" />
+      <img src="./assets/neofetch-terminal.svg?v=3" alt="Shu Neofetch Terminal" width="420" />
     </td>
     <td width="46%" valign="top">
 
@@ -71,7 +70,7 @@
   </tr>
 </table>
 
-<img src="./assets/divider.svg" alt="" width="100%" />
+<img src="./assets/divider.svg?v=3" alt="" width="100%" />
 
 ### 03 · Selected Works
 
@@ -79,24 +78,24 @@
   <tr>
     <td width="50%" align="center">
       <a href="https://github.com/shuhuNB515/KubeVigil">
-        <img src="./assets/card-KubeVigil.svg" alt="KubeVigil" width="100%" />
+        <img src="./assets/card-KubeVigil.svg?v=3" alt="KubeVigil" width="410" />
       </a>
     </td>
     <td width="50%" align="center">
       <a href="https://github.com/shuhuNB515/Sentio-AI">
-        <img src="./assets/card-Sentio-AI.svg" alt="Sentio-AI" width="100%" />
+        <img src="./assets/card-Sentio-AI.svg?v=3" alt="Sentio-AI" width="410" />
       </a>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <a href="https://github.com/shuhuNB515/Argus">
-        <img src="./assets/card-Argus.svg" alt="Argus" width="100%" />
+        <img src="./assets/card-Argus.svg?v=3" alt="Argus" width="410" />
       </a>
     </td>
     <td width="50%" align="center">
       <a href="https://github.com/shuhuNB515/hunter-skill">
-        <img src="./assets/card-hunter-skill.svg" alt="hunter-skill" width="100%" />
+        <img src="./assets/card-hunter-skill.svg?v=3" alt="hunter-skill" width="410" />
       </a>
     </td>
   </tr>
@@ -125,7 +124,7 @@
   </tr>
 </table>
 
-<img src="./assets/divider.svg" alt="" width="100%" />
+<img src="./assets/divider.svg?v=3" alt="" width="100%" />
 
 ### 04 · Open Source Contributions
 
@@ -135,7 +134,7 @@
   </a>
 </div>
 
-<img src="./assets/divider.svg" alt="" width="100%" />
+<img src="./assets/divider.svg?v=3" alt="" width="100%" />
 
 ### 05 · GitHub Telemetry & 3D Contributions
 
@@ -152,11 +151,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1202](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1202)**
-- `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1201](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1201)**
-- `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1200](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1200)**
-- `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1199](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1199)**
-- `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1198](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1198)**
+- `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1203](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1203)**
+- `2026.12.11` · `PR OPENED` — **[anywhere-labs/dsh-desktop#1900](https://github.com/anywhere-labs/dsh-desktop/pull/1900)**
+- `2026.12.10` · `CREATE` — **[shuhuNB515/claude-mem](https://github.com/shuhuNB515/claude-mem)** (`fix/my-work-clean-text-code-points-v2`)
+- `2026.12.09` · `CREATE` — **[shuhuNB515/dsh-desktop](https://github.com/shuhuNB515/dsh-desktop)** (`docs/i18n-records-for-docs-pairs`)
+- `2026.12.11` · `PR MERGED` — **[mvanhorn/last30days-skill#1671](https://github.com/mvanhorn/last30days-skill/pull/1671)**
 <!-- END_SECTION:activity -->
 
 </td>
