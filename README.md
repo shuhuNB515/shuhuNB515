@@ -125,7 +125,17 @@
 
 ---
 
-### 04 · GitHub Telemetry & 3D Contributions
+### 04 · Open Source Contributions
+
+<div align="center">
+  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AshuhuNB515+-user%3AshuhuNB515">
+    <img src="./assets/oss-contributions.svg" alt="Merged pull requests in other people's open source projects" width="100%" />
+  </a>
+</div>
+
+---
+
+### 05 · GitHub Telemetry & 3D Contributions
 
 <div align="center">
   <a href="https://github.com/shuhuNB515">
@@ -140,11 +150,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
-- `2026.12.09` · `CREATE` — **[shuhuNB515/claude-mem](https://github.com/shuhuNB515/claude-mem)** (`fix/protocol-payload-cap-bytes`)
-- `2026.12.09` · `CREATE` — **[shuhuNB515/dsh-desktop](https://github.com/shuhuNB515/dsh-desktop)** (`docs/i18n-records-for-docs-pairs`)
-- `2026.12.09` · `CREATE` — **[shuhuNB515/claude-mem](https://github.com/shuhuNB515/claude-mem)** (`fix/my-rules-quote-code-points`)
-- `2026.12.11` · `PR MERGED` — **[mvanhorn/last30days-skill#1671](https://github.com/mvanhorn/last30days-skill/pull/1671)**
-- `2026.12.11` · `PR MERGED` — **[mvanhorn/last30days-skill#1681](https://github.com/mvanhorn/last30days-skill/pull/1681)**
+- `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1197](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1197)**
+- `2026.12.11` · `PR OPENED` — **[anywhere-labs/dsh-desktop#1900](https://github.com/anywhere-labs/dsh-desktop/pull/1900)**
+- `2026.12.11` · `PR OPENED` — **[anywhere-labs/dsh-desktop#1899](https://github.com/anywhere-labs/dsh-desktop/pull/1899)**
+- `2026.12.11` · `PR OPENED` — **[anywhere-labs/dsh-desktop#1898](https://github.com/anywhere-labs/dsh-desktop/pull/1898)**
+- `2026.12.11` · `PR OPENED` — **[anywhere-labs/dsh-desktop#1897](https://github.com/anywhere-labs/dsh-desktop/pull/1897)**
 <!-- END_SECTION:activity -->
 
 </td>

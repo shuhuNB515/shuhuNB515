@@ -2,8 +2,8 @@ name: Generate 3D Isometric Contribution Graph
 
 on:
   schedule:
-    # Runs once a day (staggered by 30m to avoid push collisions)
-    - cron: "30 18 * * *"
+    # Every 6 hours, offset 30m from the telemetry job to avoid push collisions
+    - cron: "30 */6 * * *"
   workflow_dispatch:
   push:
     branches:

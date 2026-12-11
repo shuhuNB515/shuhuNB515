@@ -2,8 +2,8 @@ name: Refresh GitHub Real-time Activity Pulse
 
 on:
   schedule:
-    # Runs once a day automatically (low-frequency, safe for account)
-    - cron: "0 18 * * *"
+    # Every 6 hours: fresh enough, conservative enough to stay clear of abuse heuristics
+    - cron: "0 */6 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -35,5 +35,5 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "shuhuNB515-Telemetry-Bot"
-          git add README.md assets/neofetch-terminal.svg assets/contribution-pulse.svg assets/github-telemetry.svg
+          git add README.md assets/neofetch-terminal.svg assets/contribution-pulse.svg assets/github-telemetry.svg assets/oss-contributions.svg
           git diff --cached --quiet || (git commit -m "chore(telemetry): sync activity, blog RSS, terminal and contribution pulse [skip ci]" && git pull --rebase && git push)

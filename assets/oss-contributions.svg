@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 234" width="100%" height="100%">
+  <defs>
+    <linearGradient id="oss-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/><stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <linearGradient id="oss-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/><stop offset="55%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#fda4af"/>
+    </linearGradient>
+    <style>
+      .hdr { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; letter-spacing: 2px; fill: #fb7185; font-weight: 600; }
+      .sum { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; fill: #a1a1aa; }
+      .sum b { fill: #fafafa; }
+      .repo { font-family: 'Inter',-apple-system,sans-serif; font-size: 13px; fill: #e4e4e7; font-weight: 500; }
+      .star { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; fill: #fbbf24; }
+      .num { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 13px; fill: #fda4af; font-weight: 700; }
+      .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) both; }
+      @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      .live { animation: blink 1.8s ease-in-out infinite; }
+      @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="999" height="233" rx="12" fill="url(#oss-bg)" stroke="#27272a"/>
+  <circle cx="28" cy="31" r="3.2" fill="#f43f5e" class="live"/>
+  <text x="40" y="35" class="hdr">OPEN SOURCE CONTRIBUTIONS · MERGED PULL REQUESTS</text>
+  <text x="972" y="35" text-anchor="end" class="sum"><tspan class="sum">TOTAL MERGED </tspan><tspan fill="#fafafa" font-weight="700">115</tspan><tspan class="sum">  ·  PROJECTS </tspan><tspan fill="#fafafa" font-weight="700">16</tspan></text>
+  <line x1="24" y1="50" x2="976" y2="50" stroke="#18181b"/>
+  <text x="28" y="72" class="sum">PROJECT</text>
+  <text x="330" y="72" class="sum">STARS</text>
+  <text x="400" y="72" class="sum">MERGED PRs</text>
+  <text x="28" y="96" class="repo">thedotmack/claude-mem</text><text x="330" y="96" class="star">★ 122.6k</text><rect x="400" y="87" width="300" height="8" rx="4" fill="#18181b"/><rect x="400" y="87" width="300.0" height="8" rx="4" fill="url(#oss-bar)" class="grow" style="animation-delay:0.00s"/><text x="716" y="96" class="num">35</text><text x="28" y="122" class="repo">mvanhorn/last30days-skill</text><text x="330" y="122" class="star">★ 83.4k</text><rect x="400" y="113" width="300" height="8" rx="4" fill="#18181b"/><rect x="400" y="113" width="171.4" height="8" rx="4" fill="url(#oss-bar)" class="grow" style="animation-delay:0.18s"/><text x="716" y="122" class="num">20</text><text x="28" y="148" class="repo">oekit/oekit</text><text x="330" y="148" class="star">★ 1</text><rect x="400" y="139" width="300" height="8" rx="4" fill="#18181b"/><rect x="400" y="139" width="137.1" height="8" rx="4" fill="url(#oss-bar)" class="grow" style="animation-delay:0.36s"/><text x="716" y="148" class="num">16</text><text x="28" y="174" class="repo">Ebony-Vinyl/dsh-our-free-model</text><text x="330" y="174" class="star">★ 97.1k</text><rect x="400" y="165" width="300" height="8" rx="4" fill="#18181b"/><rect x="400" y="165" width="94.3" height="8" rx="4" fill="url(#oss-bar)" class="grow" style="animation-delay:0.54s"/><text x="716" y="174" class="num">11</text><text x="28" y="200" class="repo">claude-code-best/claude-code</text><text x="330" y="200" class="star">★ 23.6k</text><rect x="400" y="191" width="300" height="8" rx="4" fill="#18181b"/><rect x="400" y="191" width="85.7" height="8" rx="4" fill="url(#oss-bar)" class="grow" style="animation-delay:0.72s"/><text x="716" y="200" class="num">10</text>
+</svg>

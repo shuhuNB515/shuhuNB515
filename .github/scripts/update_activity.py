@@ -653,6 +653,98 @@ def generate_github_telemetry_svg():
         f.write(svg)
 
 
+OSS_SVG_PATH = "assets/oss-contributions.svg"
+
+
+def generate_oss_contributions_svg():
+    """Count merged PRs authored by USERNAME in repos owned by someone else."""
+    counts = {}
+    total_merged = 0
+    try:
+        for page in (1, 2, 3):
+            data = github_get(
+                f"search/issues?q=is:pr+is:merged+author:{USERNAME}+-user:{USERNAME}"
+                f"&per_page=100&page={page}"
+            )
+            items = data.get("items", [])
+            total_merged = data.get("total_count", total_merged)
+            for it in items:
+                repo = it["repository_url"].split("/repos/")[-1]
+                counts[repo] = counts.get(repo, 0) + 1
+            if len(items) < 100:
+                break
+    except Exception:
+        return
+    if not counts:
+        return
+
+    top = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)[:5]
+    repos_n = len(counts)
+    max_v = top[0][1]
+
+    stars = {}
+    for name, _ in top:
+        try:
+            stars[name] = github_get(f"repos/{name}").get("stargazers_count", 0)
+        except Exception:
+            stars[name] = 0
+
+    def fmt_stars(n):
+        return f"{n / 1000:.1f}k" if n >= 1000 else str(n)
+
+    rows = []
+    for i, (name, c) in enumerate(top):
+        y = 96 + i * 26
+        bar_w = max(14.0, round(300.0 * c / max_v, 1))
+        delay = f"{i * 0.18:.2f}s"
+        short = name if len(name) <= 38 else name[:37] + "…"
+        rows.append(
+            f'<text x="28" y="{y}" class="repo">{short}</text>'
+            f'<text x="330" y="{y}" class="star">★ {fmt_stars(stars.get(name, 0))}</text>'
+            f'<rect x="400" y="{y - 9}" width="300" height="8" rx="4" fill="#18181b"/>'
+            f'<rect x="400" y="{y - 9}" width="{bar_w}" height="8" rx="4" fill="url(#oss-bar)" '
+            f'class="grow" style="animation-delay:{delay}"/>'
+            f'<text x="716" y="{y}" class="num">{c}</text>'
+        )
+
+    height = 96 + len(top) * 26 + 8
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {height}" width="100%" height="100%">
+  <defs>
+    <linearGradient id="oss-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/><stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <linearGradient id="oss-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/><stop offset="55%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#fda4af"/>
+    </linearGradient>
+    <style>
+      .hdr {{ font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; letter-spacing: 2px; fill: #fb7185; font-weight: 600; }}
+      .sum {{ font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; fill: #a1a1aa; }}
+      .sum b {{ fill: #fafafa; }}
+      .repo {{ font-family: 'Inter',-apple-system,sans-serif; font-size: 13px; fill: #e4e4e7; font-weight: 500; }}
+      .star {{ font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; fill: #fbbf24; }}
+      .num {{ font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 13px; fill: #fda4af; font-weight: 700; }}
+      .grow {{ transform-box: fill-box; transform-origin: left center; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) both; }}
+      @keyframes grow {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
+      .live {{ animation: blink 1.8s ease-in-out infinite; }}
+      @keyframes blink {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: .25; }} }}
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="999" height="{height - 1}" rx="12" fill="url(#oss-bg)" stroke="#27272a"/>
+  <circle cx="28" cy="31" r="3.2" fill="#f43f5e" class="live"/>
+  <text x="40" y="35" class="hdr">OPEN SOURCE CONTRIBUTIONS · MERGED PULL REQUESTS</text>
+  <text x="972" y="35" text-anchor="end" class="sum"><tspan class="sum">TOTAL MERGED </tspan><tspan fill="#fafafa" font-weight="700">{total_merged}</tspan><tspan class="sum">  ·  PROJECTS </tspan><tspan fill="#fafafa" font-weight="700">{repos_n}</tspan></text>
+  <line x1="24" y1="50" x2="976" y2="50" stroke="#18181b"/>
+  <text x="28" y="72" class="sum">PROJECT</text>
+  <text x="330" y="72" class="sum">STARS</text>
+  <text x="400" y="72" class="sum">MERGED PRs</text>
+  {"".join(rows)}
+</svg>
+"""
+    os.makedirs(os.path.dirname(OSS_SVG_PATH), exist_ok=True)
+    with open(OSS_SVG_PATH, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
 def main():
     with open(README_PATH, "r", encoding="utf-8") as f:
         content = f.read()
@@ -684,6 +776,7 @@ def main():
     update_terminal_svg()
     generate_contribution_pulse_svg()
     generate_github_telemetry_svg()
+    generate_oss_contributions_svg()
 
 
 if __name__ == "__main__":
