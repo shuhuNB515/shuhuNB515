@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 176" width="1000" height="176">
+  <defs>
+    <linearGradient id="mw-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0d12"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <style>
+      .hdr { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 10.5px; letter-spacing: 2px; fill: #fb7185; font-weight: 700; }
+      .name { font-family: 'Inter',-apple-system,sans-serif; font-size: 13.5px; font-weight: 700; fill: #fafafa; }
+      .desc { font-family: 'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size: 11.5px; fill: #a1a1aa; }
+      .tag { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 10px; fill: #fda4af; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="999" height="175" rx="14" fill="url(#mw-bg)" stroke="#27272a"/>
+  <text x="24" y="28" class="hdr">MORE SHIPPED PROJECTS</text>
+  <line x1="24" y1="40" x2="976" y2="40" stroke="#18181b"/>
+
+  <!-- Row 1 -->
+  <g transform="translate(24, 54)">
+    <rect width="306" height="48" rx="8" fill="#111117" stroke="#27272a"/>
+    <text x="14" y="21" class="name">pentest-best</text><text x="292" y="21" text-anchor="end" class="tag">Python</text>
+    <text x="14" y="38" class="desc">SRC 漏洞挖掘五阶段自动化渗透 AI Skill</text>
+  </g>
+  <g transform="translate(347, 54)">
+    <rect width="306" height="48" rx="8" fill="#111117" stroke="#27272a"/>
+    <text x="14" y="21" class="name">Vocalendar</text><text x="292" y="21" text-anchor="end" class="tag">TypeScript</text>
+    <text x="14" y="38" class="desc">「言程」Voice-First 语音优先智能日历</text>
+  </g>
+  <g transform="translate(670, 54)">
+    <rect width="306" height="48" rx="8" fill="#111117" stroke="#27272a"/>
+    <text x="14" y="21" class="name">OmniSync</text><text x="292" y="21" text-anchor="end" class="tag">Vue · Node</text>
+    <text x="14" y="38" class="desc">「全域智发」Markdown AST 多平台分发工具</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g transform="translate(24, 114)">
+    <rect width="306" height="48" rx="8" fill="#111117" stroke="#27272a"/>
+    <text x="14" y="21" class="name">shu-Linux</text><text x="292" y="21" text-anchor="end" class="tag">Kernel 6.7</text>
+    <text x="14" y="38" class="desc">基于 Linux 6.7.4 构建的自制操作系统</text>
+  </g>
+  <g transform="translate(347, 114)">
+    <rect width="306" height="48" rx="8" fill="#111117" stroke="#27272a"/>
+    <text x="14" y="21" class="name">Synesthesia</text><text x="292" y="21" text-anchor="end" class="tag">Vue · 3D</text>
+    <text x="14" y="38" class="desc">「通感」实时音频频率驱动 3D 几何艺术</text>
+  </g>
+  <g transform="translate(670, 114)">
+    <rect width="306" height="48" rx="8" fill="#111117" stroke="#27272a"/>
+    <text x="14" y="21" class="name">copilot-desktop-zh</text><text x="292" y="21" text-anchor="end" class="tag">macOS · ObjC</text>
+    <text x="14" y="38" class="desc">Copilot 桌面端 dylib 注入中文化补丁</text>
+  </g>
+</svg>

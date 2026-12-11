@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 202" width="1000" height="202">
+  <defs>
+    <linearGradient id="sm-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0d12"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <linearGradient id="sm-top-1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
+      <stop offset="0%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#fda4af"/>
+    </linearGradient>
+    <linearGradient id="sm-top-2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
+      <stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#d8b4fe"/>
+    </linearGradient>
+    <linearGradient id="sm-top-3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#67e8f9"/>
+    </linearGradient>
+    <style>
+      .hdr { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; letter-spacing: 2px; font-weight: 700; }
+      .pill-bg { fill: #121218; stroke: #27272a; stroke-width: 1; }
+      .pill-txt { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; fill: #e4e4e7; }
+      .dot { animation: dp 2.6s ease-in-out infinite; }
+      @keyframes dp { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+    </style>
+  </defs>
+
+  <!-- Card 1: Security & Kernel -->
+  <g transform="translate(0, 0)">
+    <rect x="0.5" y="0.5" width="322" height="201" rx="14" fill="url(#sm-bg)" stroke="#f43f5e" stroke-opacity="0.38"/>
+    <rect x="14" y="1" width="294" height="3" rx="1.5" fill="url(#sm-top-1)"/>
+    <circle cx="24" cy="30" r="3.5" fill="#f43f5e" class="dot"/>
+    <text x="36" y="34" class="hdr" fill="#fda4af">SECURITY &amp; KERNEL</text>
+    <line x1="18" y1="48" x2="304" y2="48" stroke="#18181b"/>
+
+    <rect x="18" y="64" width="64" height="26" rx="6" class="pill-bg"/><text x="50" y="81" text-anchor="middle" class="pill-txt">eBPF</text>
+    <rect x="90" y="64" width="106" height="26" rx="6" class="pill-bg"/><text x="143" y="81" text-anchor="middle" class="pill-txt">Kubernetes</text>
+    <rect x="204" y="64" width="100" height="26" rx="6" class="pill-bg"/><text x="254" y="81" text-anchor="middle" class="pill-txt">Linux 6.x</text>
+
+    <rect x="18" y="100" width="52" height="26" rx="6" class="pill-bg"/><text x="44" y="117" text-anchor="middle" class="pill-txt">Go</text>
+    <rect x="78" y="100" width="76" height="26" rx="6" class="pill-bg"/><text x="116" y="117" text-anchor="middle" class="pill-txt">C / C++</text>
+    <rect x="162" y="100" width="142" height="26" rx="6" class="pill-bg"/><text x="233" y="117" text-anchor="middle" class="pill-txt">SRC / Pentest</text>
+
+    <rect x="18" y="136" width="134" height="26" rx="6" class="pill-bg"/><text x="85" y="153" text-anchor="middle" class="pill-txt">CTF · Pwn/Crypto</text>
+    <rect x="160" y="136" width="144" height="26" rx="6" class="pill-bg"/><text x="232" y="153" text-anchor="middle" class="pill-txt">macOS Reverse</text>
+  </g>
+
+  <!-- Card 2: AI & Agents -->
+  <g transform="translate(339, 0)">
+    <rect x="0.5" y="0.5" width="322" height="201" rx="14" fill="url(#sm-bg)" stroke="#a855f7" stroke-opacity="0.38"/>
+    <rect x="14" y="1" width="294" height="3" rx="1.5" fill="url(#sm-top-2)"/>
+    <circle cx="24" cy="30" r="3.5" fill="#a855f7" class="dot" style="animation-delay:0.4s"/>
+    <text x="36" y="34" class="hdr" fill="#d8b4fe">AI &amp; AGENT SYSTEMS</text>
+    <line x1="18" y1="48" x2="304" y2="48" stroke="#18181b"/>
+
+    <rect x="18" y="64" width="124" height="26" rx="6" class="pill-bg"/><text x="80" y="81" text-anchor="middle" class="pill-txt">Multimodal AI</text>
+    <rect x="150" y="64" width="154" height="26" rx="6" class="pill-bg"/><text x="227" y="81" text-anchor="middle" class="pill-txt">Claude Code Skills</text>
+
+    <rect x="18" y="100" width="60" height="26" rx="6" class="pill-bg"/><text x="48" y="117" text-anchor="middle" class="pill-txt">MCP</text>
+    <rect x="86" y="100" width="76" height="26" rx="6" class="pill-bg"/><text x="124" y="117" text-anchor="middle" class="pill-txt">Python</text>
+    <rect x="170" y="100" width="134" height="26" rx="6" class="pill-bg"/><text x="237" y="117" text-anchor="middle" class="pill-txt">NLP · ASR / TTS</text>
+
+    <rect x="18" y="136" width="84" height="26" rx="6" class="pill-bg"/><text x="60" y="153" text-anchor="middle" class="pill-txt">Flask</text>
+    <rect x="110" y="136" width="82" height="26" rx="6" class="pill-bg"/><text x="151" y="153" text-anchor="middle" class="pill-txt">Django</text>
+    <rect x="200" y="136" width="104" height="26" rx="6" class="pill-bg"/><text x="252" y="153" text-anchor="middle" class="pill-txt">PostgreSQL</text>
+  </g>
+
+  <!-- Card 3: Full-Stack & Tooling -->
+  <g transform="translate(678, 0)">
+    <rect x="0.5" y="0.5" width="322" height="201" rx="14" fill="url(#sm-bg)" stroke="#06b6d4" stroke-opacity="0.38"/>
+    <rect x="14" y="1" width="294" height="3" rx="1.5" fill="url(#sm-top-3)"/>
+    <circle cx="24" cy="30" r="3.5" fill="#06b6d4" class="dot" style="animation-delay:0.8s"/>
+    <text x="36" y="34" class="hdr" fill="#67e8f9">FULL-STACK &amp; TOOLING</text>
+    <line x1="18" y1="48" x2="304" y2="48" stroke="#18181b"/>
+
+    <rect x="18" y="64" width="70" height="26" rx="6" class="pill-bg"/><text x="53" y="81" text-anchor="middle" class="pill-txt">Vue 3</text>
+    <rect x="96" y="64" width="104" height="26" rx="6" class="pill-bg"/><text x="148" y="81" text-anchor="middle" class="pill-txt">TypeScript</text>
+    <rect x="208" y="64" width="96" height="26" rx="6" class="pill-bg"/><text x="256" y="81" text-anchor="middle" class="pill-txt">Node.js</text>
+
+    <rect x="18" y="100" width="76" height="26" rx="6" class="pill-bg"/><text x="56" y="117" text-anchor="middle" class="pill-txt">Tauri</text>
+    <rect x="102" y="100" width="100" height="26" rx="6" class="pill-bg"/><text x="152" y="117" text-anchor="middle" class="pill-txt">Tailwind</text>
+    <rect x="210" y="100" width="94" height="26" rx="6" class="pill-bg"/><text x="257" y="117" text-anchor="middle" class="pill-txt">Express</text>
+
+    <rect x="18" y="136" width="84" height="26" rx="6" class="pill-bg"/><text x="60" y="153" text-anchor="middle" class="pill-txt">Docker</text>
+    <rect x="110" y="136" width="96" height="26" rx="6" class="pill-bg"/><text x="158" y="153" text-anchor="middle" class="pill-txt">Puppeteer</text>
+    <rect x="214" y="136" width="90" height="26" rx="6" class="pill-bg"/><text x="259" y="153" text-anchor="middle" class="pill-txt">Actions</text>
+  </g>
+</svg>

@@ -887,10 +887,186 @@ def generate_project_cards():
             f.write(svg)
 
 
+def generate_terminal_writing_svg(blog_items):
+    """Unified 1000x286 dark-neon dual card: Neofetch Terminal (left) + Latest Writing (right)."""
+    import html as _h
+    try:
+        user = github_get(f"users/{USERNAME}")
+        repos = github_get(f"users/{USERNAME}/repos?per_page=100")
+        repo_count = user.get("public_repos", len(repos))
+        star_count = sum(r.get("stargazers_count", 0) for r in repos)
+    except Exception:
+        repo_count, star_count = 77, 198
+
+    post_rows = []
+    for i, (dt, title) in enumerate(blog_items[:5]):
+        y = 82 + i * 38
+        short_t = title if len(title) <= 22 else title[:21] + "…"
+        post_rows.append(
+            f'<rect x="536" y="{y - 13}" width="78" height="20" rx="4" fill="#18181b" stroke="#27272a"/>'
+            f'<text x="575" y="{y}" text-anchor="middle" class="pdate">{_h.escape(dt)}</text>'
+            f'<text x="626" y="{y}" class="ptitle">{_h.escape(short_t)}</text>'
+        )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 286" width="1000" height="286">
+  <defs>
+    <linearGradient id="tw-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d0d12"/><stop offset="100%" stop-color="#050508"/></linearGradient>
+    <linearGradient id="tw-bar" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#14141a"/><stop offset="100%" stop-color="#0e0e14"/></linearGradient>
+    <style>
+      .wt {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10px; fill:#71717a; }}
+      .pu {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11px; fill:#fb7185; font-weight:600; }}
+      .pc {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11px; fill:#e4e4e7; }}
+      .as {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10.5px; fill:#f43f5e; font-weight:600; }}
+      .ad {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10.5px; fill:#9f1239; }}
+      .k {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10.5px; fill:#fda4af; font-weight:600; }}
+      .v {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10.5px; fill:#d4d4d8; }}
+      .va {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10.5px; fill:#67e8f9; }}
+      .hdr {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11px; letter-spacing:2px; fill:#fb7185; font-weight:700; }}
+      .sub {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10px; fill:#71717a; }}
+      .pdate {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10px; fill:#fda4af; }}
+      .ptitle {{ font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size:13px; fill:#e4e4e7; font-weight:500; }}
+      .blink {{ animation: tb 1s step-end infinite; }}
+      @keyframes tb {{ 0%,50% {{ opacity:1; }} 51%,100% {{ opacity:0; }} }}
+      .dot {{ animation: dp 2.2s ease-in-out infinite; }}
+      @keyframes dp {{ 0%,100% {{ opacity:1; }} 50% {{ opacity:.25; }} }}
+    </style>
+  </defs>
+
+  <!-- Left: Neofetch Terminal -->
+  <rect x="0.5" y="0.5" width="490" height="285" rx="14" fill="url(#tw-bg)" stroke="#27272a"/>
+  <path d="M 1 14 Q 1 1 14 1 L 476 1 Q 489 1 489 14 L 489 32 L 1 32 Z" fill="url(#tw-bar)"/>
+  <line x1="1" y1="32" x2="489" y2="32" stroke="#18181b"/>
+  <circle cx="18" cy="16.5" r="4.5" fill="#f43f5e" fill-opacity="0.9"/>
+  <circle cx="33" cy="16.5" r="4.5" fill="#f59e0b" fill-opacity="0.9"/>
+  <circle cx="48" cy="16.5" r="4.5" fill="#10b981" fill-opacity="0.9"/>
+  <text x="245" y="20" text-anchor="middle" class="wt">shu@scorpius:~ — zsh</text>
+
+  <g transform="translate(18, 54)">
+    <text x="0" y="0" class="pu">shu@scorpius</text>
+    <text x="84" y="0" class="pc">:~$ neofetch --minimal</text>
+  </g>
+  <g transform="translate(20, 80)">
+    <text x="0" y="14" class="ad">   .  *   .</text>
+    <text x="0" y="30" class="as"> *  α SCO</text>
+    <text x="0" y="46" class="as">   \\ ●   .</text>
+    <text x="0" y="62" class="as">    \\</text>
+    <text x="0" y="78" class="as">     \\  *</text>
+    <text x="0" y="94" class="as">      \\__/</text>
+    <text x="0" y="110" class="ad"> SCORPIUS ♏</text>
+  </g>
+  <g transform="translate(132, 78)">
+    <text x="0" y="14" class="pu">shu@github.com</text>
+    <line x1="0" y1="22" x2="210" y2="22" stroke="#27272a"/>
+    <text x="0" y="40" class="k">Role</text><text x="68" y="40" class="v">Security Researcher &amp; AI Builder</text>
+    <text x="0" y="60" class="k">Kernel</text><text x="68" y="60" class="v">eBPF · K8s Runtime · Linux 6.x</text>
+    <text x="0" y="80" class="k">AI Stack</text><text x="68" y="80" class="v">Multimodal · Agents · SRC Skills</text>
+    <text x="0" y="100" class="k">Repos</text><text x="68" y="100" class="va">{repo_count} Public Repositories</text>
+    <text x="0" y="120" class="k">Stars</text><text x="68" y="120" class="va">{star_count} Stars Across Repos</text>
+    <text x="0" y="140" class="k">Links</text><text x="68" y="140" class="v">shu560.cn · zpoint.studio</text>
+    <g transform="translate(0, 156)">
+      <rect x="0" y="0" width="16" height="6" rx="2" fill="#f43f5e"/>
+      <rect x="20" y="0" width="16" height="6" rx="2" fill="#fb7185"/>
+      <rect x="40" y="0" width="16" height="6" rx="2" fill="#fda4af"/>
+      <rect x="60" y="0" width="16" height="6" rx="2" fill="#a855f7"/>
+      <rect x="80" y="0" width="16" height="6" rx="2" fill="#06b6d4"/>
+      <rect x="100" y="0" width="16" height="6" rx="2" fill="#fafafa"/>
+    </g>
+  </g>
+  <g transform="translate(18, 266)">
+    <text x="0" y="0" class="pu">shu@scorpius</text>
+    <text x="84" y="0" class="pc">:~$ </text>
+    <rect x="112" y="-10" width="6.5" height="12" rx="1" fill="#fb7185" class="blink"/>
+  </g>
+
+  <!-- Right: Latest Writing (RSS) -->
+  <rect x="509.5" y="0.5" width="490" height="285" rx="14" fill="url(#tw-bg)" stroke="#27272a"/>
+  <circle cx="536" cy="30" r="3.2" fill="#f43f5e" class="dot"/>
+  <text x="548" y="34" class="hdr">LATEST WRITING · SHU560.CN</text>
+  <line x1="530" y1="48" x2="978" y2="48" stroke="#18181b"/>
+  {"".join(post_rows)}
+  <text x="536" y="266" class="sub">AUTO-SYNCED EVERY 6H VIA RSS · CLICK CARD TO READ ↗</text>
+</svg>
+"""
+    with open("assets/terminal-writing.svg", "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
+def generate_activity_now_svg(events_data):
+    """Unified 1000x226 dark-neon dual card: Recent Activity (left) + Now & Philosophy (right)."""
+    import html as _h
+    badge_colors = {
+        "PUSH": ("#06b6d4", "#083344"),
+        "CREATE": ("#a855f7", "#2e1065"),
+        "STAR": ("#f59e0b", "#451a03"),
+        "PR": ("#f43f5e", "#4c0519"),
+        "ISSUE": ("#10b981", "#022c22"),
+    }
+    act_rows = []
+    for i, (dt, kind, repo_label) in enumerate(events_data[:5]):
+        y = 78 + i * 28
+        fg, bg = badge_colors.get(kind, ("#fb7185", "#4c0519"))
+        short_r = repo_label if len(repo_label) <= 34 else repo_label[:33] + "…"
+        act_rows.append(
+            f'<text x="24" y="{y}" class="dt">{_h.escape(dt)}</text>'
+            f'<rect x="94" y="{y - 12}" width="54" height="17" rx="4" fill="{bg}" stroke="{fg}" stroke-opacity="0.5"/>'
+            f'<text x="121" y="{y}" text-anchor="middle" class="bdg" fill="{fg}">{_h.escape(kind)}</text>'
+            f'<text x="160" y="{y}" class="rp">{_h.escape(short_r)}</text>'
+        )
+
+    now_items = [
+        ("01", "深耕 eBPF 内核态可观测性与云原生运行时防御"),
+        ("02", "探索 AI Agent × 自动化安全研究工作流"),
+        ("03", "打造低延迟、极简审美的 多模态交互产品"),
+        ("04", "从内核到底层协议，再到上层智能，保持好奇心"),
+    ]
+    now_rows = []
+    for i, (num, txt) in enumerate(now_items):
+        y = 82 + i * 33
+        now_rows.append(
+            f'<rect x="536" y="{y - 13}" width="28" height="19" rx="4" fill="#18181b" stroke="#f43f5e" stroke-opacity="0.45"/>'
+            f'<text x="550" y="{y}" text-anchor="middle" class="num">{num}</text>'
+            f'<text x="576" y="{y}" class="nt">{_h.escape(txt)}</text>'
+        )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" width="1000" height="226">
+  <defs>
+    <linearGradient id="an-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d0d12"/><stop offset="100%" stop-color="#050508"/></linearGradient>
+    <style>
+      .hdr {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11px; letter-spacing:2px; fill:#fb7185; font-weight:700; }}
+      .dt {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10.5px; fill:#71717a; }}
+      .bdg {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:9.5px; font-weight:700; }}
+      .rp {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11.5px; fill:#e4e4e7; }}
+      .num {{ font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10.5px; fill:#fda4af; font-weight:700; }}
+      .nt {{ font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif; font-size:12.5px; fill:#d4d4d8; }}
+      .dot {{ animation: dp 2.2s ease-in-out infinite; }}
+      @keyframes dp {{ 0%,100% {{ opacity:1; }} 50% {{ opacity:.25; }} }}
+    </style>
+  </defs>
+
+  <!-- Left: Recent Activity -->
+  <rect x="0.5" y="0.5" width="490" height="225" rx="14" fill="url(#an-bg)" stroke="#27272a"/>
+  <circle cx="24" cy="30" r="3.2" fill="#06b6d4" class="dot"/>
+  <text x="36" y="34" class="hdr">RECENT ACTIVITY</text>
+  <line x1="20" y1="48" x2="470" y2="48" stroke="#18181b"/>
+  {"".join(act_rows)}
+
+  <!-- Right: Now & Philosophy -->
+  <rect x="509.5" y="0.5" width="490" height="225" rx="14" fill="url(#an-bg)" stroke="#27272a"/>
+  <circle cx="536" cy="30" r="3.2" fill="#a855f7" class="dot" style="animation-delay:0.6s"/>
+  <text x="548" y="34" class="hdr">NOW &amp; PHILOSOPHY</text>
+  <line x1="528" y1="48" x2="978" y2="48" stroke="#18181b"/>
+  {"".join(now_rows)}
+</svg>
+"""
+    with open("assets/activity-now.svg", "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
 def main():
     with open(README_PATH, "r", encoding="utf-8") as f:
         content = f.read()
 
+    events_data = []
     try:
         events = github_get(f"users/{USERNAME}/events/public?per_page=30")
         act_lines = []
@@ -902,15 +1078,37 @@ def main():
                 seen.add(line)
                 seen.add(key)
                 act_lines.append(line)
+                etype = ev.get("type", "")
+                repo = ev.get("repo", {}).get("name", "")
+                dt = ev.get("created_at", "")[5:10].replace("-", ".")
+                kind_map = {
+                    "PushEvent": "PUSH",
+                    "CreateEvent": "CREATE",
+                    "WatchEvent": "STAR",
+                    "PullRequestEvent": "PR",
+                    "IssuesEvent": "ISSUE",
+                }
+                kind = kind_map.get(etype, "EVENT")
+                payload = ev.get("payload", {})
+                if etype == "PullRequestEvent" and payload.get("number"):
+                    repo = f"{repo}#{payload['number']}"
+                elif etype == "IssuesEvent" and payload.get("issue", {}).get("number"):
+                    repo = f"{repo}#{payload['issue']['number']}"
+                events_data.append((dt, kind, repo))
             if len(act_lines) >= MAX_ACTIVITY:
                 break
         content = replace_section(content, "activity", act_lines)
     except Exception:
         pass
 
+    blog_items = []
     try:
         blog_lines = fetch_blog_posts()
         content = replace_section(content, "blog", blog_lines)
+        for bl in blog_lines:
+            m = re.search(r"`([^`]+)`.*?\[([^\]]+)\]", bl)
+            if m:
+                blog_items.append((m.group(1), m.group(2)))
     except Exception:
         pass
 
@@ -922,6 +1120,8 @@ def main():
     generate_github_telemetry_svg()
     generate_hero_stats_svg(generate_oss_contributions_svg())
     generate_project_cards()
+    generate_terminal_writing_svg(blog_items)
+    generate_activity_now_svg(events_data)
 
 if __name__ == "__main__":
     main()

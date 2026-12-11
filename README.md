@@ -33,96 +33,38 @@
 
 ### 01 · Focus & Stack
 
-<p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=go,py,c,cpp,ts,js,php,bash,linux,kubernetes,docker,nginx,vue,vite,tailwind,tauri,nodejs,express,flask,django,sqlite,postgres,git,githubactions&perline=12&theme=dark" alt="Tech Stack Icons" />
-  </a>
-</p>
-
-- **Security & Systems** — `eBPF` · `C / C++` · `Go` · `Kubernetes` · `Linux Kernel` · `SRC / Pentest` · `CTF (Pwn / Crypto / Misc)` · `macOS Reverse / Dylib`
-- **AI & Backend** — `Python` · `Flask` · `Django` · `Node.js` · `Express` · `Multimodal AI` · `Claude Code Skills` · `MCP` · `NLP / ASR` · `SQLite / PostgreSQL`
-- **Frontend & Tooling** — `Vue 3` · `TypeScript` · `Vite` · `Tailwind CSS` · `Tauri` · `Puppeteer` · `WebGL / Audio Viz` · `Docker` · `Nginx` · `GitHub Actions`
+<div align="center">
+  <img src="./assets/stack-matrix.svg" alt="Security, AI and Full-Stack Matrix" width="100%" />
+</div>
 
 <img src="./assets/divider.svg?v=4" alt="" width="100%" />
 
 ### 02 · Terminal & Latest Writing
 
-<table>
-  <tr>
-    <td width="54%" valign="middle" align="center">
-      <img src="./assets/neofetch-terminal.svg?v=4" alt="Shu Neofetch Terminal" width="420" />
-    </td>
-    <td width="46%" valign="top">
-
-**Latest Writing · [shu560.cn ↗](https://shu560.cn)**
-
-<!-- START_SECTION:blog -->
-- `2026.08.10` — **[Django 学习笔记](https://shu560.cn/posts/django-study-notes/)**
-- `2026.08.10` — **[Flask 学习笔记](https://shu560.cn/posts/flask-study-notes/)**
-- `2026.08.08` — **[密码学：RSA到底是什么东西？](https://shu560.cn/posts/ctf-crypto/)**
-- `2026.08.08` — **[从零开始的CTF之路：一只小鲤鱼的自我修养](https://shu560.cn/posts/ctf-intro/)**
-- `2026.08.08` — **[Misc杂项题目学习笔记](https://shu560.cn/posts/ctf-misc/)**
-<!-- END_SECTION:blog -->
-
-<sub>Auto-synced daily via RSS · <a href="https://github.com/shuhuNB515/shu-CTF-blog">CTF Blog Archive ↗</a></sub>
-
-</td>
-  </tr>
-</table>
+<div align="center">
+  <a href="https://shu560.cn">
+    <img src="./assets/terminal-writing.svg" alt="Shu Terminal and Latest Writing from shu560.cn" width="100%" />
+  </a>
+</div>
 
 <img src="./assets/divider.svg?v=4" alt="" width="100%" />
 
 ### 03 · Selected Works
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://github.com/shuhuNB515/KubeVigil">
-        <img src="./assets/card-KubeVigil.svg?v=4" alt="KubeVigil" width="410" />
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://github.com/shuhuNB515/Sentio-AI">
-        <img src="./assets/card-Sentio-AI.svg?v=4" alt="Sentio-AI" width="410" />
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://github.com/shuhuNB515/Argus">
-        <img src="./assets/card-Argus.svg?v=4" alt="Argus" width="410" />
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://github.com/shuhuNB515/hunter-skill">
-        <img src="./assets/card-hunter-skill.svg?v=4" alt="hunter-skill" width="410" />
-      </a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/shuhuNB515/KubeVigil"><img src="./assets/card-KubeVigil.svg?v=4" alt="KubeVigil" width="49%" /></a>
+  <a href="https://github.com/shuhuNB515/Sentio-AI"><img src="./assets/card-Sentio-AI.svg?v=4" alt="Sentio-AI" width="49%" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/shuhuNB515/Argus"><img src="./assets/card-Argus.svg?v=4" alt="Argus" width="49%" /></a>
+  <a href="https://github.com/shuhuNB515/hunter-skill"><img src="./assets/card-hunter-skill.svg?v=4" alt="hunter-skill" width="49%" /></a>
+</p>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-
-**More Security & Systems**
-
-- **[pentest-best](https://github.com/shuhuNB515/pentest-best)** — SRC 漏洞挖掘与自动化渗透测试 AI Skill（五阶段工作流 + 16 大漏洞板块 + PoC 知识库）。
-- **[shu-Linux](https://github.com/shuhuNB515/shu-Linux)** — 基于 Linux Kernel 6.7.4 构建的自制操作系统，内置基础 C/C++ 开发环境。
-- **[githubcopilot-desktop-zh-mac](https://github.com/shuhuNB515/githubcopilot-desktop-zh-mac)** — macOS Apple Silicon 端 GitHub Copilot 桌面端中文化补丁（dylib 注入 + Tauri）。
-
-</td>
-    <td width="50%" valign="top">
-
-**More AI & Creative Products**
-
-- **[Vocalendar](https://github.com/shuhuNB515/Vocalendar)** — 「言程」Voice-First 语音优先智能日历（TypeScript），结合 NLP 与 ASR 重构对话式日程管理。
-- **[OmniSync](https://github.com/shuhuNB515/OmniSync)** — 「全域智发」插件化多平台内容分发工具，Markdown AST 统一解析，一键同步多端发布。
-- **[Synesthesia](https://github.com/shuhuNB515/Synesthesia)** — 「通感」音频驱动 3D 几何艺术品生成器，将听觉频率实时转化为极简画廊级视觉。
-
-</td>
-  </tr>
-</table>
+<div align="center">
+  <a href="https://github.com/shuhuNB515?tab=repositories">
+    <img src="./assets/more-works.svg" alt="More Shipped Projects" width="100%" />
+  </a>
+</div>
 
 <img src="./assets/divider.svg?v=4" alt="" width="100%" />
 
@@ -136,7 +78,7 @@
 
 <img src="./assets/divider.svg?v=4" alt="" width="100%" />
 
-### 05 · GitHub Telemetry & 3D Contributions
+### 05 · Live Telemetry & Contribution Pulse
 
 <div align="center">
   <a href="https://github.com/shuhuNB515">
@@ -144,40 +86,10 @@
   </a>
 </div>
 
-<table>
-  <tr>
-    <td width="55%" valign="top">
-
-**Recent Activity**
-
-<!-- START_SECTION:activity -->
-- `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1203](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1203)**
-- `2026.12.11` · `PR OPENED` — **[anywhere-labs/dsh-desktop#1900](https://github.com/anywhere-labs/dsh-desktop/pull/1900)**
-- `2026.12.10` · `CREATE` — **[shuhuNB515/claude-mem](https://github.com/shuhuNB515/claude-mem)** (`fix/my-work-clean-text-code-points-v2`)
-- `2026.12.09` · `CREATE` — **[shuhuNB515/dsh-desktop](https://github.com/shuhuNB515/dsh-desktop)** (`docs/i18n-records-for-docs-pairs`)
-- `2026.12.11` · `PR MERGED` — **[mvanhorn/last30days-skill#1671](https://github.com/mvanhorn/last30days-skill/pull/1671)**
-<!-- END_SECTION:activity -->
-
-</td>
-    <td width="45%" valign="top">
-
-**Now & Philosophy**
-
-- `01` — 深耕 **eBPF 内核态可观测性与云原生运行时防御**。
-- `02` — 探索 **AI Agent × 自动化安全研究工作流**。
-- `03` — 打造低延迟、极简审美的 **多模态交互产品**。
-- `04` — 保持好奇心，从内核到底层协议，再到上层智能。
-
-</td>
-  </tr>
-</table>
-
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-view.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-gitblock.svg" />
-    <img src="./profile-3d-contrib/profile-night-view.svg" alt="3D Isometric Contribution Graph" width="100%" />
-  </picture>
+  <a href="https://github.com/shuhuNB515">
+    <img src="./assets/activity-now.svg" alt="Recent Activity and Now" width="100%" />
+  </a>
 </div>
 
 <div align="center">

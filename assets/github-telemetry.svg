@@ -103,19 +103,19 @@
 
   <g transform="translate(26, 78)">
     <text x="0" y="0" class="m-label">Stars · Original Repos</text>
-    <text x="278" y="0" text-anchor="end" class="m-val">79</text>
+    <text x="278" y="0" text-anchor="end" class="m-val">85</text>
 
     <text x="0" y="28" class="m-label">Yearly Contributions</text>
-    <text x="278" y="28" text-anchor="end" class="m-val">1422</text>
+    <text x="278" y="28" text-anchor="end" class="m-val">1425</text>
 
     <text x="0" y="56" class="m-label">Total Commits (1Y)</text>
-    <text x="278" y="56" text-anchor="end" class="m-val">392</text>
+    <text x="278" y="56" text-anchor="end" class="m-val">393</text>
 
     <text x="0" y="84" class="m-label">Pull Requests</text>
-    <text x="278" y="84" text-anchor="end" class="m-val">664</text>
+    <text x="278" y="84" text-anchor="end" class="m-val">667</text>
 
     <text x="0" y="112" class="m-label">Issues · Original Repos</text>
-    <text x="278" y="112" text-anchor="end" class="m-val">300 · 25</text>
+    <text x="278" y="112" text-anchor="end" class="m-val">300 · 31</text>
   </g>
 
   <!-- Animated Activity Ring -->
@@ -136,10 +136,10 @@
 
   <!-- Animated Shimmer Language Bar -->
   <g clip-path="url(#lang-bar-clip)">
-    <rect x="536.00" y="76" width="164.76" height="10" fill="#e34c26"/><rect x="700.76" y="76" width="110.54" height="10" fill="#00ADD8"/><rect x="811.30" y="76" width="95.41" height="10" fill="#3178c6"/><rect x="906.71" y="76" width="23.43" height="10" fill="#ff5a03"/><rect x="930.14" y="76" width="20.16" height="10" fill="#41b883"/><rect x="950.30" y="76" width="13.69" height="10" fill="#3572A5"/>
+    <rect x="536.00" y="76" width="155.20" height="10" fill="#e34c26"/><rect x="691.20" y="76" width="111.05" height="10" fill="#3178c6"/><rect x="802.25" y="76" width="98.36" height="10" fill="#00ADD8"/><rect x="900.61" y="76" width="24.07" height="10" fill="#41b883"/><rect x="924.68" y="76" width="20.85" height="10" fill="#ff5a03"/><rect x="945.53" y="76" width="18.47" height="10" fill="#3572A5"/>
     <rect x="536" y="76" width="90" height="10" fill="url(#bar-sheen)" class="bar-glint"/>
   </g>
 
   <!-- Per-Language Rows -->
-  <circle cx="541" cy="112" r="4" fill="#e34c26" class="dot-pulse" style="animation-delay:0.00s"/><text x="552" y="116" class="lang-name">HTML</text><text x="726" y="116" text-anchor="end" class="lang-pct">38.5%</text><rect x="552" y="123" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="552" y="123" width="69.3" height="3" rx="1.5" fill="#e34c26" fill-opacity="0.85"/><circle cx="763" cy="112" r="4" fill="#00ADD8" class="dot-pulse" style="animation-delay:0.25s"/><text x="774" y="116" class="lang-name">Go</text><text x="948" y="116" text-anchor="end" class="lang-pct">25.8%</text><rect x="774" y="123" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="774" y="123" width="46.5" height="3" rx="1.5" fill="#00ADD8" fill-opacity="0.85"/><circle cx="541" cy="148" r="4" fill="#3178c6" class="dot-pulse" style="animation-delay:0.50s"/><text x="552" y="152" class="lang-name">TypeScript</text><text x="726" y="152" text-anchor="end" class="lang-pct">22.3%</text><rect x="552" y="159" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="552" y="159" width="40.1" height="3" rx="1.5" fill="#3178c6" fill-opacity="0.85"/><circle cx="763" cy="148" r="4" fill="#ff5a03" class="dot-pulse" style="animation-delay:0.75s"/><text x="774" y="152" class="lang-name">Astro</text><text x="948" y="152" text-anchor="end" class="lang-pct">5.5%</text><rect x="774" y="159" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="774" y="159" width="9.9" height="3" rx="1.5" fill="#ff5a03" fill-opacity="0.85"/><circle cx="541" cy="184" r="4" fill="#41b883" class="dot-pulse" style="animation-delay:1.00s"/><text x="552" y="188" class="lang-name">Vue</text><text x="726" y="188" text-anchor="end" class="lang-pct">4.7%</text><rect x="552" y="195" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="552" y="195" width="8.5" height="3" rx="1.5" fill="#41b883" fill-opacity="0.85"/><circle cx="763" cy="184" r="4" fill="#3572A5" class="dot-pulse" style="animation-delay:1.25s"/><text x="774" y="188" class="lang-name">Python</text><text x="948" y="188" text-anchor="end" class="lang-pct">3.2%</text><rect x="774" y="195" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="774" y="195" width="8.0" height="3" rx="1.5" fill="#3572A5" fill-opacity="0.85"/>
+  <circle cx="541" cy="112" r="4" fill="#e34c26" class="dot-pulse" style="animation-delay:0.00s"/><text x="552" y="116" class="lang-name">HTML</text><text x="726" y="116" text-anchor="end" class="lang-pct">36.3%</text><rect x="552" y="123" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="552" y="123" width="65.3" height="3" rx="1.5" fill="#e34c26" fill-opacity="0.85"/><circle cx="763" cy="112" r="4" fill="#3178c6" class="dot-pulse" style="animation-delay:0.25s"/><text x="774" y="116" class="lang-name">TypeScript</text><text x="948" y="116" text-anchor="end" class="lang-pct">25.9%</text><rect x="774" y="123" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="774" y="123" width="46.7" height="3" rx="1.5" fill="#3178c6" fill-opacity="0.85"/><circle cx="541" cy="148" r="4" fill="#00ADD8" class="dot-pulse" style="animation-delay:0.50s"/><text x="552" y="152" class="lang-name">Go</text><text x="726" y="152" text-anchor="end" class="lang-pct">23.0%</text><rect x="552" y="159" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="552" y="159" width="41.4" height="3" rx="1.5" fill="#00ADD8" fill-opacity="0.85"/><circle cx="763" cy="148" r="4" fill="#41b883" class="dot-pulse" style="animation-delay:0.75s"/><text x="774" y="152" class="lang-name">Vue</text><text x="948" y="152" text-anchor="end" class="lang-pct">5.6%</text><rect x="774" y="159" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="774" y="159" width="10.1" height="3" rx="1.5" fill="#41b883" fill-opacity="0.85"/><circle cx="541" cy="184" r="4" fill="#ff5a03" class="dot-pulse" style="animation-delay:1.00s"/><text x="552" y="188" class="lang-name">Astro</text><text x="726" y="188" text-anchor="end" class="lang-pct">4.9%</text><rect x="552" y="195" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="552" y="195" width="8.8" height="3" rx="1.5" fill="#ff5a03" fill-opacity="0.85"/><circle cx="763" cy="184" r="4" fill="#3572A5" class="dot-pulse" style="animation-delay:1.25s"/><text x="774" y="188" class="lang-name">Python</text><text x="948" y="188" text-anchor="end" class="lang-pct">4.3%</text><rect x="774" y="195" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="774" y="195" width="8.0" height="3" rx="1.5" fill="#3572A5" fill-opacity="0.85"/>
 </svg>
