@@ -743,6 +743,70 @@ def generate_oss_contributions_svg():
     os.makedirs(os.path.dirname(OSS_SVG_PATH), exist_ok=True)
     with open(OSS_SVG_PATH, "w", encoding="utf-8") as f:
         f.write(svg)
+    return total_merged, repos_n
+
+
+HERO_SVG_PATH = "assets/hero-stats.svg"
+
+
+def generate_hero_stats_svg(oss):
+    if not oss:
+        return
+    total_merged, repos_n = oss
+    try:
+        user = github_get(f"users/{USERNAME}")
+        repos = github_get(f"users/{USERNAME}/repos?per_page=100")
+        stars = sum(r.get("stargazers_count", 0) for r in repos)
+        public_repos = user.get("public_repos", len(repos))
+    except Exception:
+        return
+
+    cards = [
+        (total_merged, "MERGED PRs", "in other people's projects", "#f43f5e", "#fda4af"),
+        (repos_n, "OSS PROJECTS", "contributed to", "#a855f7", "#d8b4fe"),
+        (public_repos, "REPOSITORIES", "built &amp; shipped", "#06b6d4", "#67e8f9"),
+        (stars, "STARS", "earned so far", "#f59e0b", "#fcd34d"),
+    ]
+    parts = []
+    for i, (val, label, sub, c1, c2) in enumerate(cards):
+        x = 8 + i * 248
+        delay = f"{i * 0.35:.2f}s"
+        parts.append(f"""
+  <g transform="translate({x},8)">
+    <rect width="236" height="132" rx="14" fill="url(#card-bg)" stroke="{c1}" stroke-opacity="0.45" class="pulse" style="animation-delay:{delay}"/>
+    <rect x="1" y="1" width="234" height="130" rx="13" fill="none" stroke="url(#g{i})" stroke-opacity="0.55"/>
+    <text x="118" y="68" text-anchor="middle" class="big" fill="url(#g{i})" filter="url(#glow{i})">{val}</text>
+    <text x="118" y="96" text-anchor="middle" class="lbl" fill="{c2}">{label}</text>
+    <text x="118" y="114" text-anchor="middle" class="sub">{sub}</text>
+    <rect x="-80" y="0" width="60" height="132" fill="url(#sheen)" class="sweep" style="animation-delay:{delay}" clip-path="url(#clip{i})"/>
+    <clipPath id="clip{i}"><rect width="236" height="132" rx="14"/></clipPath>
+  </g>""")
+
+    defs = "".join(
+        f'<linearGradient id="g{i}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="{c2}"/><stop offset="100%" stop-color="{c1}"/></linearGradient>'
+        f'<filter id="glow{i}" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+        for i, (_, _, _, c1, c2) in enumerate(cards)
+    )
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 148" width="100%" height="100%">
+  <defs>
+    {defs}
+    <linearGradient id="card-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d0d12"/><stop offset="100%" stop-color="#050508"/></linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity="0.12"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <style>
+      .big {{ font-family: 'Inter',-apple-system,'SF Pro Display',sans-serif; font-size: 50px; font-weight: 800; letter-spacing: -1px; }}
+      .lbl {{ font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 12px; letter-spacing: 3px; font-weight: 700; }}
+      .sub {{ font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 10px; fill: #71717a; letter-spacing: 1px; }}
+      .pulse {{ animation: pulse 3.2s ease-in-out infinite; }}
+      @keyframes pulse {{ 0%,100% {{ stroke-opacity: .25; }} 50% {{ stroke-opacity: .9; }} }}
+      .sweep {{ animation: sweep 4.5s ease-in-out infinite; }}
+      @keyframes sweep {{ 0% {{ transform: translateX(0); }} 55%,100% {{ transform: translateX(360px); }} }}
+    </style>
+  </defs>
+  {"".join(parts)}
+</svg>
+"""
+    with open(HERO_SVG_PATH, "w", encoding="utf-8") as f:
+        f.write(svg)
 
 
 def main():
@@ -776,8 +840,7 @@ def main():
     update_terminal_svg()
     generate_contribution_pulse_svg()
     generate_github_telemetry_svg()
-    generate_oss_contributions_svg()
-
+    generate_hero_stats_svg(generate_oss_contributions_svg())
 
 if __name__ == "__main__":
     main()

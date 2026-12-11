@@ -26,9 +26,11 @@
 
 <img src="./assets/telemetry-bar.svg" alt="Telemetry Status Bar" width="100%" />
 
+<img src="./assets/hero-stats.svg" alt="Open source impact: merged PRs, projects, repositories, stars" width="100%" />
+
 </div>
 
----
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 ### 01 · Focus & Stack
 
@@ -42,7 +44,7 @@
 - **AI & Backend** — `Python` · `Flask` · `Django` · `Node.js` · `Express` · `Multimodal AI` · `Claude Code Skills` · `MCP` · `NLP / ASR` · `SQLite / PostgreSQL`
 - **Frontend & Tooling** — `Vue 3` · `TypeScript` · `Vite` · `Tailwind CSS` · `Tauri` · `Puppeteer` · `WebGL / Audio Viz` · `Docker` · `Nginx` · `GitHub Actions`
 
----
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 ### 02 · Terminal & Latest Writing
 
@@ -69,7 +71,7 @@
   </tr>
 </table>
 
----
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 ### 03 · Selected Works
 
@@ -123,7 +125,7 @@
   </tr>
 </table>
 
----
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 ### 04 · Open Source Contributions
 
@@ -133,7 +135,7 @@
   </a>
 </div>
 
----
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 ### 05 · GitHub Telemetry & 3D Contributions
 
@@ -150,11 +152,11 @@
 **Recent Activity**
 
 <!-- START_SECTION:activity -->
+- `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1199](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1199)**
+- `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1198](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1198)**
 - `2026.12.11` · `PR OPENED` — **[Ebony-Vinyl/dsh-our-free-model#1197](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/1197)**
 - `2026.12.11` · `PR OPENED` — **[anywhere-labs/dsh-desktop#1900](https://github.com/anywhere-labs/dsh-desktop/pull/1900)**
 - `2026.12.11` · `PR OPENED` — **[anywhere-labs/dsh-desktop#1899](https://github.com/anywhere-labs/dsh-desktop/pull/1899)**
-- `2026.12.11` · `PR OPENED` — **[anywhere-labs/dsh-desktop#1898](https://github.com/anywhere-labs/dsh-desktop/pull/1898)**
-- `2026.12.11` · `PR OPENED` — **[anywhere-labs/dsh-desktop#1897](https://github.com/anywhere-labs/dsh-desktop/pull/1897)**
 <!-- END_SECTION:activity -->
 
 </td>
