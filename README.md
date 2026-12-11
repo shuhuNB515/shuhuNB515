@@ -29,7 +29,7 @@
 
 </div>
 
-<img src="./assets/divider.svg?v=3" alt="" width="100%" />
+<img src="./assets/divider.svg?v=4" alt="" width="100%" />
 
 ### 01 · Focus & Stack
 
@@ -43,14 +43,14 @@
 - **AI & Backend** — `Python` · `Flask` · `Django` · `Node.js` · `Express` · `Multimodal AI` · `Claude Code Skills` · `MCP` · `NLP / ASR` · `SQLite / PostgreSQL`
 - **Frontend & Tooling** — `Vue 3` · `TypeScript` · `Vite` · `Tailwind CSS` · `Tauri` · `Puppeteer` · `WebGL / Audio Viz` · `Docker` · `Nginx` · `GitHub Actions`
 
-<img src="./assets/divider.svg?v=3" alt="" width="100%" />
+<img src="./assets/divider.svg?v=4" alt="" width="100%" />
 
 ### 02 · Terminal & Latest Writing
 
 <table>
   <tr>
     <td width="54%" valign="middle" align="center">
-      <img src="./assets/neofetch-terminal.svg?v=3" alt="Shu Neofetch Terminal" width="420" />
+      <img src="./assets/neofetch-terminal.svg?v=4" alt="Shu Neofetch Terminal" width="420" />
     </td>
     <td width="46%" valign="top">
 
@@ -70,7 +70,7 @@
   </tr>
 </table>
 
-<img src="./assets/divider.svg?v=3" alt="" width="100%" />
+<img src="./assets/divider.svg?v=4" alt="" width="100%" />
 
 ### 03 · Selected Works
 
@@ -78,24 +78,24 @@
   <tr>
     <td width="50%" align="center">
       <a href="https://github.com/shuhuNB515/KubeVigil">
-        <img src="./assets/card-KubeVigil.svg?v=3" alt="KubeVigil" width="410" />
+        <img src="./assets/card-KubeVigil.svg?v=4" alt="KubeVigil" width="410" />
       </a>
     </td>
     <td width="50%" align="center">
       <a href="https://github.com/shuhuNB515/Sentio-AI">
-        <img src="./assets/card-Sentio-AI.svg?v=3" alt="Sentio-AI" width="410" />
+        <img src="./assets/card-Sentio-AI.svg?v=4" alt="Sentio-AI" width="410" />
       </a>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <a href="https://github.com/shuhuNB515/Argus">
-        <img src="./assets/card-Argus.svg?v=3" alt="Argus" width="410" />
+        <img src="./assets/card-Argus.svg?v=4" alt="Argus" width="410" />
       </a>
     </td>
     <td width="50%" align="center">
       <a href="https://github.com/shuhuNB515/hunter-skill">
-        <img src="./assets/card-hunter-skill.svg?v=3" alt="hunter-skill" width="410" />
+        <img src="./assets/card-hunter-skill.svg?v=4" alt="hunter-skill" width="410" />
       </a>
     </td>
   </tr>
@@ -124,7 +124,7 @@
   </tr>
 </table>
 
-<img src="./assets/divider.svg?v=3" alt="" width="100%" />
+<img src="./assets/divider.svg?v=4" alt="" width="100%" />
 
 ### 04 · Open Source Contributions
 
@@ -134,7 +134,7 @@
   </a>
 </div>
 
-<img src="./assets/divider.svg?v=3" alt="" width="100%" />
+<img src="./assets/divider.svg?v=4" alt="" width="100%" />
 
 ### 05 · GitHub Telemetry & 3D Contributions
 
