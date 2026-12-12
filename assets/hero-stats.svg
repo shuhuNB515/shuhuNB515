@@ -30,7 +30,7 @@
       <circle cx="216" cy="102" r="1.8" fill="#ffffff" class="tw" style="animation-delay:1.5s"/>
       <line x1="196" y1="112" x2="216" y2="102" stroke="#f43f5e" stroke-opacity="0.35" stroke-width="0.8"/>
     </g>
-    <text x="118" y="68" text-anchor="middle" class="big" fill="url(#g0)" filter="url(#glow0)">115</text>
+    <text x="118" y="68" text-anchor="middle" class="big" fill="url(#g0)" filter="url(#glow0)">127</text>
     <text x="118" y="96" text-anchor="middle" class="lbl" fill="#fda4af">MERGED PRs</text>
     <text x="118" y="114" text-anchor="middle" class="sub">in other people's projects</text>
     <rect x="-80" y="0" width="60" height="132" fill="url(#sheen)" class="sweep" style="animation-delay:0.00s" clip-path="url(#clip0)"/>
