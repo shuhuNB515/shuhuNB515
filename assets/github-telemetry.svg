@@ -106,16 +106,16 @@
     <text x="278" y="0" text-anchor="end" class="m-val">80</text>
 
     <text x="0" y="28" class="m-label">Yearly Contributions</text>
-    <text x="278" y="28" text-anchor="end" class="m-val">2095</text>
+    <text x="278" y="28" text-anchor="end" class="m-val">2158</text>
 
     <text x="0" y="56" class="m-label">Total Commits (1Y)</text>
-    <text x="278" y="56" text-anchor="end" class="m-val">715</text>
+    <text x="278" y="56" text-anchor="end" class="m-val">723</text>
 
     <text x="0" y="84" class="m-label">Pull Requests</text>
-    <text x="278" y="84" text-anchor="end" class="m-val">857</text>
+    <text x="278" y="84" text-anchor="end" class="m-val">882</text>
 
     <text x="0" y="112" class="m-label">Issues · Original Repos</text>
-    <text x="278" y="112" text-anchor="end" class="m-val">456 · 26</text>
+    <text x="278" y="112" text-anchor="end" class="m-val">486 · 26</text>
   </g>
 
   <!-- Animated Celestial Activity Ring -->
@@ -143,10 +143,10 @@
 
   <!-- Animated Shimmer Language Bar -->
   <g clip-path="url(#lang-bar-clip)">
-    <rect x="536.00" y="76" width="241.56" height="10" fill="#00ADD8"/><rect x="777.56" y="76" width="82.87" height="10" fill="#3178c6"/><rect x="860.43" y="76" width="72.50" height="10" fill="#e34c26"/><rect x="932.93" y="76" width="11.91" height="10" fill="#3572A5"/><rect x="944.84" y="76" width="10.28" height="10" fill="#ff5a03"/><rect x="955.12" y="76" width="8.88" height="10" fill="#41b883"/>
+    <rect x="536.00" y="76" width="241.55" height="10" fill="#00ADD8"/><rect x="777.55" y="76" width="83.33" height="10" fill="#3178c6"/><rect x="860.88" y="76" width="72.19" height="10" fill="#e34c26"/><rect x="933.07" y="76" width="11.86" height="10" fill="#3572A5"/><rect x="944.93" y="76" width="10.23" height="10" fill="#ff5a03"/><rect x="955.16" y="76" width="8.84" height="10" fill="#41b883"/>
     <rect x="536" y="76" width="90" height="10" fill="url(#bar-sheen)" class="bar-glint"/>
   </g>
 
   <!-- Per-Language Rows -->
-  <circle cx="541" cy="112" r="4" fill="#00ADD8" class="dot-pulse" style="animation-delay:0.00s"/><text x="552" y="116" class="lang-name">Go</text><text x="726" y="116" text-anchor="end" class="lang-pct">56.4%</text><rect x="552" y="123" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="552" y="123" width="101.6" height="3" rx="1.5" fill="#00ADD8" fill-opacity="0.85"/><circle cx="763" cy="112" r="4" fill="#3178c6" class="dot-pulse" style="animation-delay:0.25s"/><text x="774" y="116" class="lang-name">TypeScript</text><text x="948" y="116" text-anchor="end" class="lang-pct">19.4%</text><rect x="774" y="123" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="774" y="123" width="34.9" height="3" rx="1.5" fill="#3178c6" fill-opacity="0.85"/><circle cx="541" cy="148" r="4" fill="#e34c26" class="dot-pulse" style="animation-delay:0.50s"/><text x="552" y="152" class="lang-name">HTML</text><text x="726" y="152" text-anchor="end" class="lang-pct">16.9%</text><rect x="552" y="159" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="552" y="159" width="30.5" height="3" rx="1.5" fill="#e34c26" fill-opacity="0.85"/><circle cx="763" cy="148" r="4" fill="#3572A5" class="dot-pulse" style="animation-delay:0.75s"/><text x="774" y="152" class="lang-name">Python</text><text x="948" y="152" text-anchor="end" class="lang-pct">2.8%</text><rect x="774" y="159" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="774" y="159" width="8.0" height="3" rx="1.5" fill="#3572A5" fill-opacity="0.85"/><circle cx="541" cy="184" r="4" fill="#ff5a03" class="dot-pulse" style="animation-delay:1.00s"/><text x="552" y="188" class="lang-name">Astro</text><text x="726" y="188" text-anchor="end" class="lang-pct">2.4%</text><rect x="552" y="195" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="552" y="195" width="8.0" height="3" rx="1.5" fill="#ff5a03" fill-opacity="0.85"/><circle cx="763" cy="184" r="4" fill="#41b883" class="dot-pulse" style="animation-delay:1.25s"/><text x="774" y="188" class="lang-name">Vue</text><text x="948" y="188" text-anchor="end" class="lang-pct">2.1%</text><rect x="774" y="195" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="774" y="195" width="8.0" height="3" rx="1.5" fill="#41b883" fill-opacity="0.85"/>
+  <circle cx="541" cy="112" r="4" fill="#00ADD8" class="dot-pulse" style="animation-delay:0.00s"/><text x="552" y="116" class="lang-name">Go</text><text x="726" y="116" text-anchor="end" class="lang-pct">56.4%</text><rect x="552" y="123" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="552" y="123" width="101.6" height="3" rx="1.5" fill="#00ADD8" fill-opacity="0.85"/><circle cx="763" cy="112" r="4" fill="#3178c6" class="dot-pulse" style="animation-delay:0.25s"/><text x="774" y="116" class="lang-name">TypeScript</text><text x="948" y="116" text-anchor="end" class="lang-pct">19.5%</text><rect x="774" y="123" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="774" y="123" width="35.0" height="3" rx="1.5" fill="#3178c6" fill-opacity="0.85"/><circle cx="541" cy="148" r="4" fill="#e34c26" class="dot-pulse" style="animation-delay:0.50s"/><text x="552" y="152" class="lang-name">HTML</text><text x="726" y="152" text-anchor="end" class="lang-pct">16.9%</text><rect x="552" y="159" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="552" y="159" width="30.4" height="3" rx="1.5" fill="#e34c26" fill-opacity="0.85"/><circle cx="763" cy="148" r="4" fill="#3572A5" class="dot-pulse" style="animation-delay:0.75s"/><text x="774" y="152" class="lang-name">Python</text><text x="948" y="152" text-anchor="end" class="lang-pct">2.8%</text><rect x="774" y="159" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="774" y="159" width="8.0" height="3" rx="1.5" fill="#3572A5" fill-opacity="0.85"/><circle cx="541" cy="184" r="4" fill="#ff5a03" class="dot-pulse" style="animation-delay:1.00s"/><text x="552" y="188" class="lang-name">Astro</text><text x="726" y="188" text-anchor="end" class="lang-pct">2.4%</text><rect x="552" y="195" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="552" y="195" width="8.0" height="3" rx="1.5" fill="#ff5a03" fill-opacity="0.85"/><circle cx="763" cy="184" r="4" fill="#41b883" class="dot-pulse" style="animation-delay:1.25s"/><text x="774" y="188" class="lang-name">Vue</text><text x="948" y="188" text-anchor="end" class="lang-pct">2.1%</text><rect x="774" y="195" width="174" height="3" rx="1.5" fill="#18181b"/><rect x="774" y="195" width="8.0" height="3" rx="1.5" fill="#41b883" fill-opacity="0.85"/>
 </svg>
