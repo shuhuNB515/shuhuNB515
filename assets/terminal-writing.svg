@@ -51,7 +51,7 @@
     <text x="0" y="60" class="k">Kernel</text><text x="68" y="60" class="v">eBPF · K8s Runtime · Linux 6.x</text>
     <text x="0" y="80" class="k">AI Stack</text><text x="68" y="80" class="v">Multimodal · Agents · SRC Skills</text>
     <text x="0" y="100" class="k">Repos</text><text x="68" y="100" class="va">84 Public Repositories</text>
-    <text x="0" y="120" class="k">Stars</text><text x="68" y="120" class="va">206 Stars Across Repos</text>
+    <text x="0" y="120" class="k">Stars</text><text x="68" y="120" class="va">207 Stars Across Repos</text>
     <text x="0" y="140" class="k">Links</text><text x="68" y="140" class="v">shu560.cn · zpoint.studio</text>
     <g transform="translate(0, 156)">
       <rect x="0" y="0" width="16" height="6" rx="2" fill="#f43f5e"/>
