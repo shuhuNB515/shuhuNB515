@@ -1,64 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 234" width="1000" height="234">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 342" width="1000" height="342">
   <defs>
     <linearGradient id="oss-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#09090b"/><stop offset="100%" stop-color="#050508"/>
+      <stop offset="0%" stop-color="#0a0a0f"/><stop offset="100%" stop-color="#050508"/>
     </linearGradient>
-    <linearGradient id="oss-bar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a855f7"/><stop offset="55%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#fda4af"/>
-    </linearGradient>
-    <radialGradient id="oss-neb" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.22"/><stop offset="55%" stop-color="#a855f7" stop-opacity="0.08"/><stop offset="100%" stop-color="#050508" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="oss-core" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#fda4af" stop-opacity="0.8"/><stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    <radialGradient id="oss-neb" cx="84%" cy="84%" r="34%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#050508" stop-opacity="0"/>
     </radialGradient>
     <style>
-      .hdr { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; letter-spacing: 2px; fill: #fb7185; font-weight: 600; }
-      .sum { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; fill: #a1a1aa; }
-      .repo { font-family: 'Inter',-apple-system,sans-serif; font-size: 13px; fill: #e4e4e7; font-weight: 500; }
-      .star { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 11px; fill: #fbbf24; }
-      .num { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 13px; fill: #fda4af; font-weight: 700; }
-      .c-sub { font-family: 'JetBrains Mono','SF Mono',Menlo,monospace; font-size: 9px; letter-spacing: 1.5px; fill: #fda4af; }
-      .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) both; }
-      @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-      .live { animation: blink 1.8s ease-in-out infinite; }
-      @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
-      .spin1 { animation: sp1 26s linear infinite; }
-      .spin2 { animation: sp2 36s linear infinite; }
-      @keyframes sp1 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-      @keyframes sp2 { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-      .cflow { stroke-dasharray: 32 260; stroke-dashoffset: 292; animation: cf 4.6s ease-in-out infinite; }
-      @keyframes cf { 0% { stroke-dashoffset: 292; opacity: 0; } 15% { opacity: 1; } 85% { opacity: .9; } 100% { stroke-dashoffset: -32; opacity: 0; } }
-      .tw1 { animation: blink 2.6s ease-in-out infinite; }
-      .tw2 { animation: blink 3.4s ease-in-out 1s infinite; }
+      .hdr { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11px; letter-spacing:2px; fill:#fb7185; font-weight:700; }
+      .subhdr { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10px; letter-spacing:1.4px; fill:#71717a; font-weight:600; }
+      .sum { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10.5px; fill:#a1a1aa; }
+      .tier { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:9px; font-weight:700; }
+      .repo { font-family:'Inter',-apple-system,sans-serif; font-size:12.5px; fill:#f4f4f5; font-weight:500; }
+      .star { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:11px; fill:#fbbf24; font-weight:600; }
+      .prn { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10px; fill:#fda4af; font-weight:700; }
+      .pdt { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:9px; fill:#a1a1aa; }
+      .pr-repo { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:10.5px; fill:#fda4af; font-weight:600; }
+      .pr-st { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:9.5px; fill:#fbbf24; }
+      .pr-ttl { font-family:'Inter',-apple-system,sans-serif; font-size:11px; fill:#a1a1aa; }
+      .foot { font-family:'JetBrains Mono','SF Mono',Menlo,monospace; font-size:9.5px; letter-spacing:1px; fill:#71717a; }
+      .live { animation: blink 2.2s ease-in-out infinite; }
+      @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.25; } }
+      .cflow { stroke-dasharray: 28 240; stroke-dashoffset: 268; animation: cf 5s ease-in-out infinite; }
+      @keyframes cf { 0% { stroke-dashoffset:268; opacity:0; } 15% { opacity:1; } 85% { opacity:.9; } 100% { stroke-dashoffset:-28; opacity:0; } }
     </style>
   </defs>
-  <rect x="0.5" y="0.5" width="999" height="233" rx="12" fill="url(#oss-bg)" stroke="#27272a"/>
-  <circle cx="28" cy="31" r="3.2" fill="#f43f5e" class="live"/>
-  <text x="40" y="35" class="hdr">OPEN SOURCE CONTRIBUTIONS · MERGED PULL REQUESTS</text>
-  <text x="972" y="35" text-anchor="end" class="sum"><tspan class="sum">TOTAL MERGED </tspan><tspan fill="#fafafa" font-weight="700">303</tspan><tspan class="sum">  ·  PROJECTS </tspan><tspan fill="#fafafa" font-weight="700">24</tspan></text>
-  <line x1="24" y1="50" x2="976" y2="50" stroke="#18181b"/>
-  <text x="28" y="72" class="sum">PROJECT</text>
-  <text x="330" y="72" class="sum">STARS</text>
-  <text x="400" y="72" class="sum">MERGED PRs</text>
-  <text x="28" y="96" class="repo">GeWu-academy/LingOps-Enhanced</text><text x="330" y="96" class="star">★ 8</text><rect x="400" y="87" width="300" height="8" rx="4" fill="#18181b"/><rect x="400" y="87" width="300.0" height="8" rx="4" fill="url(#oss-bar)" class="grow" style="animation-delay:0.00s"/><text x="716" y="96" class="num">67</text><text x="28" y="122" class="repo">GeWu-academy/wakebell</text><text x="330" y="122" class="star">★ 1</text><rect x="400" y="113" width="300" height="8" rx="4" fill="#18181b"/><rect x="400" y="113" width="264.2" height="8" rx="4" fill="url(#oss-bar)" class="grow" style="animation-delay:0.18s"/><text x="716" y="122" class="num">59</text><text x="28" y="148" class="repo">thedotmack/claude-mem</text><text x="330" y="148" class="star">★ 124.4k</text><rect x="400" y="139" width="300" height="8" rx="4" fill="#18181b"/><rect x="400" y="139" width="232.8" height="8" rx="4" fill="url(#oss-bar)" class="grow" style="animation-delay:0.36s"/><text x="716" y="148" class="num">52</text><text x="28" y="174" class="repo">Ebony-Vinyl/dsh-our-free-model</text><text x="330" y="174" class="star">★ 102.5k</text><rect x="400" y="165" width="300" height="8" rx="4" fill="#18181b"/><rect x="400" y="165" width="174.6" height="8" rx="4" fill="url(#oss-bar)" class="grow" style="animation-delay:0.54s"/><text x="716" y="174" class="num">39</text><text x="28" y="200" class="repo">mvanhorn/last30days-skill</text><text x="330" y="200" class="star">★ 88.2k</text><rect x="400" y="191" width="300" height="8" rx="4" fill="#18181b"/><rect x="400" y="191" width="94.0" height="8" rx="4" fill="url(#oss-bar)" class="grow" style="animation-delay:0.72s"/><text x="716" y="200" class="num">21</text>
 
-  <!-- Right-side Animated Celestial Astrolabe & Scorpius Star Cluster -->
-  <g transform="translate(868, 133)">
-    <circle r="68" fill="url(#oss-neb)"/>
-    <circle r="58" fill="none" stroke="#a855f7" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 6" class="spin1"/>
-    <circle r="40" fill="none" stroke="#f43f5e" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2 5" class="spin2"/>
-    <path d="M -46 -26 L -20 -16 L -4 -4 L 12 22 L 34 28 L 46 8 L 34 -8" fill="none" stroke="#fda4af" stroke-opacity="0.65" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M -46 -26 L -20 -16 L -4 -4 L 12 22 L 34 28 L 46 8 L 34 -8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cflow"/>
-    <circle cx="-46" cy="-26" r="2.6" fill="#ffffff" class="tw1"/>
-    <circle cx="-20" cy="-16" r="2.3" fill="#d8b4fe" class="tw2"/>
-    <circle cx="12" cy="22" r="2.5" fill="#fda4af" class="tw1"/>
-    <circle cx="34" cy="28" r="2.6" fill="#ffffff" class="tw2"/>
-    <circle cx="46" cy="8" r="2.4" fill="#fb7185" class="tw1"/>
-    <circle cx="34" cy="-8" r="2.8" fill="#ffffff" class="tw2"/>
-    <circle cx="-4" cy="-4" r="14" fill="url(#oss-core)" class="tw1"/>
-    <path d="M -4 -15 L -2.6 -5.4 L 7 -4 L -2.6 -2.6 L -4 7 L -5.4 -2.6 L -15 -4 L -5.4 -5.4 Z" fill="#ffffff" fill-opacity="0.92"/>
-    <circle cx="-4" cy="-4" r="3.2" fill="#ffffff"/>
-    <text x="0" y="54" text-anchor="middle" class="c-sub">OSS CONSTELLATION · ♏</text>
+  <rect x="0.5" y="0.5" width="999" height="341" rx="14" fill="url(#oss-bg)" stroke="#27272a"/>
+  <rect x="1" y="1" width="998" height="340" rx="13" fill="url(#oss-neb)"/>
+
+  <!-- Header -->
+  <circle cx="26" cy="30" r="3.4" fill="#f43f5e" class="live"/>
+  <text x="38" y="34" class="hdr">HIGH-STAR OSS HALL OF FAME · MERGED CONTRIBUTIONS</text>
+  <text x="974" y="34" text-anchor="end" class="sum">
+    <tspan fill="#fda4af" font-weight="700">5 × 100K★</tspan>  ·  <tspan fill="#d8b4fe" font-weight="700">9 × 10K★</tspan>  ·  <tspan fill="#67e8f9" font-weight="700">13 × 1K★</tspan>  ·  <tspan fill="#fafafa" font-weight="700">159 PRs</tspan>
+  </text>
+  <line x1="24" y1="50" x2="976" y2="50" stroke="#18181b"/>
+
+  <!-- Left Column: Top 8 Ranked by Stars -->
+  <text x="24" y="72" class="subhdr">TIER</text>
+  <text x="78" y="72" class="subhdr">EXTERNAL REPOSITORY (RANKED BY STARS)</text>
+  <text x="476" y="72" text-anchor="end" class="subhdr">STARS</text>
+  <text x="521" y="72" text-anchor="middle" class="subhdr">MERGED</text>
+  <rect x="24" y="88" width="44" height="17" rx="4" fill="#4c0519" stroke="#f43f5e" stroke-opacity="0.6"/><text x="46" y="100" text-anchor="middle" class="tier" fill="#fda4af">100K+</text><text x="78" y="100" class="repo">vinta/awesome-python</text><text x="476" y="100" text-anchor="end" class="star">★ 343.0k</text><rect x="490" y="88" width="62" height="17" rx="4" fill="#14141b" stroke="#27272a"/><text x="521" y="100" text-anchor="middle" class="prn">6 PRs</text><rect x="24" y="116" width="44" height="17" rx="4" fill="#4c0519" stroke="#f43f5e" stroke-opacity="0.6"/><text x="46" y="128" text-anchor="middle" class="tier" fill="#fda4af">100K+</text><text x="78" y="128" class="repo">nextlevelbuilder/ui-ux-pro-max-sk…</text><text x="476" y="128" text-anchor="end" class="star">★ 174.2k</text><rect x="490" y="116" width="62" height="17" rx="4" fill="#14141b" stroke="#27272a"/><text x="521" y="128" text-anchor="middle" class="prn">5 PRs</text><rect x="24" y="144" width="44" height="17" rx="4" fill="#4c0519" stroke="#f43f5e" stroke-opacity="0.6"/><text x="46" y="156" text-anchor="middle" class="tier" fill="#fda4af">100K+</text><text x="78" y="156" class="repo">Leonxlnx/taste-skill</text><text x="476" y="156" text-anchor="end" class="star">★ 134.4k</text><rect x="490" y="144" width="62" height="17" rx="4" fill="#14141b" stroke="#27272a"/><text x="521" y="156" text-anchor="middle" class="prn">1 PR</text><rect x="24" y="172" width="44" height="17" rx="4" fill="#4c0519" stroke="#f43f5e" stroke-opacity="0.6"/><text x="46" y="184" text-anchor="middle" class="tier" fill="#fda4af">100K+</text><text x="78" y="184" class="repo">thedotmack/claude-mem</text><text x="476" y="184" text-anchor="end" class="star">★ 124.4k</text><rect x="490" y="172" width="62" height="17" rx="4" fill="#14141b" stroke="#27272a"/><text x="521" y="184" text-anchor="middle" class="prn">52 PRs</text><rect x="24" y="200" width="44" height="17" rx="4" fill="#4c0519" stroke="#f43f5e" stroke-opacity="0.6"/><text x="46" y="212" text-anchor="middle" class="tier" fill="#fda4af">100K+</text><text x="78" y="212" class="repo">Ebony-Vinyl/dsh-our-free-model</text><text x="476" y="212" text-anchor="end" class="star">★ 102.6k</text><rect x="490" y="200" width="62" height="17" rx="4" fill="#14141b" stroke="#27272a"/><text x="521" y="212" text-anchor="middle" class="prn">39 PRs</text><rect x="24" y="228" width="44" height="17" rx="4" fill="#2e1065" stroke="#a855f7" stroke-opacity="0.6"/><text x="46" y="240" text-anchor="middle" class="tier" fill="#d8b4fe">10K+</text><text x="78" y="240" class="repo">sveltejs/svelte</text><text x="476" y="240" text-anchor="end" class="star">★ 90.5k</text><rect x="490" y="228" width="62" height="17" rx="4" fill="#14141b" stroke="#27272a"/><text x="521" y="240" text-anchor="middle" class="prn">1 PR</text><rect x="24" y="256" width="44" height="17" rx="4" fill="#2e1065" stroke="#a855f7" stroke-opacity="0.6"/><text x="46" y="268" text-anchor="middle" class="tier" fill="#d8b4fe">10K+</text><text x="78" y="268" class="repo">mvanhorn/last30days-skill</text><text x="476" y="268" text-anchor="end" class="star">★ 88.2k</text><rect x="490" y="256" width="62" height="17" rx="4" fill="#14141b" stroke="#27272a"/><text x="521" y="268" text-anchor="middle" class="prn">21 PRs</text><rect x="24" y="284" width="44" height="17" rx="4" fill="#2e1065" stroke="#a855f7" stroke-opacity="0.6"/><text x="46" y="296" text-anchor="middle" class="tier" fill="#d8b4fe">10K+</text><text x="78" y="296" class="repo">BaaRai/ARTEX</text><text x="476" y="296" text-anchor="end" class="star">★ 55.6k</text><rect x="490" y="284" width="62" height="17" rx="4" fill="#14141b" stroke="#27272a"/><text x="521" y="296" text-anchor="middle" class="prn">2 PRs</text>
+  <text x="24" y="324" class="foot">TOTAL REACH <tspan fill="#fcd34d" font-weight="700">1.15M★</tspan> ACROSS <tspan fill="#e4e4e7" font-weight="700">14</tspan> EXTERNAL PROJECTS (EXCLUDES PERSONAL &amp; OWN-ORG)</text>
+
+  <!-- Vertical Divider -->
+  <line x1="574" y1="60" x2="574" y2="324" stroke="#18181b"/>
+
+  <!-- Right Column: Latest Merged High-Star PRs + Mini Scorpius Ribbon -->
+  <text x="596" y="72" class="subhdr">LATEST MERGED HIGH-STAR PRs</text>
+  <rect x="596" y="88" width="40" height="16" rx="3" fill="#18181b" stroke="#27272a"/><text x="616" y="99" text-anchor="middle" class="pdt">12.28</text><text x="644" y="99" class="pr-repo">dsh-our-free-model#1478</text><text x="974" y="99" text-anchor="end" class="pr-st">★ 102.6k</text><text x="596" y="115" class="pr-ttl">fix(forward): 无请求体的 GET 请求不再预扣 TPM 下限</text><rect x="596" y="126" width="40" height="16" rx="3" fill="#18181b" stroke="#27272a"/><text x="616" y="137" text-anchor="middle" class="pdt">12.27</text><text x="644" y="137" class="pr-repo">ui-ux-pro-max-skill#854</text><text x="974" y="137" text-anchor="end" class="pr-st">★ 174.2k</text><text x="596" y="153" class="pr-ttl">fix(manifests): advertise all 23 stacks and…</text><rect x="596" y="164" width="40" height="16" rx="3" fill="#18181b" stroke="#27272a"/><text x="616" y="175" text-anchor="middle" class="pdt">12.27</text><text x="644" y="175" class="pr-repo">claude-mem#8243</text><text x="974" y="175" text-anchor="end" class="pr-st">★ 124.4k</text><text x="596" y="191" class="pr-ttl">fix(viewer): preserve English settings sear…</text><rect x="596" y="202" width="40" height="16" rx="3" fill="#18181b" stroke="#27272a"/><text x="616" y="213" text-anchor="middle" class="pdt">12.27</text><text x="644" y="213" class="pr-repo">svelte#20056</text><text x="974" y="213" text-anchor="end" class="pr-st">★ 90.5k</text><text x="596" y="229" class="pr-ttl">fix: emit `bind_invalid_value` instead of t…</text><rect x="596" y="240" width="40" height="16" rx="3" fill="#18181b" stroke="#27272a"/><text x="616" y="251" text-anchor="middle" class="pdt">12.26</text><text x="644" y="251" class="pr-repo">ui-ux-pro-max-skill#845</text><text x="974" y="251" text-anchor="end" class="pr-st">★ 174.2k</text><text x="596" y="267" class="pr-ttl">chore(ui-styling): drop tracked .coverage d…</text>
+
+  <!-- Bottom Right Mini Scorpius Constellation Emblem -->
+  <g transform="translate(596, 290)">
+    <rect width="378" height="36" rx="8" fill="#101016" stroke="#27272a"/>
+    <path d="M 18 22 L 42 14 L 68 18 L 96 10 L 122 24 L 146 20 L 164 12" fill="none" stroke="#fb7185" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 18 22 L 42 14 L 68 18 L 96 10 L 122 24 L 146 20 L 164 12" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cflow"/>
+    <circle cx="18" cy="22" r="2" fill="#d8b4fe"/>
+    <circle cx="68" cy="18" r="2.8" fill="#ffffff"/>
+    <circle cx="122" cy="24" r="2.2" fill="#fda4af"/>
+    <circle cx="164" cy="12" r="2.5" fill="#67e8f9"/>
+    <text x="364" y="22" text-anchor="end" class="foot">AUTO-SYNCED EVERY 6H · <tspan fill="#fda4af">SCORPIUS ♏</tspan></text>
   </g>
 </svg>

@@ -1,29 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 24" width="1000" height="24">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 22" width="1000" height="22">
   <defs>
     <linearGradient id="divgrad" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="980" y2="0">
       <stop offset="0%" stop-color="#a855f7" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#a855f7" stop-opacity="0.9"/>
+      <stop offset="22%" stop-color="#a855f7" stop-opacity="0.85"/>
       <stop offset="50%" stop-color="#f43f5e" stop-opacity="1"/>
-      <stop offset="78%" stop-color="#06b6d4" stop-opacity="0.9"/>
+      <stop offset="78%" stop-color="#06b6d4" stop-opacity="0.85"/>
       <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="orb" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="40%" stop-color="#fda4af" stop-opacity="0.95"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#fda4af" stop-opacity="0.65"/>
       <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
     </radialGradient>
-    <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="24">
-      <feGaussianBlur stdDeviation="2.5"/>
-    </filter>
-    <style>
-      .travel { animation: travel 5s ease-in-out infinite alternate; }
-      @keyframes travel { from { transform: translateX(-380px); } to { transform: translateX(380px); } }
-      .twinkle { animation: tw 2.4s ease-in-out infinite; }
-      @keyframes tw { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-    </style>
   </defs>
-  <rect x="20" y="9" width="960" height="6" rx="3" fill="url(#divgrad)" filter="url(#soft)" opacity="0.65"/>
-  <rect x="20" y="10.75" width="960" height="2.5" rx="1.25" fill="url(#divgrad)"/>
-  <g class="travel"><circle cx="500" cy="12" r="9" fill="url(#orb)"/></g>
-  <path d="M500 3 L502.2 9.8 L509 12 L502.2 14.2 L500 21 L497.8 14.2 L491 12 L497.8 9.8 Z" fill="#fda4af" class="twinkle"/>
+  <rect x="20" y="9" width="960" height="4" rx="2" fill="url(#divgrad)" opacity="0.28"/>
+  <rect x="20" y="10.25" width="960" height="1.5" rx="0.75" fill="url(#divgrad)"/>
+  <circle cx="500" cy="11" r="10" fill="url(#orb)"/>
+  <path d="M500 3 L501.8 9.2 L508 11 L501.8 12.8 L500 19 L498.2 12.8 L492 11 L498.2 9.2 Z" fill="#fda4af"/>
 </svg>
