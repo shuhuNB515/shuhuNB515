@@ -20,7 +20,7 @@
       <circle cx="54" cy="30" r="1.5" fill="#f43f5e"/>
       <path d="M 212 14 L 213 20 L 219 21 L 213 22 L 212 28 L 211 22 L 205 21 L 211 20 Z" fill="#fda4af"/>
     </g>
-    <text x="118" y="66" text-anchor="middle" class="big" fill="url(#g0)">159</text>
+    <text x="118" y="66" text-anchor="middle" class="big" fill="url(#g0)">160</text>
     <text x="118" y="93" text-anchor="middle" class="lbl" fill="#fda4af">EXTERNAL PRs</text>
     <text x="118" y="111" text-anchor="middle" class="sub">merged in 14 OSS projects</text>
   </g>
@@ -50,7 +50,7 @@
       <circle cx="54" cy="30" r="1.5" fill="#06b6d4"/>
       <path d="M 212 14 L 213 20 L 219 21 L 213 22 L 212 28 L 211 22 L 205 21 L 211 20 Z" fill="#67e8f9"/>
     </g>
-    <text x="118" y="66" text-anchor="middle" class="big" fill="url(#g2)">85</text>
+    <text x="118" y="66" text-anchor="middle" class="big" fill="url(#g2)">88</text>
     <text x="118" y="93" text-anchor="middle" class="lbl" fill="#67e8f9">REPOSITORIES</text>
     <text x="118" y="111" text-anchor="middle" class="sub">built &amp; shipped</text>
   </g>
@@ -65,7 +65,7 @@
       <circle cx="54" cy="30" r="1.5" fill="#f59e0b"/>
       <path d="M 212 14 L 213 20 L 219 21 L 213 22 L 212 28 L 211 22 L 205 21 L 211 20 Z" fill="#fcd34d"/>
     </g>
-    <text x="118" y="66" text-anchor="middle" class="big" fill="url(#g3)">208</text>
+    <text x="118" y="66" text-anchor="middle" class="big" fill="url(#g3)">212</text>
     <text x="118" y="93" text-anchor="middle" class="lbl" fill="#fcd34d">TOTAL STARS</text>
     <text x="118" y="111" text-anchor="middle" class="sub">across your repos</text>
   </g>
