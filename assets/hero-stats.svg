@@ -20,7 +20,7 @@
       <circle cx="54" cy="30" r="1.5" fill="#f43f5e"/>
       <path d="M 212 14 L 213 20 L 219 21 L 213 22 L 212 28 L 211 22 L 205 21 L 211 20 Z" fill="#fda4af"/>
     </g>
-    <text x="118" y="66" text-anchor="middle" class="big" fill="url(#g0)">174</text>
+    <text x="118" y="66" text-anchor="middle" class="big" fill="url(#g0)">176</text>
     <text x="118" y="93" text-anchor="middle" class="lbl" fill="#fda4af">EXTERNAL PRs</text>
     <text x="118" y="111" text-anchor="middle" class="sub">merged in 16 OSS projects</text>
   </g>
