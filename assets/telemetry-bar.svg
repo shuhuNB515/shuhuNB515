@@ -17,6 +17,6 @@
   </defs>
   <rect x="0.5" y="0.5" width="999" height="41" rx="9" fill="url(#bar-bg)" stroke="#27272a"/>
   <circle cx="22" cy="21" r="3.2" fill="#f43f5e" class="dot"/>
-  <text x="34" y="25" class="tag"><tspan class="acc">LIVE</tspan>  ·  FOLLOWERS <tspan class="val">49</tspan>  ·  REPOS <tspan class="val">90</tspan>  ·  STARS <tspan class="gd">★ 214</tspan>  ·  OSS PRs <tspan class="acc">171</tspan>  ·  100K★ CLUB <tspan class="cy">6 REPOS</tspan></text>
+  <text x="34" y="25" class="tag"><tspan class="acc">LIVE</tspan>  ·  FOLLOWERS <tspan class="val">49</tspan>  ·  REPOS <tspan class="val">90</tspan>  ·  STARS <tspan class="gd">★ 214</tspan>  ·  OSS PRs <tspan class="acc">174</tspan>  ·  100K★ CLUB <tspan class="cy">6 REPOS</tspan></text>
   <text x="978" y="25" text-anchor="end" class="tag">SCORPIUS ♏ · <tspan class="acc">α SCO</tspan></text>
 </svg>

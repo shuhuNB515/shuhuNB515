@@ -20,9 +20,9 @@
       <circle cx="54" cy="30" r="1.5" fill="#f43f5e"/>
       <path d="M 212 14 L 213 20 L 219 21 L 213 22 L 212 28 L 211 22 L 205 21 L 211 20 Z" fill="#fda4af"/>
     </g>
-    <text x="118" y="66" text-anchor="middle" class="big" fill="url(#g0)">171</text>
+    <text x="118" y="66" text-anchor="middle" class="big" fill="url(#g0)">174</text>
     <text x="118" y="93" text-anchor="middle" class="lbl" fill="#fda4af">EXTERNAL PRs</text>
-    <text x="118" y="111" text-anchor="middle" class="sub">merged in 15 OSS projects</text>
+    <text x="118" y="111" text-anchor="middle" class="sub">merged in 16 OSS projects</text>
   </g>
   <g transform="translate(256,8)">
     <rect width="236" height="128" rx="14" fill="url(#card-bg)" stroke="#a855f7" stroke-opacity="0.48"/>
@@ -37,7 +37,7 @@
     </g>
     <text x="118" y="66" text-anchor="middle" class="big" fill="url(#g1)">6</text>
     <text x="118" y="93" text-anchor="middle" class="lbl" fill="#d8b4fe">100K★ PROJECTS</text>
-    <text x="118" y="111" text-anchor="middle" class="sub">10 × 10k★ · 14 × 1k★ OSS</text>
+    <text x="118" y="111" text-anchor="middle" class="sub">11 × 10k★ · 15 × 1k★ OSS</text>
   </g>
   <g transform="translate(504,8)">
     <rect width="236" height="128" rx="14" fill="url(#card-bg)" stroke="#06b6d4" stroke-opacity="0.48"/>
